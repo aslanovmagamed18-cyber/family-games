@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Семья Аслановы — Тайна Золотой Совы: семейная детективная игра для 5–10 человек на одном экране.">
+  <title>Семья Аслановы — Тайна Золотой Совы</title>
+  <style>:root {
+  --bg: #15101e;
+  --bg-deep: #0e0a15;
+  --panel: #231a30;
+  --panel-2: #2d223d;
+  --paper: #fff3d8;
+  --paper-2: #f4e2ba;
+  --ink: #2a1a13;
+  --ink-soft: #5f4738;
+  --gold: #f4b942;
+  --gold-soft: #ffd98a;
+  --coral: #ff6b5e;
+  --teal: #46c8b4;
+  --red: #e04f4f;
+  --text: #f6eedf;
+  --muted: #b9abc9;
+  --line: rgba(244, 185, 66, 0.24);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.34);
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(1000px 520px at 15% -10%, rgba(255, 107, 94, 0.18), transparent 62%),
+    radial-gradient(900px 600px at 95% 5%, rgba(70, 200, 180, 0.14), transparent 58%),
+    radial-gradient(700px 500px at 50% 110%, rgba(244, 185, 66, 0.10), transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4 {
+  font-family: "Bahnschrift", "Trebuchet MS", "Segoe UI", sans-serif;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.45em;
+  line-height: 1.12;
+}
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.45rem, 3.3vw, 2.25rem); }
+h3 { font-size: clamp(1.15rem, 2.2vw, 1.45rem); }
+p { margin: 0 0 0.85em; }
+a { color: var(--gold-soft); }
+[hidden] { display: none !important; }
+
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px clamp(16px, 4vw, 40px);
+  background: rgba(14, 10, 21, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark { width: 40px; height: 40px; flex: 0 0 auto; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-title { font-family: "Bahnschrift", "Trebuchet MS", sans-serif; font-weight: 700; font-size: 1.03rem; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem; color: var(--text); white-space: nowrap;
+}
+.chip.gold { border-color: rgba(244, 185, 66, 0.4); color: var(--gold-soft); }
+.chip.code { font-family: "Bahnschrift", "Trebuchet MS", sans-serif; letter-spacing: 0.12em; font-weight: 700; }
+
+.wrap { width: min(1140px, 100%); margin: 0 auto; padding: clamp(18px, 3.5vw, 38px) clamp(16px, 4vw, 36px) 56px; flex: 1; }
+.wrap.narrow { width: min(820px, 100%); }
+.wrap.medium { width: min(980px, 100%); }
+
+.card {
+  background: linear-gradient(180deg, rgba(45, 34, 61, 0.94), rgba(35, 26, 48, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2.4vw, 28px);
+  box-shadow: var(--shadow);
+}
+.card + .card { margin-top: 16px; }
+.card-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.card-title h2, .card-title h3 { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.87rem; }
+.eyebrow { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+.divider { height: 1px; background: var(--line); margin: 18px 0; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 11px 20px;
+  border-radius: 14px; border: 1px solid transparent;
+  font-weight: 700; font-size: 0.97rem; line-height: 1.2;
+  color: #25170f; background: var(--gold);
+  transition: transform 120ms ease, filter 120ms ease, background 120ms ease;
+  text-decoration: none;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.btn.primary { background: var(--gold); color: #27170b; }
+.btn.coral { background: var(--coral); color: #2a0d0a; }
+.btn.teal { background: var(--teal); color: #0d2923; }
+.btn.ghost { background: rgba(255, 255, 255, 0.05); color: var(--text); border-color: rgba(255, 255, 255, 0.18); }
+.btn.ghost:hover { background: rgba(255, 255, 255, 0.10); }
+.btn.small { min-height: 36px; padding: 6px 12px; font-size: 0.84rem; border-radius: 10px; }
+.btn.block { width: 100%; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; filter: none; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 0.86rem; color: var(--gold-soft); font-weight: 600; }
+.input {
+  width: 100%; min-height: 46px; padding: 11px 14px;
+  border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(8, 5, 14, 0.52); color: var(--text);
+  font-size: 1rem;
+}
+.input::placeholder { color: #8f819f; }
+.input.code { text-transform: uppercase; letter-spacing: 0.18em; font-family: "Bahnschrift", "Trebuchet MS", sans-serif; font-weight: 700; }
+.error {
+  margin-top: 12px; padding: 10px 14px; border-radius: 12px;
+  background: rgba(224, 79, 79, 0.15); border: 1px solid rgba(224, 79, 79, 0.4); color: #ffc4c4;
+  font-size: 0.92rem;
+}
+.notice {
+  padding: 10px 14px; border-radius: 12px;
+  background: rgba(70, 200, 180, 0.12); border: 1px solid rgba(70, 200, 180, 0.35); color: #d7fff9;
+  font-size: 0.92rem;
+}
+.success { color: var(--teal); }
+
+.hero { text-align: center; padding: clamp(10px, 3vw, 24px) 0 10px; }
+.hero .logo-big { width: 94px; height: 94px; margin: 0 auto 14px; display: block; }
+.hero h1 { margin-bottom: 10px; }
+.hero .lead { font-size: clamp(1.02rem, 2.2vw, 1.22rem); color: var(--muted); max-width: 680px; margin: 0 auto 22px; }
+.hero-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+
+.mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.mode-card { display: flex; flex-direction: column; gap: 10px; position: relative; }
+.mode-card h3 { margin: 0; }
+.mode-card p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+.mode-card .btn { margin-top: auto; }
+.mode-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(244, 185, 66, 0.16); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.join-hint { margin-top: 16px; text-align: center; color: var(--muted); font-size: 0.92rem; }
+
+.phase-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+.phase-head h1, .phase-head h2 { margin: 0 0 4px; }
+.phase-head .sub { color: var(--muted); margin: 0; }
+.phase-clock {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(8, 5, 14, 0.52); border: 1px solid var(--line);
+  padding: 9px 14px; border-radius: 14px;
+  font-family: "Bahnschrift", "Trebuchet MS", sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--gold-soft);
+  white-space: nowrap;
+}
+.phase-clock.low { color: #ffb1a9; border-color: rgba(255, 107, 94, 0.5); }
+.phase-clock small { display: block; font-family: "Segoe UI", sans-serif; font-size: 0.7rem; font-weight: 400; color: var(--muted); }
+
+.stepper { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.step-dot { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); padding: 5px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.09); }
+.step-dot.active { color: #21150b; background: var(--gold); border-color: var(--gold); font-weight: 700; }
+.step-dot.done { color: var(--teal); border-color: rgba(70, 200, 180, 0.35); }
+
+.paper-card {
+  background:
+    repeating-linear-gradient(180deg, rgba(95, 71, 56, 0.06) 0, rgba(95, 71, 56, 0.06) 1px, transparent 1px, transparent 30px),
+    var(--paper);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: clamp(18px, 2.3vw, 28px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(95, 71, 56, 0.16);
+  position: relative;
+}
+.paper-card h3, .paper-card h2 { color: var(--ink); }
+.paper-card .muted { color: var(--ink-soft); }
+.paper-card .eyebrow { color: #9a5c18; }
+.paper-card + .paper-card { margin-top: 14px; }
+.story-text { font-size: clamp(1rem, 1.8vw, 1.16rem); line-height: 1.62; margin: 0; }
+.story-text strong { color: #7e3a13; }
+
+.phase-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 20px; }
+
+.rules-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.rule-step { background: rgba(42, 26, 19, 0.07); border: 1px solid rgba(42, 26, 19, 0.12); border-radius: 12px; padding: 12px 14px; font-size: 0.92rem; color: var(--ink); }
+.rule-step b { display: block; font-family: "Bahnschrift", "Trebuchet MS", sans-serif; font-size: 1.05rem; color: #7e3a13; margin-bottom: 3px; }
+
+.timer-bar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin: 10px 0 0; }
+.timer-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: inherit; transition: width 0.5s linear; }
+
+.roster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.guest-card {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px; padding: 12px;
+}
+.guest-avatar {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--gold), var(--coral));
+  color: #2a170a; font-family: "Bahnschrift", "Trebuchet MS", sans-serif; font-weight: 700; font-size: 1.02rem;
+}
+.guest-name { font-weight: 700; line-height: 1.25; }
+.guest-role { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
+.guest-traits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.trait { font-size: 0.77rem; padding: 2px 8px; border-radius: 999px; background: rgba(244, 185, 66, 0.12); border: 1px solid rgba(244, 185, 66, 0.22); color: var(--gold-soft); }
+.guest-player { color: var(--teal); font-weight: 600; }
+
+.dossier { border-radius: 18px; overflow: hidden; border: 1px solid rgba(95, 71, 56, 0.2); background: var(--paper); color: var(--ink); }
+.dossier.culprit { border-color: rgba(224, 79, 79, 0.65); box-shadow: 0 0 0 3px rgba(224, 79, 79, 0.18); }
+.dossier-head {
+  background: #2a1a13; color: var(--paper); padding: 16px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.dossier.culprit .dossier-head { background: #6f1f1f; }
+.dossier-head .name { font-family: "Bahnschrift", "Trebuchet MS", sans-serif; font-size: 1.48rem; font-weight: 700; line-height: 1.1; }
+.dossier-head .real { font-size: 0.82rem; opacity: 0.8; margin-top: 4px; }
+.dossier-stamp { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid currentColor; padding: 4px 9px; border-radius: 6px; transform: rotate(-3deg); font-weight: 700; }
+.dossier-body { padding: 18px 20px 20px; display: grid; gap: 12px; }
+.dossier-role { font-size: 1rem; color: var(--ink-soft); font-style: italic; }
+.dossier-row { display: grid; grid-template-columns: 170px 1fr; gap: 8px 14px; padding: 11px 13px; border-radius: 10px; background: rgba(42, 26, 19, 0.055); }
+.dossier-row .label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: #8a4b16; }
+.dossier-row .value { font-size: 0.97rem; line-height: 1.5; }
+.dossier-row.warn { background: rgba(224, 79, 79, 0.11); border: 1px solid rgba(224, 79, 79, 0.25); }
+.dossier-row.warn .label { color: #9c1f1f; }
+.dossier-note { font-size: 0.9rem; color: var(--ink-soft); padding-top: 4px; }
+
+.question-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: q; }
+.question-list li { counter-increment: q; display: flex; gap: 12px; align-items: flex-start; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 14px; }
+.question-list li::before { content: counter(q); flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #26170c; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; }
+
+.evidence-list { display: grid; gap: 12px; }
+.evidence-card {
+  background: var(--paper); color: var(--ink); border-radius: 14px; padding: 16px 18px;
+  border-left: 7px solid var(--coral); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+  position: relative;
+}
+.evidence-card .ev-title { font-family: "Bahnschrift", "Trebuchet MS", sans-serif; font-weight: 700; color: #7e3a13; margin-bottom: 4px; font-size: 1.02rem; }
+.evidence-card.locked { background: rgba(255, 255, 255, 0.045); color: var(--muted); border: 1px dashed rgba(255, 255, 255, 0.18); box-shadow: none; }
+.evidence-card .ev-text { font-size: 1rem; line-height: 1.55; }
+
+.overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(7, 4, 12, 0.9);
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px; overflow-y: auto;
+}
+.overlay-inner { width: min(720px, 100%); max-height: 96vh; overflow-y: auto; padding: 4px; }
+.overlay-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 14px; }
+
+.lobby-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.player-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.9rem; }
+.player-pill button { border: 0; background: none; color: var(--muted); padding: 0 2px; font-size: 1.05rem; line-height: 1; }
+.player-pill button:hover { color: var(--coral); }
+
+.link-box { word-break: break-all; background: rgba(8, 5, 14, 0.55); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; font-family: "Consolas", "Courier New", monospace; font-size: 0.93rem; color: var(--gold-soft); }
+.join-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 14px; }
+.big-code { font-family: "Bahnschrift", "Trebuchet MS", sans-serif; letter-spacing: 0.2em; font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; color: var(--gold); line-height: 1; }
+
+.vote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.vote-option {
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  padding: 11px 13px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05); color: var(--text); width: 100%;
+}
+.vote-option:hover { border-color: rgba(244, 185, 66, 0.6); }
+.vote-option.selected { background: rgba(244, 185, 66, 0.19); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.vote-option:disabled { opacity: 0.4; cursor: not-allowed; }
+.vote-option .v-name { font-weight: 700; line-height: 1.25; }
+.vote-option .v-char { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+.vote-tally { display: grid; gap: 10px; margin-top: 12px; }
+.tally-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); }
+.tally-row.culprit-row { border-color: rgba(255, 107, 94, 0.6); background: rgba(255, 107, 94, 0.1); }
+.tally-bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); margin-top: 7px; overflow: hidden; }
+.tally-bar span { display: block; height: 100%; background: var(--gold); border-radius: inherit; }
+.tally-count { font-family: "Bahnschrift", "Trebuchet MS", sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--gold-soft); }
+.reveal-banner { border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; border: 1px solid var(--line); background: rgba(244, 185, 66, 0.1); }
+.reveal-banner.lose { background: rgba(255, 107, 94, 0.12); border-color: rgba(255, 107, 94, 0.4); }
+.reveal-banner h2 { margin-bottom: 4px; }
+.reveal-answer { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 10px 0 4px; }
+.reveal-answer .big-char { font-family: "Bahnschrift", "Trebuchet MS", sans-serif; font-size: 1.7rem; font-weight: 800; color: var(--gold); }
+.detail-box { background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 14px 16px; margin-top: 12px; }
+.detail-box h3 { margin-bottom: 8px; font-size: 1.1rem; }
+details { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; background: rgba(255, 255, 255, 0.035); padding: 11px 14px; margin-top: 12px; }
+details > summary { cursor: pointer; font-weight: 700; color: var(--gold-soft); }
+details[open] > summary { margin-bottom: 12px; }
+
+.player-hero { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.player-hero h2 { margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.gap { margin-top: 14px; }
+.center { text-align: center; }
+.inline-list { margin: 0; padding-left: 1.2em; }
+.inline-list li { margin-bottom: 4px; }
+.kbd { font-family: Consolas, monospace; font-size: 0.88em; padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); }
+.footer-note { color: var(--muted); font-size: 0.82rem; text-align: center; margin-top: 22px; }
+
+@media (max-width: 760px) {
+  .mode-grid, .rules-grid, .roster-grid, .join-panel, .vote-grid { grid-template-columns: 1fr; }
+  .dossier-row { grid-template-columns: 1fr; gap: 2px; }
+  .wrap { padding-top: 16px; }
+  .topbar { padding: 10px 14px; }
+  .brand-sub { display: none; }
+  .phase-clock { font-size: 1.12rem; }
+  .card { padding: 16px; }
+  .btn { min-height: 48px; }
+  .overlay { padding: 10px; }
+  .overlay-inner { max-height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+  <script>(function (root, factory) {
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.DetectiveGame = factory();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const PHASES = [
+    { id: 'intro', title: 'Вступление', minutes: 2, subtitle: 'Что случилось и как играть' },
+    { id: 'dossier', title: 'Тайные досье', minutes: 6, subtitle: 'Каждый читает свою роль' },
+    { id: 'intros', title: 'Знакомство', minutes: 10, subtitle: 'Персонаж и алиби' },
+    { id: 'questions', title: 'Допрос', minutes: 14, subtitle: 'Три вопроса по кругу' },
+    { id: 'evidence', title: 'Улики', minutes: 10, subtitle: 'Три подсказки следствия' },
+    { id: 'standoff', title: 'Очная ставка', minutes: 10, subtitle: 'Сверяем алиби и приметы' },
+    { id: 'vote', title: 'Голосование', minutes: 4, subtitle: 'Кто взял Золотую Сову?' },
+    { id: 'reveal', title: 'Развязка', minutes: 4, subtitle: 'Правда и разбор дела' }
+  ];
+
+  const STORY = 'Семья Аслановых собралась в старом особняке на традиционный ужин. На почётном месте в гостиной стояла «Золотая Сова» — переходящий кубок за победу в семейных настолках. После десерта все вышли на веранду смотреть, как кот Кузя охотится на фонарик. Когда вернулись, Совы не было. В гостиной в тот момент никого не должно было быть: каждый говорит, что был на кухне, на веранде или в библиотеке. Но кто-то из вас говорит неправду. Сову взяли ради шутки, чтобы подшутить над семейным чемпионом, но теперь признаваться уже поздно. Сыщики, вперёд!';
+
+  const QUESTIONS = [
+    'Где ты был или была, когда погас свет? Кто может это подтвердить?',
+    'Что ты прячешь в кармане или сумочке? Признавайся, мы всё равно узнаем.',
+    'Кого ты подозреваешь и почему? Назови одну улику или одну странность в поведении.'
+  ];
+
+  const CHARACTERS = [
+    {
+      id: 'baba-nyura',
+      charName: 'Баба Нюра',
+      role: 'главная по пирожкам и семейным новостям',
+      food: 'пирожки',
+      color: 'золотистый',
+      hobby: 'вязание',
+      secret: 'Тайком подкармливаю кота пирожками и говорю, что они пропали сами.',
+      goal: 'Скажи слово «лапочка» трём разным игрокам.'
+    },
+    {
+      id: 'deda-fedya',
+      charName: 'Деда Федя',
+      role: 'чемпион дивана и кроссвордов',
+      food: 'пельмени',
+      color: 'синий',
+      hobby: 'кроссворды',
+      secret: 'Полчаса ищу очки, которые всё это время висят на лбу.',
+      goal: 'Расскажи старый семейный анекдот.'
+    },
+    {
+      id: 'tyotya-lyusya',
+      charName: 'Тётя Люся',
+      role: 'директор семейного чата',
+      food: 'оливье',
+      color: 'зелёный',
+      hobby: 'вязание',
+      secret: 'Веду семейный чат под кодовым названием «Секретные материалы».',
+      goal: 'Узнай, что у кого-нибудь из игроков лежит в кармане.'
+    },
+    {
+      id: 'dyadya-grisha',
+      charName: 'Дядя Гриша',
+      role: 'мастер шашлыка и громких тостов',
+      food: 'шашлык',
+      color: 'бордовый',
+      hobby: 'рыбалка',
+      secret: 'Обожаю последний кусок торта и всё отрицаю.',
+      goal: 'Произнеси тост из трёх слов.'
+    },
+    {
+      id: 'maks',
+      charName: 'Макс',
+      role: 'племянник-геймер и знаток мемов',
+      food: 'пельмени',
+      color: 'зелёный',
+      hobby: 'видеоигры',
+      secret: 'Боюсь щекотки и готов спорить об этом до утра.',
+      goal: 'Объясни бабушке или дедушке один современный мем.'
+    },
+    {
+      id: 'anya',
+      charName: 'Аня',
+      role: 'студентка-художница',
+      food: 'пирожки',
+      color: 'бордовый',
+      hobby: 'видеоигры',
+      secret: 'Рисую шаржи на родственников в блокноте.',
+      goal: 'Сделай комплимент трём разным игрокам.'
+    },
+    {
+      id: 'dyadya-vitya',
+      charName: 'Дядя Витя',
+      role: 'сосед, пришёл за солью и остался ужинать',
+      food: 'оливье',
+      color: 'синий',
+      hobby: 'рыбалка',
+      secret: 'Принёс с собой контейнер, чтобы забрать салат.',
+      goal: 'Найди того, кто взял последний огурец.'
+    },
+    {
+      id: 'lena',
+      charName: 'Лена',
+      role: 'фитнес-мама, считает шаги даже за столом',
+      food: 'оливье',
+      color: 'зелёный',
+      hobby: 'кроссворды',
+      secret: 'Прячу конфеты в спортивной сумке.',
+      goal: 'Предложи всем сделать разминку.'
+    },
+    {
+      id: 'kostya',
+      charName: 'Костя',
+      role: 'знаток правил настолок',
+      food: 'пельмени',
+      color: 'золотистый',
+      hobby: 'видеоигры',
+      secret: 'Иногда жульничаю в «Монополии», но только чуть-чуть.',
+      goal: 'Объясни любое правило игры так, чтобы все заскучали.'
+    },
+    {
+      id: 'sonya',
+      charName: 'Соня',
+      role: 'юный детектив с блокнотом',
+      food: 'пирожки',
+      color: 'зелёный',
+      hobby: 'рыбалка',
+      secret: 'Веду тайный дневник наблюдений за роднёй.',
+      goal: 'Найди три «отпечатка» или следа на мебели.'
+    },
+    {
+      id: 'kot-kuzya',
+      charName: 'Кот Кузя',
+      role: 'пушистый свидетель, но сегодня он тоже гость',
+      food: 'шашлык',
+      color: 'золотистый',
+      hobby: 'кроссворды',
+      secret: 'Стащил одну котлету и смотрю честными глазами.',
+      goal: 'Мяукни в ответ на прямой вопрос.'
+    },
+    {
+      id: 'tyotya-roza',
+      charName: 'Тётя Роза',
+      role: 'королева тортов и караоке',
+      food: 'шашлык',
+      color: 'бордовый',
+      hobby: 'вязание',
+      secret: 'Тайком подпеваю песням только в машине.',
+      goal: 'Спой одну строчку любой песни.'
+    }
+  ];
+
+  function shuffle(items, rng) {
+    const copy = items.slice();
+    const rand = rng || Math.random;
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rand() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function generateCase(players, options) {
+    if (!Array.isArray(players) || players.length < 5 || players.length > 10) {
+      throw new Error('Для игры нужно от 5 до 10 игроков.');
+    }
+    const rng = options && typeof options.rng === 'function' ? options.rng : Math.random;
+    const cast = shuffle(CHARACTERS, rng).slice(0, players.length);
+    const people = players.map(function (player, index) {
+      const character = cast[index];
+      return {
+        id: String(player.id),
+        name: String(player.name || ('Игрок ' + (index + 1))),
+        charId: character.id,
+        charName: character.charName,
+        role: character.role,
+        food: character.food,
+        color: character.color,
+        hobby: character.hobby,
+        secret: character.secret,
+        goal: character.goal
+      };
+    });
+
+    const culpritIndex = Math.floor(rng() * people.length);
+    const culprit = people[culpritIndex];
+    const innocents = people.filter(function (_, index) { return index !== culpritIndex; });
+    const shuffledInnocents = shuffle(innocents, rng);
+    const rooms = ['Кухня', 'Веранда', 'Библиотека'];
+    const roomMembers = { 'Кухня': [], 'Веранда': [], 'Библиотека': [] };
+    shuffledInnocents.forEach(function (person, index) {
+      const room = rooms[index % rooms.length];
+      roomMembers[room].push(person);
+    });
+
+    let claimedRoom = rooms[0];
+    let bestCount = -1;
+    rooms.forEach(function (room) {
+      const count = roomMembers[room].length;
+      if (count > bestCount) {
+        bestCount = count;
+        claimedRoom = room;
+      }
+    });
+    const witnesses = roomMembers[claimedRoom];
+    const witnessNames = witnesses.map(function (person) { return person.name; });
+
+    const dossiers = {};
+    people.forEach(function (person) {
+      const isCulprit = person.id === culprit.id;
+      if (isCulprit) {
+        dossiers[person.id] = {
+          id: person.id,
+          name: person.name,
+          charId: person.charId,
+          charName: person.charName,
+          role: person.role,
+          food: person.food,
+          color: person.color,
+          hobby: person.hobby,
+          secret: person.secret,
+          goal: person.goal,
+          isCulprit: true,
+          realRoom: 'Гостиная',
+          claimRoom: claimedRoom,
+          claimWitnesses: witnessNames,
+          roommates: []
+        };
+      } else {
+        const room = rooms.find(function (r) {
+          return roomMembers[r].some(function (member) { return member.id === person.id; });
+        }) || 'Кухня';
+        const mates = roomMembers[room]
+          .filter(function (member) { return member.id !== person.id; })
+          .map(function (member) { return member.name; });
+        dossiers[person.id] = {
+          id: person.id,
+          name: person.name,
+          charId: person.charId,
+          charName: person.charName,
+          role: person.role,
+          food: person.food,
+          color: person.color,
+          hobby: person.hobby,
+          secret: person.secret,
+          goal: person.goal,
+          isCulprit: false,
+          realRoom: room,
+          claimRoom: room,
+          claimWitnesses: [],
+          roommates: mates
+        };
+      }
+    });
+
+    const evidence = [
+      {
+        id: 'food',
+        title: 'Улика 1: вкусный след',
+        text: 'На стекле шкафа в гостиной явно пахло: ' + culprit.food + '. Такой запах мог остаться только у того, кто это обожает.'
+      },
+      {
+        id: 'color',
+        title: 'Улика 2: цветная нитка',
+        text: 'На ковре нашли нитку цвета «' + culprit.color + '». Похититель был в своём любимом цвете.'
+      },
+      {
+        id: 'hobby',
+        title: 'Улика 3: след увлечения',
+        text: 'В зале осталась зацепка: любимое занятие похитителя — «' + culprit.hobby + '».'
+      }
+    ];
+
+    const witnessText = witnessNames.length
+      ? witnessNames.join(', ')
+      : 'никто из присутствующих';
+
+    const explanation =
+      'Похититель — ' + culprit.charName + ' (игрок ' + culprit.name + '). ' +
+      'Настоящее место в момент пропажи — гостиная. ' +
+      'Легенда про «' + claimedRoom + '» не подтвердилась: свидетели (' + witnessText + ') не видели там похитителя. ' +
+      'Все три улики указывают на одного человека: любимая еда — ' + culprit.food + ', любимый цвет — ' + culprit.color + ', увлечение — ' + culprit.hobby + '.';
+
+    const roster = people.map(function (person) {
+      return {
+        id: person.id,
+        name: person.name,
+        charId: person.charId,
+        charName: person.charName,
+        role: person.role,
+        food: person.food,
+        color: person.color,
+        hobby: person.hobby
+      };
+    });
+
+    return {
+      version: 1,
+      generatedAt: Date.now(),
+      title: 'Тайна Золотой Совы',
+      story: STORY,
+      questions: QUESTIONS,
+      players: people,
+      roster: roster,
+      evidence: evidence,
+      dossiers: dossiers,
+      rooms: rooms,
+      culpritId: culprit.id,
+      solution: {
+        culpritId: culprit.id,
+        culpritCharName: culprit.charName,
+        culpritPlayerName: culprit.name,
+        claimedRoom: claimedRoom,
+        witnesses: witnessNames,
+        explanation: explanation
+      }
+    };
+  }
+
+  function tallyVotes(players, votes, culpritId) {
+    const counts = {};
+    players.forEach(function (player) { counts[player.id] = 0; });
+    Object.keys(votes || {}).forEach(function (voterId) {
+      const suspectId = votes[voterId];
+      if (Object.prototype.hasOwnProperty.call(counts, suspectId)) {
+        counts[suspectId] += 1;
+      }
+    });
+    let maxVotes = 0;
+    let leaders = [];
+    players.forEach(function (player) {
+      const count = counts[player.id] || 0;
+      if (count > maxVotes) {
+        maxVotes = count;
+        leaders = [player.id];
+      } else if (count === maxVotes && count > 0) {
+        leaders.push(player.id);
+      }
+    });
+    return {
+      culpritId: culpritId,
+      counts: counts,
+      maxVotes: maxVotes,
+      leaders: leaders,
+      familyWins: leaders.length === 1 && leaders[0] === culpritId
+    };
+  }
+
+  return {
+    PHASES: PHASES,
+    STORY: STORY,
+    QUESTIONS: QUESTIONS,
+    CHARACTERS: CHARACTERS,
+    generateCase: generateCase,
+    tallyVotes: tallyVotes
+  };
+});
+</script>
+  <script>/* Тайна Золотой Совы — клиентская часть игры */
+(function () {
+  'use strict';
+
+  const Game = window.DetectiveGame;
+  const PHASES = Game.PHASES;
+  const MIN_PLAYERS = 5;
+  const MAX_PLAYERS = 10;
+  const STORE_LOCAL = 'goldenowl_local_v2';
+  const STORE_PLAYER = 'goldenowl_player_v2';
+  const STORE_HOST = 'goldenowl_host_v2';
+
+  const ui = {
+    screen: 'landing',
+    busy: false,
+    error: '',
+    flash: '',
+    savedLocal: null,
+    localDraft: [],
+    localDraftName: '',
+    local: null,
+    host: null,
+    player: null,
+    join: { code: '', name: '', error: '' },
+    modal: null,
+    ballotChoice: null,
+    selectedVote: null,
+    lastStateJson: '',
+    pollTimer: null,
+    polling: false
+  };
+
+  const appEl = document.getElementById('app');
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function phaseInfo(id) {
+    return PHASES.find(function (p) { return p.id === id; }) || PHASES[0];
+  }
+
+  function nextPhaseId(currentId) {
+    const index = PHASES.findIndex(function (p) { return p.id === currentId; });
+    return PHASES[Math.min(index + 1, PHASES.length - 1)].id;
+  }
+
+  function initials(name) {
+    return String(name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(function (part) { return part[0]; }).join('').toUpperCase();
+  }
+
+  function normalizeCode(value) {
+    return String(value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+  }
+
+  function formatClock(totalSeconds) {
+    const sec = Math.max(0, Math.round(totalSeconds));
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  function remainingInfo(startedAt, minutes) {
+    if (!startedAt) return { remaining: minutes * 60, percent: 100, low: false };
+    const total = minutes * 60;
+    const elapsed = Math.max(0, (Date.now() - startedAt) / 1000);
+    const remaining = Math.max(0, total - elapsed);
+    return { remaining: remaining, percent: Math.max(0, Math.min(100, (remaining / total) * 100)), low: remaining <= 60 };
+  }
+
+  function logo(className) {
+    return '<svg class="' + className + '" viewBox="0 0 64 64" aria-hidden="true">' +
+      '<rect x="2" y="2" width="60" height="60" rx="16" fill="#F4B942"/>' +
+      '<circle cx="23" cy="29" r="11" fill="#2A1A13"/><circle cx="41" cy="29" r="11" fill="#2A1A13"/>' +
+      '<circle cx="23" cy="29" r="4.5" fill="#FFF3D8"/><circle cx="41" cy="29" r="4.5" fill="#FFF3D8"/>' +
+      '<circle cx="23" cy="29" r="2" fill="#2A1A13"/><circle cx="41" cy="29" r="2" fill="#2A1A13"/>' +
+      '<path d="M32 34 L27 43 L37 43 Z" fill="#FF6B5E"/>' +
+      '<path d="M18 48 Q32 56 46 48" fill="none" stroke="#2A1A13" stroke-width="3" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+
+  function topbar(subtitle, rightHtml) {
+    return '<header class="topbar">' +
+      '<div class="brand">' + logo('brand-mark') +
+      '<div class="brand-text"><div class="brand-title">Семья Аслановы</div><div class="brand-sub">' + esc(subtitle || 'Тайна Золотой Совы') + '</div></div></div>' +
+      '<div class="topbar-right">' + (rightHtml || '') + '</div></header>';
+  }
+
+  function phaseHeader(phaseId, startedAt, showStepper) {
+    const phase = phaseInfo(phaseId);
+    const info = remainingInfo(startedAt, phase.minutes);
+    const idx = PHASES.findIndex(function (p) { return p.id === phaseId; });
+    let stepper = '';
+    if (showStepper) {
+      stepper = '<div class="stepper" aria-label="Этапы игры">' + PHASES.map(function (p, i) {
+        const cls = i === idx ? 'active' : (i < idx ? 'done' : '');
+        return '<span class="step-dot ' + cls + '">' + (i + 1) + '. ' + esc(p.title) + '</span>';
+      }).join('') + '</div>';
+    }
+    return stepper +
+      '<div class="phase-head">' +
+      '<div><div class="eyebrow">Этап ' + (idx + 1) + ' из ' + PHASES.length + '</div>' +
+      '<h1>' + esc(phase.title) + '</h1><p class="sub">' + esc(phase.subtitle) + '</p></div>' +
+      '<div class="phase-clock' + (info.low ? ' low' : '') + '" data-started="' + (startedAt || '') + '" data-minutes="' + phase.minutes + '" aria-label="Осталось времени">' + formatClock(info.remaining) + '</div>' +
+      '</div>' +
+      '<div class="timer-bar"><span data-timer-bar data-started="' + (startedAt || '') + '" data-minutes="' + phase.minutes + '" style="width:' + info.percent + '%"></span></div>';
+  }
+
+  function updateClocks() {
+    document.querySelectorAll('.phase-clock[data-minutes], [data-timer-bar][data-minutes]').forEach(function (el) {
+      const minutes = Number(el.getAttribute('data-minutes') || 0);
+      const startedRaw = el.getAttribute('data-started') || '';
+      const startedAt = startedRaw ? Number(startedRaw) : null;
+      const info = remainingInfo(startedAt, minutes);
+      if (el.hasAttribute('data-timer-bar')) {
+        el.style.width = info.percent + '%';
+      } else {
+        el.textContent = formatClock(info.remaining);
+        el.classList.toggle('low', info.low);
+      }
+    });
+  }
+  setInterval(updateClocks, 500);
+
+  async function api(path, payload) {
+    const res = await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload || {})
+    });
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok || !data || data.ok === false) {
+      throw new Error((data && data.error) || ('Ошибка сервера (' + res.status + ')'));
+    }
+    return data;
+  }
+
+  async function apiGet(path) {
+    const res = await fetch(path, { cache: 'no-store' });
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok || !data || data.ok === false) {
+      const err = new Error((data && data.error) || ('Ошибка сервера (' + res.status + ')'));
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function saveLocal() {
+    try {
+      if (ui.local) localStorage.setItem(STORE_LOCAL, JSON.stringify(ui.local));
+      else localStorage.removeItem(STORE_LOCAL);
+    } catch (e) { /* хранилище может быть недоступно */ }
+  }
+
+  function loadSavedLocal() {
+    try {
+      const raw = localStorage.getItem(STORE_LOCAL);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!data || !data.caseData || !Array.isArray(data.players)) return null;
+      return data;
+    } catch (e) { return null; }
+  }
+
+  function savePlayerSession(session) {
+    try { localStorage.setItem(STORE_PLAYER, JSON.stringify(session)); } catch (e) {}
+  }
+  function loadPlayerSession() {
+    try { return JSON.parse(localStorage.getItem(STORE_PLAYER) || 'null'); } catch (e) { return null; }
+  }
+  function clearPlayerSession() {
+    try { localStorage.removeItem(STORE_PLAYER); } catch (e) {}
+  }
+  function saveHostSession(session) {
+    try { sessionStorage.setItem(STORE_HOST, JSON.stringify(session)); } catch (e) {}
+  }
+  function loadHostSession() {
+    try { return JSON.parse(sessionStorage.getItem(STORE_HOST) || 'null'); } catch (e) { return null; }
+  }
+  function clearHostSession() {
+    try { sessionStorage.removeItem(STORE_HOST); } catch (e) {}
+  }
+
+  function stopPolling() {
+    if (ui.pollTimer) { clearInterval(ui.pollTimer); ui.pollTimer = null; }
+  }
+
+  function startPolling() {
+    stopPolling();
+    ui.pollTimer = setInterval(pollNow, 1000);
+    pollNow();
+  }
+
+  async function pollNow() {
+    if (ui.polling) return;
+    if (ui.screen !== 'host' && ui.screen !== 'player') return;
+    ui.polling = true;
+    try {
+      let data;
+      if (ui.screen === 'host' && ui.host) {
+        data = await apiGet('/api/state?code=' + encodeURIComponent(ui.host.code) + '&host=' + encodeURIComponent(ui.host.hostToken));
+        const json = JSON.stringify(data.state);
+        if (json !== ui.lastStateJson) {
+          ui.host.state = data.state;
+          ui.lastStateJson = json;
+          render();
+        }
+      } else if (ui.screen === 'player' && ui.player) {
+        data = await apiGet('/api/state?code=' + encodeURIComponent(ui.player.code) + '&token=' + encodeURIComponent(ui.player.token));
+        const json = JSON.stringify(data.state);
+        if (json !== ui.lastStateJson) {
+          ui.player.state = data.state;
+          ui.lastStateJson = json;
+          render();
+        }
+      }
+    } catch (err) {
+      if (err && (err.status === 404 || err.status === 403)) {
+        stopPolling();
+        const wasHost = ui.screen === 'host';
+        clearPlayerSession();
+        clearHostSession();
+        ui.host = null; ui.player = null; ui.modal = null; ui.lastStateJson = '';
+        ui.screen = wasHost ? 'landing' : 'join';
+        ui.error = 'Комната не найдена или игра была перезапущена.';
+        render();
+      }
+    } finally {
+      ui.polling = false;
+    }
+  }
+
+  function render() {
+    if (ui.screen === 'landing') appEl.innerHTML = renderLanding();
+    else if (ui.screen === 'join') appEl.innerHTML = renderJoin();
+    else if (ui.screen === 'local') appEl.innerHTML = renderLocal();
+    else if (ui.screen === 'host') appEl.innerHTML = renderHost();
+    else if (ui.screen === 'player') appEl.innerHTML = renderPlayer();
+    else appEl.innerHTML = renderLanding();
+    if (ui.modal) appEl.insertAdjacentHTML('beforeend', renderModal());
+    updateClocks();
+  }
+
+  function renderLanding() {
+    const save = ui.savedLocal;
+    let saveBanner = '';
+    if (save) {
+      const ph = phaseInfo(save.phase);
+      saveBanner = '<div class="card" style="margin-bottom:16px">' +
+        '<div class="card-title"><h3>Незаконченная игра</h3><span class="chip gold">' + esc(ph.title) + '</span></div>' +
+        '<p class="muted small">Игроков: ' + save.players.length + '. Можно продолжить с того же места или начать новую.</p>' +
+        '<div class="btn-row"><button class="btn primary" data-action="resume-local">Продолжить</button>' +
+        '<button class="btn ghost" data-action="discard-local">Начать новую</button></div></div>';
+    }
+    return topbar('Тайна Золотой Совы') +
+      '<main class="wrap">' +
+      '<section class="hero">' + logo('logo-big') +
+      '<div class="eyebrow">Семья Аслановы</div>' +
+      '<h1>Тайна Золотой Совы</h1>' +
+      '<p class="lead">Семейный ужин, погасший свет и пропавший переходящий кубок. Один час, один похититель и компания родственников, которым нельзя верить на слово.</p>' +
+      '<div class="hero-badges"><span class="chip gold">5–10 игроков</span><span class="chip">около 60 минут</span><span class="chip">семейный юмор</span><span class="chip">без ведущего</span></div>' +
+      '</section>' +
+      (ui.error ? '<div class="error">' + esc(ui.error) + '</div>' : '') +
+      (ui.flash ? '<div class="notice">' + esc(ui.flash) + '</div>' : '') +
+      saveBanner +
+      '<section class="mode-grid" style="grid-template-columns:minmax(0,1fr);max-width:760px;margin-left:auto;margin-right:auto">' +
+      '<article class="card mode-card"><div class="mode-icon">' + logo('brand-mark') + '</div>' +
+      '<h3>Играть с одного экрана</h3><p>Один ноутбук, планшет или телефон на всех. Тайные досье и голоса передаём по кругу: экран видит только один игрок.</p>' +
+      '<button class="btn teal block" data-action="open-local">Начать игру</button>' +
+      '</article>' +
+      '</section>' +
+      '<p class="footer-note">Игра работает без интернета и регистрации.</p>' +
+      '</main>';
+  }
+
+  function renderJoin() {
+    return topbar('Вход в комнату') +
+      '<main class="wrap narrow"><div class="card">' +
+      '<div class="eyebrow">Телефон игрока</div><h1>Присоединиться к игре</h1>' +
+      '<p class="muted">Введи код комнаты с общего экрана и своё имя. Оно появится в списке игроков.</p>' +
+      '<form data-form="join" class="stack">' +
+      '<div class="field"><label for="join-code">Код комнаты</label>' +
+      '<input class="input code" id="join-code" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="НАПРИМЕР, K7QF" value="' + esc(ui.join.code) + '" required></div>' +
+      '<div class="field"><label for="join-name">Твоё имя</label>' +
+      '<input class="input" id="join-name" name="name" maxlength="24" autocomplete="given-name" placeholder="Как тебя звать?" value="' + esc(ui.join.name) + '" required></div>' +
+      (ui.join.error ? '<div class="error">' + esc(ui.join.error) + '</div>' : '') +
+      '<div class="btn-row"><button class="btn primary" type="submit">Войти в игру</button>' +
+      '<button class="btn ghost" type="button" data-action="go-landing">Назад</button></div>' +
+      '</form></div></main>';
+  }
+
+  function rosterGoals(caseData) {
+    if (!caseData || !caseData.dossiers) return [];
+    return (caseData.roster || []).map(function (person) {
+      const d = caseData.dossiers[person.id] || {};
+      return { id: person.id, name: person.name, charName: person.charName, goal: d.goal || '' };
+    });
+  }
+
+  function renderRoster(roster) {
+    if (!roster || !roster.length) return '';
+    return '<div class="roster-grid">' + roster.map(function (person) {
+      return '<article class="guest-card">' +
+        '<div class="guest-avatar">' + esc(initials(person.charName)) + '</div>' +
+        '<div><div class="guest-name">' + esc(person.charName) + '</div>' +
+        '<div class="guest-role">' + esc(person.role) + '</div>' +
+        '<div class="guest-player">Игрок: ' + esc(person.name) + '</div>' +
+        '<div class="guest-traits"><span class="trait">Еда: ' + esc(person.food) + '</span><span class="trait">Цвет: ' + esc(person.color) + '</span><span class="trait">Хобби: ' + esc(person.hobby) + '</span></div>' +
+        '</div></article>';
+    }).join('') + '</div>';
+  }
+
+  function renderDossier(dossier) {
+    if (!dossier) return '<div class="card">Досье пока недоступно.</div>';
+    const culprit = !!dossier.isCulprit;
+    let extraRows = '';
+    let note = '';
+    if (culprit) {
+      extraRows = '<div class="dossier-row warn"><div class="label">Твоя роль</div><div class="value"><strong>Ты похититель! Золотая Сова у тебя.</strong> Ты пробрался или пробралась в гостиную и взял(а) кубок ради шутки. Теперь признаваться страшно, поэтому держи легенду: «Я был(а) в комнате ' + esc(dossier.claimRoom) + ' вместе с: ' + esc((dossier.claimWitnesses || []).join(', ') || 'никто не видел') + '».</div></div>' +
+        '<div class="dossier-row warn"><div class="label">Где ты был(а) на самом деле</div><div class="value">В гостиной, рядом со шкафом с «Золотой Совой». Держи лицо и следи за уликами!</div></div>';
+      note = 'Это досье — строго секретное. Никому не показывай экран и не рассказывай о своей роли.';
+    } else {
+      const mates = (dossier.roommates || []).join(', ');
+      extraRows = '<div class="dossier-row"><div class="label">Где ты был(а)</div><div class="value">' + esc(dossier.realRoom) + '</div></div>' +
+        '<div class="dossier-row"><div class="label">Кто был рядом</div><div class="value">' + esc(mates || 'никого') + '</div></div>';
+      note = 'Ты не брал(а) Сову. Твоя задача — вспомнить, кто где был, и помочь семье найти похитителя. Если кто-то скажет, что видел тебя в другом месте — он ошибается или врёт.';
+    }
+    return '<section class="dossier' + (culprit ? ' culprit' : '') + '">' +
+      '<div class="dossier-head"><div><div class="name">' + esc(dossier.charName) + '</div><div class="real">Игрок: ' + esc(dossier.name) + '</div></div>' +
+      '<span class="dossier-stamp">' + (culprit ? 'Похититель' : 'Секретно') + '</span></div>' +
+      '<div class="dossier-body">' +
+      '<div class="dossier-role">' + esc(dossier.role) + '</div>' +
+      '<div class="dossier-row"><div class="label">Твои приметы</div><div class="value"><strong>Любимая еда:</strong> ' + esc(dossier.food) + ' · <strong>Любимый цвет:</strong> ' + esc(dossier.color) + ' · <strong>Хобби:</strong> ' + esc(dossier.hobby) + '</div></div>' +
+      extraRows +
+      '<div class="dossier-row"><div class="label">Твоя тайна</div><div class="value">' + esc(dossier.secret) + '</div></div>' +
+      '<div class="dossier-row"><div class="label">Личная цель</div><div class="value">' + esc(dossier.goal) + '</div></div>' +
+      '<div class="dossier-note">' + esc(note) + '</div>' +
+      '</div></section>';
+  }
+
+  function sharedView() {
+    if (ui.screen === 'local' && ui.local) {
+      const local = ui.local;
+      const cd = local.caseData;
+      const result = local.phase === 'reveal' ? Game.tallyVotes(local.players, local.votes, cd.culpritId) : null;
+      return {
+        mode: 'local',
+        code: '',
+        phase: local.phase,
+        startedAt: local.phaseStartedAt,
+        evidenceRevealed: local.evidenceRevealed,
+        players: local.players,
+        roster: cd.roster,
+        evidence: cd.evidence.slice(0, local.evidenceRevealed),
+        allEvidence: cd.evidence,
+        allDossiers: cd.dossiers,
+        story: cd.story,
+        questions: cd.questions,
+        votes: local.votes,
+        votesCount: Object.keys(local.votes || {}).length,
+        caseData: cd,
+        result: result,
+        reveal: cd.solution,
+        goals: rosterGoals(cd)
+      };
+    }
+    if (ui.host && ui.host.state) {
+      const s = ui.host.state;
+      return {
+        mode: 'host',
+        code: ui.host.code,
+        phase: s.phase,
+        startedAt: s.phaseStartedAt,
+        evidenceRevealed: s.evidenceRevealed || 0,
+        players: s.players || [],
+        roster: s.roster || [],
+        evidence: s.evidence || [],
+        allEvidence: s.evidenceAll || s.evidence || [],
+        allDossiers: s.allDossiers || null,
+        story: s.caseStory || s.story || Game.STORY,
+        questions: s.questionsList || s.questions || Game.QUESTIONS,
+        votes: s.votes || {},
+        votesCount: s.votesCount || 0,
+        caseData: null,
+        result: s.result || null,
+        reveal: s.reveal || null,
+        goals: s.goals || [],
+        raw: s
+      };
+    }
+    return null;
+  }
+
+  function renderLocal() {
+    if (!ui.local) return renderLanding();
+    if (ui.local.phase === 'lobby') return renderLocalLobby();
+    const view = sharedView();
+    return renderShared(view);
+  }
+
+  function renderLocalLobby() {
+    const names = ui.localDraft || [];
+    const count = names.length;
+    const enough = count >= MIN_PLAYERS && count <= MAX_PLAYERS;
+    const hint = count < MIN_PLAYERS ? 'Нужно ещё ' + (MIN_PLAYERS - count) + ' игрок' + (MIN_PLAYERS - count === 1 ? '' : (MIN_PLAYERS - count < 5 ? 'а' : 'ов')) + ' — минимум 5.' : (count >= MAX_PLAYERS ? 'Максимум 10 игроков.' : 'Можно начинать! В игре ' + count + ' игрок' + (count < 5 ? 'а' : 'ов') + '.');
+    return topbar('Один экран · подготовка') +
+      '<main class="wrap narrow">' +
+      '<div class="phase-head"><div><div class="eyebrow">Один экран</div><h1>Кто играет?</h1><p class="sub">Добавьте от 5 до 10 игроков. Устройство будут передавать друг другу для досье и голосования.</p></div></div>' +
+      (ui.error ? '<div class="error">' + esc(ui.error) + '</div>' : '') +
+      '<div class="card">' +
+      '<form data-form="local-add" class="btn-row" style="align-items:stretch">' +
+      '<div class="field" style="flex:1;min-width:200px"><label for="local-player-name">Имя игрока</label>' +
+      '<input class="input" id="local-player-name" name="name" maxlength="24" autocomplete="off" placeholder="Например, Мама" value="' + esc(ui.localDraftName || '') + '"></div>' +
+      '<button class="btn primary" type="submit" style="align-self:flex-end">Добавить</button>' +
+      '</form>' +
+      '<div class="lobby-list">' + (names.length ? names.map(function (name, idx) {
+        return '<span class="player-pill">' + esc(name) + ' <button type="button" data-action="local-remove-player" data-index="' + idx + '" aria-label="Убрать ' + esc(name) + '">×</button></span>';
+      }).join('') : '<span class="muted small">Пока никого. Добавьте игроков по одному.</span>') + '</div>' +
+      '<p class="small ' + (enough ? 'success' : 'muted') + '">' + esc(hint) + '</p>' +
+      '<div class="phase-actions"><button class="btn ghost" data-action="local-exit">В меню</button>' +
+      '<button class="btn primary" data-action="local-start-game"' + (enough ? '' : ' disabled') + '>Начать расследование</button></div>' +
+      '</div>' +
+      '<div class="card"><h3>Как проходит игра</h3><ol class="inline-list small muted">' +
+      '<li>Все читают историю и по очереди смотрят своё тайное досье.</li>' +
+      '<li>Знакомятся, допрашивают друг друга и следят за временем.</li>' +
+      '<li>Открывают три улики, сверяют приметы и голосуют.</li>' +
+      '<li>Узнают имя похитителя и разбирают, кто оказался прав.</li></ol></div>' +
+      '</main>';
+  }
+
+  function renderHost() {
+    if (!ui.host) return renderLanding();
+    const state = ui.host.state;
+    const codeChip = '<span class="chip code">' + esc(ui.host.code) + '</span>';
+    if (!state) {
+      return topbar('Комната ' + ui.host.code, codeChip) +
+        '<main class="wrap narrow"><div class="card"><h1>Подключаюсь к комнате…</h1><p class="muted">Если это длится долго, проверь, что сервер игры ещё запущен.</p>' +
+        (ui.error ? '<div class="error">' + esc(ui.error) + '</div>' : '') + '</div></main>';
+    }
+    if (state.phase === 'lobby') return renderHostLobby(state);
+    return renderShared(sharedView());
+  }
+
+  function renderHostLobby(state) {
+    const players = state.players || [];
+    const count = players.length;
+    const link = (ui.host.lanUrls && ui.host.lanUrls[0]) ? ui.host.lanUrls[0] : (location.origin + '/?room=' + ui.host.code);
+    const otherLinks = (ui.host.lanUrls || []).slice(1);
+    const enough = count >= MIN_PLAYERS && count <= MAX_PLAYERS;
+    const hint = count < MIN_PLAYERS ? 'Нужно ещё ' + (MIN_PLAYERS - count) + ' игрок' + (MIN_PLAYERS - count === 1 ? '' : (MIN_PLAYERS - count < 5 ? 'а' : 'ов')) + '. Минимум 5.' : 'Можно начинать!';
+    const right = '<span class="chip code">' + esc(ui.host.code) + '</span><span class="chip">Общий экран</span>';
+    return topbar('Комната ' + ui.host.code, right) +
+      '<main class="wrap medium">' +
+      '<div class="phase-head"><div><div class="eyebrow">Подготовка</div><h1>Подключаем телефоны</h1><p class="sub">Один телефон — один игрок. Ноутбук или ТВ остаётся общим экраном.</p></div>' +
+      '<div class="card" style="padding:14px 18px;margin:0"><div class="eyebrow" style="margin-bottom:4px">Код комнаты</div><div class="big-code">' + esc(ui.host.code) + '</div></div></div>' +
+      (ui.error ? '<div class="error">' + esc(ui.error) + '</div>' : '') +
+      '<div class="card">' +
+      '<h3>Как подключиться</h3>' +
+      '<ol class="inline-list small muted"><li>Подключите телефоны к той же Wi‑Fi сети, что и этот компьютер.</li><li>Откройте на телефонах ссылку ниже или введите код комнаты на главной странице.</li><li>Введите имя и нажмите «Войти в игру».</li></ol>' +
+      '<div class="link-box">' + esc(link) + '</div>' +
+      '<div class="btn-row gap"><button class="btn ghost small" data-action="copy-text" data-text="' + esc(link) + '">Скопировать ссылку</button>' +
+      '<button class="btn ghost small" data-action="copy-text" data-text="' + esc(ui.host.code) + '">Скопировать код</button>' +
+      '<button class="btn ghost small" data-action="reload-link">Обновить адрес</button></div>' +
+      (otherLinks.length ? '<p class="small muted gap">Другие адреса этого компьютера: ' + otherLinks.map(esc).join(', ') + '</p>' : '') +
+      '<div class="divider"></div>' +
+      '<div class="card-title"><h3>Игроки <span class="muted">(' + count + ' из ' + MAX_PLAYERS + ')</span></h3>' +
+      '<span class="chip ' + (enough ? 'gold' : '') + '">' + esc(count < MIN_PLAYERS ? 'Минимум 5' : (count === MAX_PLAYERS ? 'Комплект' : 'Можно начинать')) + '</span></div>' +
+      '<div class="lobby-list">' + (count ? players.map(function (p, i) {
+        return '<span class="player-pill">' + (i + 1) + '. ' + esc(p.name) + '</span>';
+      }).join('') : '<span class="muted small">Пока никто не подключился. Отправьте друзьям ссылку или код.</span>') + '</div>' +
+      '<p class="small ' + (enough ? 'success' : 'muted') + '">' + esc(hint) + '</p>' +
+      '<div class="phase-actions"><button class="btn ghost" data-action="host-exit">В меню</button>' +
+      '<button class="btn primary" data-action="host-start"' + (enough && !ui.busy ? '' : ' disabled') + '>' + (ui.busy ? 'Готовлю дело…' : 'Начать расследование') + '</button></div>' +
+      '</div>' +
+      '<p class="footer-note">Игроки увидят на телефонах свои тайные досье. Ни один телефон не увидит чужую роль.</p>' +
+      '</main>';
+  }
+
+  function renderShared(view) {
+    if (!view) return renderLanding();
+    const right = view.mode === 'host'
+      ? '<span class="chip code">' + esc(view.code) + '</span><span class="chip">Общий экран</span>'
+      : '<span class="chip gold">Один экран</span>';
+    const title = view.mode === 'host' ? ('Общий экран · комната ' + view.code) : 'Один экран';
+    let body = '';
+    if (view.phase === 'intro') body = renderPhaseIntro(view);
+    else if (view.phase === 'dossier') body = renderPhaseDossier(view);
+    else if (view.phase === 'intros') body = renderPhaseIntros(view);
+    else if (view.phase === 'questions') body = renderPhaseQuestions(view);
+    else if (view.phase === 'evidence') body = renderPhaseEvidence(view);
+    else if (view.phase === 'standoff') body = renderPhaseStandoff(view);
+    else if (view.phase === 'vote') body = renderPhaseVote(view);
+    else if (view.phase === 'reveal') body = renderPhaseReveal(view);
+    return topbar(title, right) + '<main class="wrap">' + body + '</main>';
+  }
+
+  function pluralVotes(n) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'голос';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'голоса';
+    return 'голосов';
+  }
+
+  function evidenceCardMarkup(ev, index, revealed) {
+    if (revealed) {
+      return '<article class="evidence-card"><div class="ev-title">' + esc(ev ? ev.title : ('Улика ' + (index + 1))) + '</div>' +
+        '<div class="ev-text">' + esc(ev ? ev.text : '') + '</div></article>';
+    }
+    return '<article class="evidence-card locked"><div class="ev-title">Улика ' + (index + 1) + '</div>' +
+      '<div class="ev-text">Ещё не открыта. Пусть семья сначала обсудит уже известное.</div></article>';
+  }
+
+  function renderPhaseIntro(view) {
+    return phaseHeader('intro', view.startedAt, true) +
+      '<div class="paper-card"><div class="eyebrow">Дело №1 · семейный ужин</div>' +
+      '<h2>Что случилось</h2><p class="story-text">' + esc(view.story || Game.STORY) + '</p></div>' +
+      '<div class="rules-grid">' +
+      '<div class="rule-step"><b>1. Тайные досье</b>Каждый узнаёт своего персонажа, приметы и личную цель. Один из вас знает, где Сова, — но не признается.</div>' +
+      '<div class="rule-step"><b>2. Допрос и улики</b>Слушайте алиби, задавайте вопросы, открывайте улики и сверяйте приметы гостей.</div>' +
+      '<div class="rule-step"><b>3. Голосование</b>Тайно выберите подозреваемого. Если похититель наберёт больше всех голосов — семья победила.</div>' +
+      '</div>' +
+      '<div class="phase-actions"><span class="small muted">Около 60 минут · без ведущего · один или десять — играем от 5 до 10.</span>' +
+      '<button class="btn primary" data-action="phase-next">Раздать досье</button></div>';
+  }
+
+  function renderPhaseDossier(view) {
+    if (view.mode === 'local') {
+      const local = ui.local;
+      const players = view.players;
+      const index = local.dossierIndex || 0;
+      if (index < players.length) {
+        const current = players[index];
+        return phaseHeader('dossier', view.startedAt, true) +
+          '<div class="card">' +
+          '<div class="card-title"><h2>Секретные досье</h2><span class="chip gold">Просмотрено ' + index + ' из ' + players.length + '</span></div>' +
+          '<p class="muted">Передайте устройство игроку <strong>' + esc(current.name) + '</strong>. Остальные в это время не смотрят на экран.</p>' +
+          '<div class="btn-row gap"><button class="btn primary" data-action="local-open-dossier">Показать досье игроку ' + esc(current.name) + '</button></div>' +
+          '<p class="small muted gap">После просмотра нажмите «Скрыть и передать дальше».</p>' +
+          '<div class="divider"></div>' +
+          '<button class="btn ghost small" data-action="local-skip-dossier">Пропустить досье и начать знакомство</button>' +
+          '</div>';
+      }
+      return phaseHeader('dossier', view.startedAt, true) +
+        '<div class="card"><div class="card-title"><h2>Досье розданы</h2><span class="chip gold">Готово</span></div>' +
+        '<p class="muted">Все игроки запомнили свои роли. Теперь каждый по очереди называет персонажа и рассказывает, где был или была во время пропажи Совы.</p>' +
+        '<div class="phase-actions"><span class="small muted">Телефон можно положить на стол.</span><button class="btn primary" data-action="phase-next">Начать знакомство</button></div>' +
+        '</div>';
+    }
+    let buttons = '';
+    if (view.allDossiers) {
+      const rosterById = {};
+      (view.roster || []).forEach(function (p) { rosterById[p.id] = p; });
+      buttons = '<div class="vote-grid gap">' + view.players.map(function (p) {
+        const r = rosterById[p.id] || {};
+        return '<button class="vote-option" type="button" data-action="open-host-dossier" data-id="' + esc(p.id) + '">' +
+          '<span class="guest-avatar">' + esc(initials(r.charName || p.name)) + '</span>' +
+          '<span><span class="v-name">' + esc(r.charName || p.name) + '</span><br><span class="v-char">игрок ' + esc(p.name) + ' — показать досье</span></span></button>';
+      }).join('') + '</div>';
+    }
+    return phaseHeader('dossier', view.startedAt, true) +
+      '<div class="card"><div class="card-title"><h2>Секретные досье</h2><span class="chip gold">' + view.players.length + ' игроков</span></div>' +
+      '<p class="muted">Каждый игрок читает своё досье на телефоне. Экран показывает только имена и публичные приметы.</p>' +
+      '<p class="small muted">Если у кого-то нет телефона или не открылась страница, нажмите на его карточку ниже, передайте ему этот экран, а потом закройте досье.</p>' +
+      buttons +
+      '<div class="phase-actions"><span class="small muted">Никто не должен видеть чужое досье.</span><button class="btn primary" data-action="phase-next">К знакомству</button></div>' +
+      '</div>' +
+      '<p class="footer-note">Когда все запомнят роли, продолжайте. Игроки смогут открыть досье ещё раз на своих телефонах.</p>';
+  }
+
+  function renderPhaseIntros(view) {
+    return phaseHeader('intros', view.startedAt, true) +
+      '<div class="paper-card"><div class="eyebrow">Слово гостям</div><h2>Знакомство</h2>' +
+      '<p class="story-text">Каждый по очереди называет своего персонажа и рассказывает, где он или она был(а), когда пропала Сова. Необязательно выкладывать все секреты — но легенда должна звучать убедительно.</p></div>' +
+      '<div class="card gap"><h3>Очередь выступлений</h3>' +
+      '<div class="roster-grid">' + view.roster.map(function (p, i) {
+        return '<div class="guest-card"><div class="guest-avatar">' + (i + 1) + '</div>' +
+          '<div><div class="guest-name">' + esc(p.charName) + '</div><div class="guest-role">' + esc(p.role) + '</div>' +
+          '<div class="guest-player">Игрок: ' + esc(p.name) + '</div></div></div>';
+      }).join('') + '</div></div>' +
+      '<div class="phase-actions"><span class="small muted">Слушайте алиби: кто-то обязательно назовёт чужую комнату.</span><button class="btn primary" data-action="phase-next">К допросу</button></div>';
+  }
+
+  function renderPhaseQuestions(view) {
+    const questions = view.questions && view.questions.length ? view.questions : Game.QUESTIONS;
+    return phaseHeader('questions', view.startedAt, true) +
+      '<div class="paper-card"><div class="eyebrow">Каждый отвечает по кругу</div><h2>Допрос</h2>' +
+      '<p class="story-text">Можно паясничать, уходить от ответа и задавать встречные вопросы, но родня всё замечает. Если кто-то путается в комнатах — это уже зацепка.</p></div>' +
+      '<div class="card gap"><ol class="question-list">' + questions.map(function (q) {
+        return '<li>' + esc(q) + '</li>';
+      }).join('') + '</ol></div>' +
+      '<div class="phase-actions"><span class="small muted">Три вопроса — примерно по четыре минуты на каждый.</span><button class="btn primary" data-action="phase-next">К уликам</button></div>';
+  }
+
+  function renderPhaseEvidence(view) {
+    const revealed = view.evidenceRevealed || 0;
+    const all = (view.allEvidence && view.allEvidence.length ? view.allEvidence : (view.evidence || []));
+    let cards = '';
+    for (let i = 0; i < 3; i += 1) cards += evidenceCardMarkup(all[i], i, i < revealed);
+    const nextButton = revealed < 3
+      ? '<button class="btn primary" data-action="reveal-evidence">Открыть улику ' + (revealed + 1) + '</button>'
+      : '<button class="btn primary" data-action="phase-next">К очной ставке</button>';
+    const skipButton = revealed < 3
+      ? '<button class="btn ghost" data-action="phase-next">Пропустить к очной ставке</button>'
+      : '';
+    return phaseHeader('evidence', view.startedAt, true) +
+      '<div class="card"><div class="card-title"><h2>Улики следствия</h2><span class="chip gold">Открыто ' + revealed + ' из 3</span></div>' +
+      '<div class="evidence-list">' + cards + '</div>' +
+      '<div class="phase-actions"><span class="small muted">Улики открываются по одной. Сравнивайте их со справочником гостей.</span>' +
+      '<span class="btn-row">' + skipButton + nextButton + '</span></div></div>' +
+      '<div class="card gap"><h3>Справочник гостей</h3>' + renderRoster(view.roster) + '</div>';
+  }
+
+  function renderPhaseStandoff(view) {
+    const all = (view.allEvidence && view.allEvidence.length ? view.allEvidence : (view.evidence || []));
+    let evidenceSummary = '';
+    if (all.length) {
+      evidenceSummary = '<div class="evidence-list">' + all.map(function (ev, i) {
+        return evidenceCardMarkup(ev, i, true);
+      }).join('') + '</div>';
+    }
+    return phaseHeader('standoff', view.startedAt, true) +
+      '<div class="paper-card"><div class="eyebrow">Пора всё сопоставить</div><h2>Очная ставка</h2>' +
+      '<p class="story-text">Сверьте алиби: кто в какой комнате был, кого там видели и чьи приметы совпадают с уликами. Самое время задать неудобные вопросы и вспомнить личные цели.</p></div>' +
+      (evidenceSummary ? '<div class="card gap"><h3>Все улики на столе</h3>' + evidenceSummary + '</div>' : '') +
+      '<div class="card gap"><h3>Справочник гостей</h3>' + renderRoster(view.roster) + '</div>' +
+      '<div class="phase-actions"><span class="small muted">После обсуждения — тайное голосование.</span><button class="btn primary" data-action="phase-next">К голосованию</button></div>';
+  }
+
+  function renderPhaseVote(view) {
+    if (view.mode === 'local') {
+      const local = ui.local;
+      const voted = Object.keys(local.votes || {}).length;
+      const nextVoter = view.players.find(function (p) { return !(p.id in (local.votes || {})); });
+      const pct = Math.round((voted / view.players.length) * 100);
+      const rosterBlock = '<details><summary>Справочник гостей</summary>' + renderRoster(view.roster) + '</details>';
+      if (!nextVoter) {
+        return phaseHeader('vote', view.startedAt, true) +
+          '<div class="card"><h2>Все голоса собраны</h2><p class="muted">Можно открывать развязку.</p>' +
+          '<button class="btn primary" data-action="phase-next">Показать развязку</button></div>' + rosterBlock;
+      }
+      return phaseHeader('vote', view.startedAt, true) +
+        '<div class="card"><div class="card-title"><h2>Тайное голосование</h2><span class="chip gold">' + voted + ' из ' + view.players.length + '</span></div>' +
+        '<p class="muted">Передайте устройство игроку <strong>' + esc(nextVoter.name) + '</strong>. Пусть остальные отвернутся или смотрят в потолок.</p>' +
+        '<div class="timer-bar" style="height:10px"><span style="display:block;height:100%;width:' + pct + '%;background:linear-gradient(90deg,var(--teal),var(--gold))"></span></div>' +
+        '<div class="btn-row gap"><button class="btn primary" data-action="local-open-ballot">Показать бюллетень игроку ' + esc(nextVoter.name) + '</button></div>' +
+        '<p class="small muted gap">Голос тайный: после подтверждения никто не увидит выбор.</p></div>' + rosterBlock;
+    }
+    const total = view.players.length;
+    const voted = view.votesCount || 0;
+    const pct = total ? Math.round((voted / total) * 100) : 0;
+    return phaseHeader('vote', view.startedAt, true) +
+      '<div class="card"><div class="card-title"><h2>Тайное голосование</h2><span class="chip gold">' + voted + ' из ' + total + '</span></div>' +
+      '<p class="muted">Игроки выбирают подозреваемого на своих телефонах. Имена и голоса скрыты до развязки.</p>' +
+      '<div class="timer-bar" style="height:10px"><span style="display:block;height:100%;width:' + pct + '%;background:linear-gradient(90deg,var(--teal),var(--gold))"></span></div>' +
+      '<p class="small muted gap">' + (voted < total ? 'Ещё не все проголосовали. Можно подождать или открыть развязку, если кто-то не может проголосовать.' : 'Все голоса собраны. Открываем правду!') + '</p>' +
+      '<div class="phase-actions"><span class="small muted">Решение семьи — окончательное.</span>' +
+      '<button class="btn coral" data-action="phase-next">Показать развязку</button></div></div>';
+  }
+
+  function renderPhaseReveal(view) {
+    const result = view.result;
+    const reveal = view.reveal;
+    if (!result || !reveal) {
+      return phaseHeader('reveal', view.startedAt, true) +
+        '<div class="card"><h2>Секунду…</h2><p class="muted">Считаю голоса и готовлю развязку.</p></div>';
+    }
+    const wins = !!result.familyWins;
+    const max = Math.max(1, result.maxVotes || 0);
+    const tallyRows = view.roster.map(function (p) {
+      const count = (result.counts && result.counts[p.id]) || 0;
+      const width = Math.round((count / max) * 100);
+      const isCulprit = p.id === reveal.culpritId;
+      return '<div class="tally-row' + (isCulprit ? ' culprit-row' : '') + '">' +
+        '<div><div><strong>' + esc(p.charName) + '</strong> <span class="muted small">— ' + esc(p.name) + '</span></div>' +
+        '<div class="tally-bar"><span style="width:' + width + '%"></span></div></div>' +
+        '<div class="tally-count">' + count + ' ' + pluralVotes(count) + '</div></div>';
+    }).join('');
+    const allEvidence = view.allEvidence && view.allEvidence.length ? view.allEvidence : (view.evidence || []);
+    const evidenceHtml = allEvidence.length ? '<div class="evidence-list">' + allEvidence.map(function (ev, i) {
+      return evidenceCardMarkup(ev, i, true);
+    }).join('') + '</div>' : '';
+    const goals = view.goals || [];
+    const goalsHtml = goals.length ? '<div class="card gap"><h3>Личные цели</h3><div class="roster-grid">' +
+      goals.map(function (g) {
+        return '<div class="rule-step" style="color:var(--text);background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1)"><b>' + esc(g.charName) + ' — ' + esc(g.name) + '</b>' + esc(g.goal) + '</div>';
+      }).join('') + '</div><p class="small muted gap">Обсудите, кто выполнил свою цель. На победу это не влияет — просто для смеха.</p></div>' : '';
+    let actions = '';
+    if (view.mode === 'host') {
+      actions = '<div class="phase-actions"><button class="btn ghost" data-action="host-exit">В меню</button><button class="btn primary" data-action="host-new-game">Сыграть ещё</button></div>';
+    } else if (view.mode === 'local') {
+      actions = '<div class="phase-actions"><button class="btn ghost" data-action="local-exit">В меню</button><button class="btn primary" data-action="local-new-game">Сыграть ещё с этими игроками</button></div>';
+    }
+    return phaseHeader('reveal', view.startedAt, true) +
+      '<div class="reveal-banner' + (wins ? '' : ' lose') + '">' +
+      '<div class="eyebrow">' + (wins ? 'Победа семьи' : 'Похититель ушёл с Совой') + '</div>' +
+      '<h2>' + (wins ? 'Семья раскрыла дело!' : 'Семья не угадала похитителя') + '</h2>' +
+      '<p class="muted" style="margin:0">' + (wins
+        ? 'Большинство указало на настоящего похитителя. Золотая Сова возвращается на почётное место, а семейный чемпионат можно продолжать.'
+        : 'Голоса сложились иначе, и настоящий похититель остался в тени. Но правда всё равно раскрыта — и теперь её обсудят все.') + '</p></div>' +
+      '<div class="paper-card"><div class="eyebrow">Похититель раскрыт</div>' +
+      '<div class="reveal-answer"><div class="big-char">' + esc(reveal.culpritCharName) + '</div><div>игрок <strong>' + esc(reveal.culpritPlayerName) + '</strong></div></div>' +
+      '<p class="story-text">' + esc(reveal.explanation) + '</p></div>' +
+      '<div class="card gap"><h3>Как голосовала семья</h3><div class="vote-tally">' + tallyRows + '</div>' +
+      '<p class="small muted gap">Победа семьи — если похититель набрал больше всех голосов и ничья не помешала.</p></div>' +
+      (evidenceHtml ? '<div class="card gap"><h3>Улики, которые всё решили</h3>' + evidenceHtml + '</div>' : '') +
+      goalsHtml + actions;
+  }
+
+  function renderPlayerVote(state) {
+    const roster = state.roster || [];
+    const me = ui.player.playerId;
+    const candidates = roster.filter(function (p) { return p.id !== me; });
+    const selected = ui.selectedVote || state.myVote || null;
+    const options = candidates.map(function (p) {
+      return '<button type="button" class="vote-option' + (p.id === selected ? ' selected' : '') + '" data-action="player-select-vote" data-id="' + esc(p.id) + '">' +
+        '<span class="guest-avatar">' + esc(initials(p.charName)) + '</span>' +
+        '<span><span class="v-name">' + esc(p.charName) + '</span><br><span class="v-char">игрок ' + esc(p.name) + '</span></span></button>';
+    }).join('');
+    return '<div class="card"><div class="card-title"><h2>Твой голос</h2><span class="chip gold">Тайно</span></div>' +
+      '<p class="muted">Выбери, кто взял «Золотую Сову». Можно передумать, пока хозяин не открыл развязку. За себя голосовать нельзя.</p>' +
+      '<div class="vote-grid">' + options + '</div>' +
+      '<div class="btn-row gap"><button class="btn primary" data-action="player-submit-vote"' + (selected ? '' : ' disabled') + '>' + (state.myVote ? 'Изменить голос' : 'Отдать голос') + '</button>' +
+      (state.myVote ? '<span class="small success">Голос уже учтён. Можно изменить выбор.</span>' : '') +
+      '</div></div>';
+  }
+
+  function renderPlayer() {
+    if (!ui.player) return renderLanding();
+    const st = ui.player.state;
+    if (!st) {
+      return topbar('Телефон игрока') +
+        '<main class="wrap narrow"><div class="card"><h1>Входим в комнату…</h1><p class="muted">Если это длится долго, подожди немного и не закрывай страницу.</p></div></main>';
+    }
+    const roster = st.roster || [];
+    const me = st.players.find(function (p) { return p.id === ui.player.playerId; }) || { id: ui.player.playerId, name: ui.player.name };
+    const myRoster = roster.find(function (p) { return p.id === me.id; }) || { charName: '' };
+    const right = '<span class="chip code">' + esc(ui.player.code) + '</span>' + (myRoster.charName ? '<span class="chip gold">' + esc(myRoster.charName) + '</span>' : '');
+    if (st.phase === 'lobby') {
+      return topbar('Телефон игрока', right) +
+        '<main class="wrap narrow"><div class="card"><div class="eyebrow">Комната ' + esc(ui.player.code) + '</div>' +
+        '<h1>Ты в игре!</h1><p class="muted">Ждём, пока хозяин нажмёт «Начать расследование». Не закрывай страницу — всё появится здесь автоматически.</p>' +
+        '<div class="lobby-list">' + (st.players || []).map(function (p) {
+          return '<span class="player-pill' + (p.id === me.id ? ' gold' : '') + '">' + esc(p.name) + (p.id === me.id ? ' — это ты' : '') + '</span>';
+        }).join('') + '</div>' +
+        '<p class="small muted">Минимум 5 игроков, максимум 10. Пока ждём — можно посмотреть на список и приготовиться к допросу.</p></div></main>';
+    }
+    if (st.phase === 'reveal') {
+      const view = {
+        mode: 'player',
+        startedAt: st.phaseStartedAt,
+        players: st.players || [],
+        roster: st.roster || [],
+        evidence: st.evidence || [],
+        allEvidence: st.evidenceAll || st.evidence || [],
+        result: st.result,
+        reveal: st.reveal,
+        goals: st.goals || []
+      };
+      return topbar('Телефон игрока', right) +
+        '<main class="wrap narrow">' + renderPhaseReveal(view) +
+        '<p class="footer-note">Хозяин может запустить новую игру — страница обновится сама.</p></main>';
+    }
+    const phase = phaseInfo(st.phase);
+    const info = remainingInfo(st.phaseStartedAt, phase.minutes);
+    let body = '';
+    if (st.phase === 'dossier') {
+      body = renderDossier(st.myDossier) +
+        '<div class="notice gap">Запомнил или запомнила? Убери телефон. Когда все прочитают досье, хозяин продолжит игру.</div>';
+    } else if (st.phase === 'intro') {
+      body = '<div class="paper-card"><div class="eyebrow">Дело №1 · семейный ужин</div><h2>Что случилось</h2>' +
+        '<p class="story-text">' + esc(st.story || Game.STORY) + '</p></div>' +
+        '<div class="card gap"><h3>Что дальше</h3><p class="muted">Смотри на общий экран. Сейчас хозяин объяснит правила, а потом каждый откроет своё тайное досье.</p></div>';
+    } else if (st.phase === 'intros') {
+      body = '<div class="card"><h2>Знакомство</h2><p class="muted">Каждый по очереди называет своего персонажа и рассказывает, где он или она был(а), когда пропала Сова. Необязательно выкладывать все секреты — но легенда должна звучать убедительно.</p>' +
+        '<p class="small muted">Твоя очередь — когда хозяин назовёт твоё имя.</p></div>';
+    } else if (st.phase === 'questions') {
+      const qs = st.questions && st.questions.length ? st.questions : Game.QUESTIONS;
+      body = '<div class="card"><h2>Допрос</h2><p class="muted">Отвечай по кругу. Можно шутить и уходить от ответа, но родня всё замечает.</p>' +
+        '<ol class="question-list">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol></div>';
+    } else if (st.phase === 'evidence') {
+      const ev = st.evidence || [];
+      let cards = '';
+      for (let i = 0; i < 3; i += 1) cards += evidenceCardMarkup(ev[i], i, i < ev.length);
+      body = '<div class="card"><div class="card-title"><h2>Улики следствия</h2><span class="chip gold">Открыто ' + ev.length + ' из 3</span></div>' +
+        '<div class="evidence-list">' + cards + '</div>' +
+        '<p class="small muted gap">Хозяин открывает улики по одной. Сравнивай их со справочником гостей ниже.</p></div>';
+    } else if (st.phase === 'standoff') {
+      const ev = st.evidence || [];
+      body = '<div class="card"><h2>Очная ставка</h2><p class="muted">Сверьте алиби, комнаты и приметы. Задавай неудобные вопросы — сейчас можно всё.</p>' +
+        (ev.length ? '<div class="evidence-list gap">' + ev.map(function (e, i) { return evidenceCardMarkup(e, i, true); }).join('') + '</div>' : '') + '</div>';
+    } else if (st.phase === 'vote') {
+      body = renderPlayerVote(st);
+    }
+    const showDossier = st.myDossier && st.phase !== 'dossier';
+    return topbar('Телефон игрока', right) +
+      '<main class="wrap narrow">' +
+      '<div class="player-hero"><div><div class="eyebrow">Ты играешь за</div><h2>' + esc(myRoster.charName || me.name) + '</h2>' +
+      '<div class="muted small">Игрок: ' + esc(me.name) + '</div></div></div>' +
+      '<div class="phase-head"><div><div class="eyebrow">Этап ' + (PHASES.findIndex(function (p) { return p.id === st.phase; }) + 1) + ' из ' + PHASES.length + '</div>' +
+      '<h2>' + esc(phase.title) + '</h2><p class="sub">' + esc(phase.subtitle) + '</p></div>' +
+      '<div class="phase-clock' + (info.low ? ' low' : '') + '" data-started="' + (st.phaseStartedAt || '') + '" data-minutes="' + phase.minutes + '">' + formatClock(info.remaining) + '</div></div>' +
+      '<div class="timer-bar"><span data-timer-bar data-started="' + (st.phaseStartedAt || '') + '" data-minutes="' + phase.minutes + '" style="width:' + info.percent + '%"></span></div>' +
+      (ui.error ? '<div class="error">' + esc(ui.error) + '</div>' : '') +
+      '<div class="stack gap">' + body + '</div>' +
+      (showDossier ? '<details><summary>Моё досье — секретно</summary>' + renderDossier(st.myDossier) + '</details>' : '') +
+      (roster.length ? '<details><summary>Справочник гостей</summary>' + renderRoster(roster) + '</details>' : '') +
+      '<p class="footer-note">Не закрывай страницу — игра продолжится автоматически.</p>' +
+      '</main>';
+  }
+
+  function renderModal() {
+    const modal = ui.modal;
+    if (!modal) return '';
+    if (modal.type === 'host-dossier' && ui.host && ui.host.state && ui.host.state.allDossiers) {
+      const dossier = ui.host.state.allDossiers[modal.playerId];
+      return '<div class="overlay" role="dialog" aria-modal="true" aria-label="Тайное досье"><div class="overlay-inner">' +
+        renderDossier(dossier) +
+        '<div class="overlay-actions"><span class="small muted">Передайте экран игроку. Остальные не смотрят.</span>' +
+        '<button class="btn ghost" data-action="close-modal">Закрыть досье</button></div></div></div>';
+    }
+    if (modal.type === 'local-dossier' && ui.local) {
+      const dossier = ui.local.caseData.dossiers[modal.playerId];
+      return '<div class="overlay" role="dialog" aria-modal="true" aria-label="Тайное досье"><div class="overlay-inner">' +
+        renderDossier(dossier) +
+        '<div class="overlay-actions"><span class="small muted">Убедитесь, что другие не видят экран.</span>' +
+        '<button class="btn primary" data-action="local-dossier-next">Скрыть и передать дальше</button></div></div></div>';
+    }
+    if (modal.type === 'local-ballot' && ui.local) {
+      const players = ui.local.players;
+      const voter = players.find(function (p) { return p.id === modal.playerId; });
+      const roster = ui.local.caseData.roster;
+      const candidates = roster.filter(function (p) { return p.id !== modal.playerId; });
+      const selected = ui.ballotChoice;
+      const options = candidates.map(function (p) {
+        return '<button type="button" class="vote-option' + (p.id === selected ? ' selected' : '') + '" data-action="local-select-choice" data-id="' + esc(p.id) + '">' +
+          '<span class="guest-avatar">' + esc(initials(p.charName)) + '</span>' +
+          '<span><span class="v-name">' + esc(p.charName) + '</span><br><span class="v-char">игрок ' + esc(p.name) + '</span></span></button>';
+      }).join('');
+      return '<div class="overlay" role="dialog" aria-modal="true" aria-label="Тайный бюллетень"><div class="overlay-inner">' +
+        '<div class="card" style="margin:0"><div class="card-title"><h2>Бюллетень</h2><span class="chip gold">Тайный голос</span></div>' +
+        '<p class="muted">Голосует игрок <strong>' + esc(voter ? voter.name : '') + '</strong>. Остальные отвернулись? Выбери одного подозреваемого.</p>' +
+        '<div class="vote-grid">' + options + '</div>' +
+        '<div class="btn-row gap"><button class="btn primary" data-action="local-submit-vote"' + (selected ? '' : ' disabled') + '>Подтвердить голос</button>' +
+        '<button class="btn ghost" data-action="close-modal">Передумать и закрыть</button></div></div></div></div>';
+    }
+    return '';
+  }
+
+  async function createHostRoom() {
+    ui.error = '';
+    ui.flash = '';
+    if (location.protocol === 'file:') {
+      ui.error = 'Для игры с телефонов запусти игру через «Запустить-игру.bat» — тогда откроется локальный сервер.';
+      render();
+      return;
+    }
+    if (ui.busy) return;
+    ui.busy = true;
+    render();
+    try {
+      const data = await api('/api/create', {});
+      const port = String(data.port || location.port || 8787);
+      const joinUrls = (data.lanIps || []).map(function (ip) {
+        return 'http://' + ip + ':' + port + '/?room=' + data.code;
+      });
+      ui.host = { code: data.code, hostToken: data.hostToken, lanUrls: joinUrls, state: null };
+      saveHostSession({ code: data.code, hostToken: data.hostToken, lanUrls: joinUrls });
+      ui.screen = 'host';
+      ui.modal = null;
+      ui.lastStateJson = '';
+      startPolling();
+      await pollNow();
+    } catch (err) {
+      ui.error = 'Не удалось создать комнату: ' + err.message + '. Проверь, что игра запущена через «Запустить-игру.bat».';
+    }
+    ui.busy = false;
+    render();
+  }
+
+  async function joinRoom(code, name) {
+    if (ui.busy) return;
+    ui.busy = true;
+    ui.join.error = '';
+    try {
+      const data = await api('/api/join', { code: code, name: name });
+      ui.join.code = data.code;
+      ui.join.name = data.name;
+      ui.player = { code: data.code, token: data.token, playerId: data.playerId, name: data.name, state: null };
+      savePlayerSession({ code: data.code, token: data.token, playerId: data.playerId, name: data.name });
+      ui.screen = 'player';
+      ui.lastStateJson = '';
+      ui.error = '';
+      ui.flash = '';
+      ui.modal = null;
+      startPolling();
+      await pollNow();
+    } catch (err) {
+      ui.join.error = err.message;
+    }
+    ui.busy = false;
+    render();
+  }
+
+  async function hostStartGame() {
+    if (!ui.host || !ui.host.state || ui.busy) return;
+    const players = ui.host.state.players || [];
+    if (players.length < MIN_PLAYERS || players.length > MAX_PLAYERS) {
+      ui.error = 'Для игры нужно от 5 до 10 игроков.';
+      render();
+      return;
+    }
+    ui.busy = true;
+    ui.error = '';
+    render();
+    try {
+      const caseData = Game.generateCase(players.map(function (p) { return { id: p.id, name: p.name }; }));
+      await api('/api/start', { code: ui.host.code, hostToken: ui.host.hostToken, caseData: caseData });
+      ui.lastStateJson = '';
+      await pollNow();
+    } catch (err) {
+      ui.error = err.message;
+    }
+    ui.busy = false;
+    render();
+  }
+
+  async function hostAction(action) {
+    if (!ui.host) return;
+    ui.error = '';
+    try {
+      await api('/api/action', { code: ui.host.code, hostToken: ui.host.hostToken, action: action });
+      ui.lastStateJson = '';
+      await pollNow();
+      render();
+    } catch (err) {
+      ui.error = err.message;
+      render();
+    }
+  }
+
+  function hostOpenDossier(playerId) {
+    ui.modal = { type: 'host-dossier', playerId: playerId };
+    render();
+  }
+
+  function hostExit() {
+    const state = ui.host && ui.host.state;
+    if (state && state.phase !== 'lobby' && !window.confirm('Выйти в меню? Игроки останутся без общего экрана.')) return;
+    stopPolling();
+    clearHostSession();
+    ui.host = null;
+    ui.modal = null;
+    ui.lastStateJson = '';
+    ui.error = '';
+    ui.flash = '';
+    ui.screen = 'landing';
+    render();
+  }
+
+  function openLocal() {
+    ui.error = '';
+    ui.flash = '';
+    ui.localDraft = [];
+    ui.localDraftName = '';
+    ui.local = { phase: 'lobby' };
+    ui.modal = null;
+    ui.ballotChoice = null;
+    ui.screen = 'local';
+    render();
+  }
+
+  function resumeLocal() {
+    if (!ui.savedLocal) return;
+    ui.local = ui.savedLocal;
+    ui.savedLocal = null;
+    ui.screen = 'local';
+    ui.modal = null;
+    ui.ballotChoice = null;
+    ui.error = '';
+    ui.flash = '';
+    if (ui.local.phase === 'vote') {
+      ui.local.ballotChoice = null;
+    }
+    render();
+  }
+
+  function discardSavedLocal() {
+    try { localStorage.removeItem(STORE_LOCAL); } catch (e) {}
+    ui.savedLocal = null;
+    ui.local = null;
+    render();
+  }
+
+  function localStartGame() {
+    const names = (ui.localDraft || []).slice();
+    if (names.length < MIN_PLAYERS || names.length > MAX_PLAYERS) {
+      ui.error = 'Нужно от 5 до 10 игроков.';
+      render();
+      return;
+    }
+    const players = names.map(function (name, i) { return { id: 'p' + (i + 1), name: name }; });
+    const caseData = Game.generateCase(players);
+    ui.local = {
+      phase: 'intro',
+      phaseStartedAt: Date.now(),
+      evidenceRevealed: 0,
+      votes: {},
+      dossierIndex: 0,
+      players: players,
+      caseData: caseData
+    };
+    ui.savedLocal = null;
+    ui.error = '';
+    ui.flash = '';
+    ui.modal = null;
+    ui.ballotChoice = null;
+    saveLocal();
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function localSetPhase(phase) {
+    if (!ui.local) return;
+    const prev = ui.local.phase;
+    ui.local.phase = phase;
+    ui.local.phaseStartedAt = Date.now();
+    if (phase === 'evidence' && prev !== 'evidence') ui.local.evidenceRevealed = 0;
+    if (phase === 'vote') {
+      ui.modal = null;
+      ui.ballotChoice = null;
+    }
+    if (phase === 'reveal') ui.modal = null;
+    ui.error = '';
+    saveLocal();
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function localNextPhase() {
+    if (!ui.local) return;
+    localSetPhase(nextPhaseId(ui.local.phase));
+  }
+
+  function localRevealEvidence() {
+    if (!ui.local || ui.local.phase !== 'evidence') return;
+    ui.local.evidenceRevealed = Math.min(3, (ui.local.evidenceRevealed || 0) + 1);
+    saveLocal();
+    render();
+  }
+
+  function localOpenDossier() {
+    if (!ui.local || ui.local.phase !== 'dossier') return;
+    const index = ui.local.dossierIndex || 0;
+    const player = ui.local.players[index];
+    if (!player) return;
+    ui.modal = { type: 'local-dossier', playerId: player.id };
+    render();
+  }
+
+  function localDossierNext() {
+    if (!ui.local || !ui.modal || ui.modal.type !== 'local-dossier') return;
+    ui.local.dossierIndex = Math.min(ui.local.players.length, (ui.local.dossierIndex || 0) + 1);
+    ui.modal = null;
+    saveLocal();
+    render();
+  }
+
+  function localSkipDossier() {
+    if (!ui.local) return;
+    ui.local.dossierIndex = ui.local.players.length;
+    saveLocal();
+    render();
+  }
+
+  function localOpenBallot() {
+    if (!ui.local || ui.local.phase !== 'vote') return;
+    const nextVoter = ui.local.players.find(function (p) { return !(p.id in (ui.local.votes || {})); });
+    if (!nextVoter) return;
+    ui.ballotChoice = null;
+    ui.modal = { type: 'local-ballot', playerId: nextVoter.id };
+    render();
+  }
+
+  function localSelectChoice(id) {
+    ui.ballotChoice = id;
+    render();
+  }
+
+  function localSubmitVote() {
+    if (!ui.local || !ui.modal || ui.modal.type !== 'local-ballot') return;
+    const voterId = ui.modal.playerId;
+    const suspectId = ui.ballotChoice;
+    if (!suspectId || suspectId === voterId) return;
+    if (!ui.local.votes) ui.local.votes = {};
+    ui.local.votes[voterId] = suspectId;
+    ui.modal = null;
+    ui.ballotChoice = null;
+    const allVoted = ui.local.players.every(function (p) { return p.id in ui.local.votes; });
+    if (allVoted) {
+      ui.local.phase = 'reveal';
+      ui.local.phaseStartedAt = Date.now();
+    }
+    saveLocal();
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function localNewGame() {
+    if (!ui.local || !ui.local.players) return;
+    const players = ui.local.players;
+    const caseData = Game.generateCase(players);
+    ui.local = {
+      phase: 'intro',
+      phaseStartedAt: Date.now(),
+      evidenceRevealed: 0,
+      votes: {},
+      dossierIndex: 0,
+      players: players,
+      caseData: caseData
+    };
+    ui.modal = null;
+    ui.ballotChoice = null;
+    ui.error = '';
+    saveLocal();
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function localExit() {
+    if (ui.local && ui.local.phase !== 'lobby') {
+      if (!window.confirm('Выйти в меню? Незаконченная игра сохранится — её можно будет продолжить.')) return;
+      ui.savedLocal = ui.local;
+    }
+    ui.local = null;
+    ui.modal = null;
+    ui.ballotChoice = null;
+    ui.error = '';
+    ui.flash = '';
+    ui.screen = 'landing';
+    render();
+  }
+
+  function localRemovePlayer(index) {
+    if (!ui.localDraft) return;
+    ui.localDraft.splice(index, 1);
+    ui.error = '';
+    render();
+  }
+
+  async function playerSelectVote(id) {
+    ui.selectedVote = id;
+    ui.error = '';
+    ui.flash = '';
+    render();
+  }
+
+  async function playerSubmitVote() {
+    if (!ui.player || !ui.player.state) return;
+    const suspectId = ui.selectedVote || ui.player.state.myVote;
+    if (!suspectId) return;
+    ui.error = '';
+    ui.flash = '';
+    try {
+      await api('/api/vote', { code: ui.player.code, token: ui.player.token, suspectId: suspectId });
+      ui.flash = 'Голос учтён. Можно изменить выбор, пока идёт голосование.';
+      ui.selectedVote = null;
+      ui.lastStateJson = '';
+      await pollNow();
+      render();
+    } catch (err) {
+      ui.error = err.message;
+      render();
+    }
+  }
+
+  function copyText(text) {
+    function done() {
+      ui.flash = 'Скопировано: ' + text;
+      render();
+    }
+    function fallback() {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (e) {
+        ui.error = 'Не удалось скопировать автоматически. Выделите текст и скопируйте вручную.';
+        render();
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function handlePhaseNext() {
+    if (ui.screen === 'local') {
+      localNextPhase();
+    } else if (ui.screen === 'host' && ui.host && ui.host.state) {
+      const cur = ui.host.state.phase;
+      const next = nextPhaseId(cur);
+      if (next === cur) return;
+      hostAction({ type: 'set_phase', phase: next });
+    }
+  }
+
+  function handleRevealEvidence() {
+    if (ui.screen === 'local') localRevealEvidence();
+    else if (ui.screen === 'host') hostAction({ type: 'reveal_evidence' });
+  }
+
+  document.addEventListener('submit', function (event) {
+    const form = event.target.closest('form[data-form]');
+    if (!form) return;
+    event.preventDefault();
+    const kind = form.getAttribute('data-form');
+    if (kind === 'join') {
+      const code = normalizeCode(form.querySelector('[name="code"]').value);
+      const name = String(form.querySelector('[name="name"]').value || '').trim();
+      ui.join.code = code;
+      ui.join.name = name;
+      if (code.length !== 4) {
+        ui.join.error = 'Введи четырёхзначный код комнаты с общего экрана.';
+        render();
+        return;
+      }
+      if (name.length < 2) {
+        ui.join.error = 'Имя должно быть хотя бы из двух букв.';
+        render();
+        return;
+      }
+      ui.join.error = '';
+      joinRoom(code, name);
+    } else if (kind === 'local-add') {
+      const value = String(form.querySelector('[name="name"]').value || '').trim();
+      ui.localDraftName = value;
+      if (value.length < 2) {
+        ui.error = 'Имя должно быть хотя бы из двух букв.';
+        render();
+        return;
+      }
+      if (ui.localDraft.some(function (n) { return n.toLowerCase() === value.toLowerCase(); })) {
+        ui.error = 'Такое имя уже есть в списке.';
+        render();
+        return;
+      }
+      if (ui.localDraft.length >= MAX_PLAYERS) {
+        ui.error = 'Максимум 10 игроков.';
+        render();
+        return;
+      }
+      ui.localDraft.push(value);
+      ui.localDraftName = '';
+      ui.error = '';
+      render();
+      const input = document.getElementById('local-player-name');
+      if (input) input.focus();
+    }
+  });
+
+  document.addEventListener('input', function (event) {
+    if (event.target.id === 'local-player-name') ui.localDraftName = event.target.value;
+    if (event.target.id === 'join-code') ui.join.code = normalizeCode(event.target.value);
+    if (event.target.id === 'join-name') ui.join.name = event.target.value;
+  });
+
+  document.addEventListener('click', function (event) {
+    const el = event.target.closest('[data-action]');
+    if (!el) return;
+    const action = el.getAttribute('data-action');
+    const id = el.getAttribute('data-id');
+    const index = Number(el.getAttribute('data-index'));
+
+    if (action === 'create-host') { createHostRoom(); return; }
+    if (action === 'open-local') { openLocal(); return; }
+    if (action === 'resume-local') { resumeLocal(); return; }
+    if (action === 'discard-local') { discardSavedLocal(); return; }
+    if (action === 'show-join') { ui.screen = 'join'; ui.join.error = ''; render(); return; }
+    if (action === 'go-landing') { ui.screen = 'landing'; ui.join.error = ''; ui.error = ''; render(); return; }
+    if (action === 'copy-text') { copyText(el.getAttribute('data-text') || ''); return; }
+    if (action === 'reload-link') { ui.flash = 'Если адрес не открывается, проверьте, что телефон в той же Wi‑Fi сети, и разрешите игре доступ в брандмауэре.'; render(); return; }
+    if (action === 'local-remove-player') { localRemovePlayer(index); return; }
+    if (action === 'local-start-game') { localStartGame(); return; }
+    if (action === 'local-exit') { localExit(); return; }
+    if (action === 'local-open-dossier') { localOpenDossier(); return; }
+    if (action === 'local-dossier-next') { localDossierNext(); return; }
+    if (action === 'local-skip-dossier') { localSkipDossier(); return; }
+    if (action === 'local-open-ballot') { localOpenBallot(); return; }
+    if (action === 'local-select-choice') { localSelectChoice(id); return; }
+    if (action === 'local-submit-vote') { localSubmitVote(); return; }
+    if (action === 'local-new-game') { localNewGame(); return; }
+    if (action === 'phase-next') { handlePhaseNext(); return; }
+    if (action === 'reveal-evidence') { handleRevealEvidence(); return; }
+    if (action === 'close-modal') { ui.modal = null; ui.ballotChoice = null; render(); return; }
+    if (action === 'host-start') { hostStartGame(); return; }
+    if (action === 'host-exit') { hostExit(); return; }
+    if (action === 'host-new-game') { ui.modal = null; hostAction({ type: 'new_game' }); return; }
+    if (action === 'open-host-dossier') { hostOpenDossier(id); return; }
+    if (action === 'player-select-vote') { playerSelectVote(id); return; }
+    if (action === 'player-submit-vote') { playerSubmitVote(); return; }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && ui.modal) {
+      ui.modal = null;
+      ui.ballotChoice = null;
+      render();
+    }
+  });
+
+  async function boot() {
+    ui.savedLocal = loadSavedLocal();
+    render();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кочовалы: Ночь передела — криминальная игра с ролями и предателями для 5–10 человек на одном экране.">
+  <title>Кочовалы — Ночь передела</title>
+  <style>:root {
+  --bg: #0a0c0f;
+  --bg-2: #10141a;
+  --panel: #151a21;
+  --panel-2: #1d242d;
+  --panel-3: #252e39;
+  --paper: #e8deca;
+  --paper-2: #d9ccb4;
+  --ink: #211a13;
+  --ink-soft: #5d4e3e;
+  --text: #eee7da;
+  --muted: #a49d91;
+  --brass: #d2a24a;
+  --brass-soft: #f0cf8a;
+  --rust: #c9563f;
+  --rust-soft: #f0a28f;
+  --sage: #7fa38a;
+  --sage-soft: #b8d5c1;
+  --line: rgba(210, 162, 74, 0.22);
+  --line-soft: rgba(255, 255, 255, 0.09);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(1000px 620px at 8% -10%, rgba(201, 86, 63, 0.14), transparent 62%),
+    radial-gradient(900px 600px at 96% 0%, rgba(210, 162, 74, 0.09), transparent 58%),
+    radial-gradient(800px 500px at 50% 110%, rgba(127, 163, 138, 0.08), transparent 62%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(112deg, transparent 0 34px, rgba(255, 255, 255, 0.018) 35px 36px, transparent 37px 78px);
+  opacity: 0.55;
+  z-index: 0;
+}
+#app { position: relative; z-index: 1; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4 {
+  font-family: "Bahnschrift", "Arial Narrow", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.015em;
+  margin: 0 0 0.45em;
+  line-height: 1.1;
+}
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.45rem, 3.2vw, 2.15rem); }
+h3 { font-size: clamp(1.14rem, 2vw, 1.42rem); }
+p { margin: 0 0 0.85em; }
+a { color: var(--brass-soft); }
+[hidden] { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.muted { color: var(--muted); }
+.small { font-size: 0.86rem; line-height: 1.45; }
+.divider { height: 1px; background: var(--line-soft); margin: 18px 0; }
+
+.app-shell { min-height: 100vh; }
+.screen { min-height: 100vh; display: flex; flex-direction: column; }
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 12px clamp(16px, 4vw, 40px);
+  background: rgba(8, 10, 13, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark { width: 42px; height: 42px; flex: 0 0 auto; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-title {
+  font-family: "Bahnschrift", "Arial Narrow", "Trebuchet MS", sans-serif;
+  font-weight: 700; font-size: 1.06rem; letter-spacing: 0.08em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.brand-sub { font-size: 0.75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--line-soft);
+  font-size: 0.8rem; color: var(--text); white-space: nowrap;
+}
+.chip.brass { border-color: rgba(210, 162, 74, 0.42); color: var(--brass-soft); }
+.chip.rust { border-color: rgba(201, 86, 63, 0.5); color: var(--rust-soft); }
+.chip.sage { border-color: rgba(127, 163, 138, 0.55); color: var(--sage-soft); }
+
+.wrap { width: min(1180px, 100%); margin: 0 auto; padding: clamp(18px, 3.4vw, 38px) clamp(16px, 4vw, 38px) 60px; flex: 1; }
+.wrap.narrow { width: min(860px, 100%); }
+.wrap.medium { width: min(1020px, 100%); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 11px 20px;
+  border-radius: 12px; border: 1px solid transparent;
+  font-weight: 700; font-size: 0.96rem; line-height: 1.2;
+  color: #1b130b; background: var(--brass);
+  transition: transform 120ms ease, filter 120ms ease, background 120ms ease;
+  text-decoration: none;
+  text-align: center;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, .input:focus-visible, .deal-card:focus-visible, .choice-card:focus-visible, .icon-btn:focus-visible, input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--brass-soft); outline-offset: 2px;
+}
+.btn.primary { background: var(--brass); color: #1b130b; }
+.btn.rust { background: var(--rust); color: #200907; }
+.btn.sage { background: var(--sage); color: #0b1a11; }
+.btn.ghost { background: rgba(255, 255, 255, 0.045); color: var(--text); border-color: rgba(255, 255, 255, 0.17); }
+.btn.ghost:hover { background: rgba(255, 255, 255, 0.09); }
+.btn.small { min-height: 36px; padding: 6px 12px; font-size: 0.82rem; border-radius: 9px; }
+.btn.block { width: 100%; }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; filter: none; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn-row.center { justify-content: center; }
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.04); color: var(--muted); font-size: 1.2rem; line-height: 1;
+  flex: 0 0 auto;
+}
+.icon-btn:hover { color: var(--rust-soft); border-color: rgba(201, 86, 63, 0.5); }
+
+.card {
+  background: linear-gradient(180deg, rgba(29, 36, 45, 0.95), rgba(20, 25, 32, 0.96));
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2.4vw, 28px);
+  box-shadow: var(--shadow);
+}
+.card + .card { margin-top: 16px; }
+.card-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.card-title h2, .card-title h3 { margin: 0; }
+.eyebrow {
+  font-family: "Bahnschrift", "Arial Narrow", "Trebuchet MS", sans-serif;
+  font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--brass); font-weight: 700; margin-bottom: 8px;
+}
+.error {
+  margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+  background: rgba(201, 86, 63, 0.14); border: 1px solid rgba(201, 86, 63, 0.45); color: #ffc5b8;
+  font-size: 0.9rem;
+}
+.notice {
+  padding: 12px 16px; border-radius: 12px;
+  background: rgba(127, 163, 138, 0.11); border: 1px solid rgba(127, 163, 138, 0.38); color: #d9edde;
+  font-size: 0.92rem;
+}
+.saved-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.hero { text-align: center; padding: clamp(4px, 2vw, 16px) 0 26px; }
+.hero .logo-big { width: 88px; height: 88px; margin: 0 auto 14px; display: block; }
+.hero h1 { margin-bottom: 8px; letter-spacing: 0.02em; }
+.hero h1 span {
+  display: block; margin-top: 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.42em; font-style: italic; font-weight: 400;
+  color: var(--brass-soft); letter-spacing: 0.04em;
+}
+.hero .lead { font-size: clamp(1rem, 2vw, 1.16rem); color: #c9c1b3; max-width: 780px; margin: 0 auto 18px; }
+.hero-badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+.setup-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 20px; align-items: start; }
+.brief-list { display: grid; gap: 10px; margin: 16px 0; }
+.brief-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 11px 13px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-soft);
+  font-size: 0.93rem; color: #d9d1c4;
+}
+.brief-num {
+  flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(210, 162, 74, 0.15); border: 1px solid var(--line);
+  color: var(--brass-soft); font-family: "Consolas", "Courier New", monospace; font-weight: 700; font-size: 0.86rem;
+}
+.player-list { display: grid; gap: 8px; margin: 14px 0; }
+.player-row { display: flex; gap: 8px; align-items: center; }
+.player-num {
+  width: 26px; flex: 0 0 auto; text-align: right;
+  font-family: "Consolas", "Courier New", monospace; font-size: 0.82rem; color: var(--muted);
+}
+.input {
+  width: 100%; min-height: 44px; padding: 10px 13px;
+  border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(5, 7, 10, 0.52); color: var(--text);
+  font-size: 0.98rem;
+}
+.input::placeholder { color: #756f66; }
+
+.phase-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.phase-head h1, .phase-head h2 { margin: 0 0 4px; }
+.phase-head .sub { color: var(--muted); margin: 0; max-width: 720px; }
+.phase-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 20px; }
+
+.paper {
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(180deg, rgba(92, 71, 44, 0.05) 0, rgba(92, 71, 44, 0.05) 1px, transparent 1px, transparent 29px),
+    linear-gradient(180deg, #ece2ce, #dfd1b7);
+  border-radius: 5px 16px 16px 5px;
+  border-left: 9px solid #6e5a42;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  padding: clamp(18px, 2.5vw, 30px);
+  position: relative;
+}
+.paper h2, .paper h3 { color: var(--ink); }
+.paper .eyebrow { color: #8a5a1d; }
+.paper p { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1rem, 1.7vw, 1.12rem); line-height: 1.65; }
+.paper .muted { color: var(--ink-soft); }
+.story-card { margin-bottom: 18px; }
+.story-card .stamp {
+  position: absolute; right: 20px; top: 18px;
+  transform: rotate(-4deg);
+}
+
+.rules-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.rule-card {
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-soft);
+  border-radius: 13px; padding: 14px 16px;
+}
+.rule-card h3 { margin: 0 0 4px; font-size: 1.06rem; color: var(--brass-soft); }
+.rule-card p { margin: 0; color: #c8c0b3; font-size: 0.92rem; line-height: 1.5; }
+
+.pass-card { max-width: 680px; margin: 4vh auto 0; text-align: center; padding: clamp(24px, 4vw, 42px); }
+.pass-card h2 { margin-bottom: 8px; }
+.pass-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 5vw, 2.9rem); font-weight: 700; color: var(--brass-soft);
+  margin: 10px 0 8px; line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.pass-card p { max-width: 540px; margin-left: auto; margin-right: auto; }
+.pass-card .btn-row { justify-content: center; margin-top: 18px; }
+.pass-meta {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+  margin: 8px 0 0; color: var(--muted); font-size: 0.86rem;
+}
+.secret-card { border-color: rgba(201, 86, 63, 0.46); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(201, 86, 63, 0.12) inset; }
+
+.dossier {
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(180deg, rgba(88, 64, 37, 0.045) 0, rgba(88, 64, 37, 0.045) 1px, transparent 1px, transparent 28px),
+    linear-gradient(180deg, #eee5d2, #e2d5bd);
+  border-radius: 5px 17px 17px 5px;
+  border-left: 10px solid #6e5a42;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.36);
+  overflow: hidden;
+}
+.dossier.rat { border-left-color: var(--rust); }
+.dossier.clan { border-left-color: #577865; }
+.dossier-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 18px 22px 14px; border-bottom: 1px dashed rgba(70, 52, 30, 0.35);
+}
+.dossier-name {
+  font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+  font-size: clamp(1.55rem, 3.5vw, 2.25rem); color: var(--ink); line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.dossier-head .stamp-label {
+  font-family: "Consolas", "Courier New", monospace; font-size: 0.72rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px;
+}
+.stamp {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 5px 11px; border-radius: 5px; border: 2px solid currentColor;
+  font-family: "Consolas", "Courier New", monospace; font-weight: 700;
+  font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+  transform: rotate(-3deg); white-space: nowrap;
+}
+.stamp.rust { color: #a43a27; }
+.stamp.sage { color: #3f6a51; }
+.stamp.brass { color: #8a5a1d; }
+.dossier-body { padding: 16px 20px 20px; display: grid; gap: 9px; }
+.dossier-row {
+  display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 6px 14px;
+  padding: 10px 12px; border-radius: 9px; background: rgba(63, 45, 24, 0.055);
+}
+.dossier-row .label {
+  font-family: "Consolas", "Courier New", monospace; font-size: 0.72rem;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #84531d; font-weight: 700;
+}
+.dossier-row .value { font-size: 0.97rem; line-height: 1.48; color: var(--ink); }
+.dossier-row.warn { background: rgba(164, 58, 39, 0.11); border: 1px solid rgba(164, 58, 39, 0.25); }
+.dossier-row.warn .label { color: #8f2d1d; }
+
+.deal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+.deal-card {
+  display: flex; flex-direction: column; gap: 8px; align-items: stretch; text-align: left;
+  background: linear-gradient(180deg, rgba(33, 41, 52, 0.96), rgba(21, 26, 33, 0.97));
+  color: var(--text); border: 1px solid var(--line-soft); border-radius: 15px;
+  padding: 17px 18px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  width: 100%; min-width: 0;
+}
+.deal-card.selectable { cursor: pointer; transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease; }
+.deal-card.selectable:hover { border-color: rgba(210, 162, 74, 0.52); transform: translateY(-2px); }
+.deal-card.selected { border-color: var(--brass); box-shadow: 0 0 0 2px rgba(210, 162, 74, 0.2), 0 14px 30px rgba(0, 0, 0, 0.28); }
+.deal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.deal-gain {
+  font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-weight: 700;
+  font-size: 1.75rem; line-height: 1; color: var(--brass-soft); white-space: nowrap;
+}
+.deal-gain small { font-family: "Segoe UI", sans-serif; font-size: 0.68rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.deal-gain.penalty { color: var(--rust-soft); }
+.deal-card h3 { margin: 2px 0 0; font-size: 1.24rem; }
+.deal-desc { font-size: 0.92rem; color: #c2baad; line-height: 1.48; margin: 0; flex: 1; }
+.deal-hint {
+  font-size: 0.8rem; color: var(--muted); border-top: 1px dashed var(--line-soft);
+  padding-top: 9px; line-height: 1.35;
+}
+.tag {
+  display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 6px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; border: 1px solid var(--line-soft);
+  white-space: nowrap;
+}
+.risk-low { color: var(--sage-soft); border-color: rgba(127, 163, 138, 0.42); background: rgba(127, 163, 138, 0.08); }
+.risk-mid { color: var(--brass-soft); border-color: rgba(210, 162, 74, 0.42); background: rgba(210, 162, 74, 0.08); }
+.risk-high { color: var(--rust-soft); border-color: rgba(201, 86, 63, 0.5); background: rgba(201, 86, 63, 0.09); }
+
+.sheet { background: var(--paper); color: var(--ink); border-radius: 5px 16px 16px 5px; border-left: 9px solid #6e5a42; padding: 18px 20px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32); }
+.sheet h2, .sheet h3 { color: var(--ink); }
+.sheet .muted { color: var(--ink-soft); }
+.sheet-row { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 12px; padding: 11px 0; border-bottom: 1px dashed rgba(70, 52, 30, 0.28); }
+.sheet-row:last-child { border-bottom: 0; }
+.sheet-name { font-weight: 700; font-size: 1rem; }
+.sheet-sub { font-size: 0.84rem; color: var(--ink-soft); }
+.sheet-numbers { text-align: right; font-size: 0.88rem; line-height: 1.5; }
+.sheet-net { font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-weight: 700; font-size: 1.15rem; color: #3f6a51; }
+.sheet-net.low { color: #8f2d1d; }
+
+.vote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.choice-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; padding: 13px 15px; text-align: left;
+  background: rgba(255, 255, 255, 0.045); border: 1px solid var(--line-soft);
+  border-radius: 12px; color: var(--text); font-weight: 600; font-size: 0.97rem;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.choice-card:hover { border-color: rgba(210, 162, 74, 0.5); background: rgba(255, 255, 255, 0.075); }
+.choice-card.selected { border-color: var(--brass); background: rgba(210, 162, 74, 0.12); box-shadow: 0 0 0 2px rgba(210, 162, 74, 0.16); }
+.choice-card .choice-mark { font-family: "Consolas", "Courier New", monospace; font-size: 0.75rem; color: var(--brass-soft); }
+.check-row {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; margin-top: 10px;
+  background: rgba(210, 162, 74, 0.07); border: 1px solid rgba(210, 162, 74, 0.28); border-radius: 11px;
+  font-size: 0.9rem; line-height: 1.45; color: #e7dfd1;
+}
+.check-row input[type="checkbox"] { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--brass); flex: 0 0 auto; }
+.stage-hint { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0 0; color: var(--muted); font-size: 0.88rem; }
+
+.timer-box {
+  background: rgba(5, 7, 10, 0.42); border: 1px solid var(--line); border-radius: 13px;
+  padding: 12px 14px; min-width: 230px; flex: 1 1 230px; max-width: 330px;
+}
+.timer-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.timer-label { font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.timer-value { font-family: "Consolas", "Courier New", monospace; font-size: 1.25rem; font-weight: 700; color: var(--brass-soft); }
+.timer-bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-bottom: 9px; }
+.timer-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--sage), var(--brass)); width: 100%; transition: width 0.4s linear; }
+.timer-box .btn-row { gap: 6px; }
+
+.stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.stat { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-soft); border-radius: 12px; padding: 12px 14px; }
+.stat-num { font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-size: 1.55rem; font-weight: 700; color: var(--brass-soft); line-height: 1.1; }
+.stat-num.rust { color: var(--rust-soft); }
+.stat-num.sage { color: var(--sage-soft); }
+.stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+.result-panel { margin-bottom: 16px; }
+.result-callout {
+  padding: 14px 16px; border-radius: 13px; background: rgba(210, 162, 74, 0.08);
+  border: 1px solid rgba(210, 162, 74, 0.3); margin: 10px 0 16px;
+}
+.result-callout b { color: var(--brass-soft); }
+.result-note { font-size: 0.86rem; color: var(--muted); margin: 8px 0 0; }
+.vote-list { display: grid; gap: 8px; margin: 10px 0 4px; }
+.vote-row { display: grid; grid-template-columns: minmax(90px, 180px) minmax(0, 1fr) 42px; align-items: center; gap: 10px; }
+.vote-name { font-size: 0.92rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vote-bar { height: 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.vote-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--sage), var(--brass)); min-width: 2px; }
+.vote-row.leader .vote-name { color: var(--brass-soft); }
+.vote-row.leader .vote-fill { background: linear-gradient(90deg, var(--brass), var(--rust)); }
+.vote-count { font-family: "Consolas", "Courier New", monospace; font-size: 0.9rem; color: var(--text); text-align: right; }
+
+.judge-box {
+  margin-top: 16px; padding: 12px 14px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035); border: 1px dashed rgba(255, 255, 255, 0.17);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.judge-box p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.judge-confirm { width: 100%; }
+.judge-confirm .btn-row { margin-top: 10px; }
+
+.overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(4, 6, 9, 0.88);
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px; overflow-y: auto;
+}
+.overlay-inner { width: min(560px, 100%); }
+.overlay-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.overlay-head h2 { margin: 0; }
+.cardinal-list { display: grid; gap: 8px; margin: 12px 0; }
+.cardinal-line { padding: 11px 13px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-soft); display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.cardinal-line b { font-family: "Consolas", "Courier New", monospace; color: var(--brass-soft); }
+
+.reveal-hero {
+  text-align: center; padding: clamp(22px, 3.5vw, 36px) clamp(18px, 3vw, 30px);
+  border-radius: var(--radius);
+  background: radial-gradient(650px 260px at 50% 0%, rgba(127, 163, 138, 0.18), transparent 70%), linear-gradient(180deg, rgba(30, 39, 47, 0.97), rgba(16, 21, 27, 0.97));
+  border: 1px solid rgba(127, 163, 138, 0.4);
+  margin-bottom: 18px;
+}
+.reveal-hero.rat-win {
+  background: radial-gradient(650px 260px at 50% 0%, rgba(201, 86, 63, 0.19), transparent 70%), linear-gradient(180deg, rgba(38, 29, 29, 0.97), rgba(18, 14, 15, 0.97));
+  border-color: rgba(201, 86, 63, 0.5);
+}
+.reveal-hero h1 { color: var(--sage-soft); margin-bottom: 8px; }
+.reveal-hero.rat-win h1 { color: var(--rust-soft); }
+.reveal-hero p { max-width: 720px; margin: 0 auto; color: #d6cdbf; }
+.reveal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.reveal-card {
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-soft);
+  border-radius: 13px; padding: 15px 16px;
+}
+.reveal-card.rat { border-color: rgba(201, 86, 63, 0.45); background: rgba(201, 86, 63, 0.055); }
+.reveal-card.clan { border-color: rgba(127, 163, 138, 0.34); }
+.reveal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.reveal-name { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+.reveal-role { color: var(--muted); font-size: 0.86rem; margin-bottom: 8px; }
+.reveal-line { font-size: 0.87rem; color: #d7cfc2; margin: 4px 0; line-height: 1.45; }
+.reveal-line b { color: var(--brass-soft); font-weight: 600; }
+.round-list { display: grid; gap: 10px; margin-top: 14px; }
+.round-item { padding: 13px 15px; border-radius: 12px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line-soft); }
+.round-title { font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-weight: 700; color: var(--brass-soft); margin-bottom: 5px; }
+.round-item p { margin: 3px 0; font-size: 0.88rem; color: #d1c8ba; line-height: 1.45; }
+.round-item b { color: var(--text); }
+
+@media (max-width: 900px) {
+  .setup-grid { grid-template-columns: 1fr; }
+  .deal-grid { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: 1fr; }
+  .reveal-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .topbar { padding: 10px 14px; align-items: flex-start; }
+  .topbar-right { gap: 6px; justify-content: flex-end; }
+  .chip { font-size: 0.73rem; padding: 5px 8px; }
+  .wrap { padding-left: 14px; padding-right: 14px; padding-bottom: 44px; }
+  .hero .logo-big { width: 70px; height: 70px; }
+  .dossier-row { grid-template-columns: 1fr; gap: 2px; }
+  .dossier-body { padding: 12px 13px 16px; }
+  .dossier-head { padding: 14px 14px 11px; }
+  .vote-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr; }
+  .sheet-row { grid-template-columns: 1fr; }
+  .sheet-numbers { text-align: left; }
+  .vote-row { grid-template-columns: minmax(80px, 120px) minmax(0, 1fr) 34px; gap: 7px; }
+  .pass-card { margin-top: 12px; padding: 22px 16px; }
+  .phase-actions { align-items: stretch; }
+  .phase-actions .btn { flex: 1 1 100%; }
+  .timer-box { max-width: none; }
+  .judge-box { align-items: flex-start; flex-direction: column; }
+  .sheet-row { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+  <script>(function (root, factory) {
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.KochovalyGame = factory();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const TARGET_INFLUENCE = 8;
+
+  const ROLES = [
+    {
+      id: 'reshala',
+      title: 'Решала',
+      tagline: 'Тот, кто умеет считать голоса',
+      abilityName: 'Двойной голос',
+      abilityDesc: 'Один раз за игру на очной ставке или в финальном голосовании твой голос весит два.',
+      shortAbility: 'голос ×2 при обвинении'
+    },
+    {
+      id: 'negotiator',
+      title: 'Переговорщик',
+      tagline: 'Торгуется даже с тишиной',
+      abilityName: 'Двойная ставка',
+      abilityDesc: 'Один раз за игру при голосовании за сделку твой голос весит два.',
+      shortAbility: 'голос ×2 при сделке'
+    },
+    {
+      id: 'archivist',
+      title: 'Архивариус',
+      tagline: 'Помнит то, что лучше забыть',
+      abilityName: 'Чужие черновики',
+      abilityDesc: 'Перед выбором крыс ты тайно видишь три доступные им диверсии в каждом раунде.',
+      shortAbility: 'видит варианты диверсий'
+    },
+    {
+      id: 'cardinal',
+      title: 'Серый кардинал',
+      tagline: 'Знает, кто шепчется за спиной',
+      abilityName: 'Тень за спиной',
+      abilityDesc: 'После каждого голосования-обвинения ты можешь тайно посмотреть, сколько голосов было против тебя.',
+      shortAbility: 'узнаёт голоса против себя'
+    },
+    {
+      id: 'judge',
+      title: 'Судья',
+      tagline: 'У него всегда есть последнее слово',
+      abilityName: 'Переголосование',
+      abilityDesc: 'Один раз за игру можешь потребовать переголосование на очной ставке или в финале.',
+      shortAbility: 'может потребовать переголосование'
+    },
+    {
+      id: 'shadow',
+      title: 'Тень',
+      tagline: 'Его голос слышат только изнутри',
+      abilityName: 'Тихий голос',
+      abilityDesc: 'Один раз за игру на голосовании-обвинении твой голос не учитывается и не попадает в итог.',
+      shortAbility: 'может скрыть свой голос'
+    },
+    {
+      id: 'keeper',
+      title: 'Хранитель общака',
+      tagline: 'Считает каждую монету дважды',
+      abilityName: 'Точная смета',
+      abilityDesc: 'Перед обсуждением каждой сделки ты тайно видишь её чистую прибыль с учётом всех расходов.',
+      shortAbility: 'знает чистую прибыль сделок'
+    },
+    {
+      id: 'executor',
+      title: 'Исполнитель',
+      tagline: 'Ломает чужие планы без лишнего шума',
+      abilityName: 'Сорванный ход',
+      abilityDesc: 'Один раз за игру после выбора крыс можешь отменить их диверсию.',
+      shortAbility: 'может отменить диверсию'
+    }
+  ];
+
+  const GOALS = [
+    'Добейся, чтобы тебя назвали главным на финальном разборе.',
+    'Ни разу не соглашайся с первой версией сделки — предлагай другую.',
+    'Заставь двух игроков повторить твои слова.',
+    'Выгораживай того, кто сидит слева от тебя, даже если он выглядит виноватым.',
+    'Придумай смешное прозвище каждому игроку за столом.',
+    'Ни разу не произнеси слово «крыса» вслух — используй только «гость с хвостом».',
+    'Найди молчаливого союзника и проголосуй с ним одинаково в одном раунде.',
+    'Уговори семью выбрать самый рискованный вариант сделки хотя бы один раз.',
+    'Поспорь с самым громким игроком за столом.',
+    'Похвали трёх разных игроков за хитрость.',
+    'Сделай так, чтобы хотя бы один игрок сам предложил тебя проверить.',
+    'Сохраняй абсолютно серьёзное лицо, даже когда все смеются.'
+  ];
+
+  const ROUNDS = [
+    {
+      id: 1,
+      title: 'Сходка в «Тихом клубе»',
+      subtitle: 'Первый район · ночь только начинается',
+      deals: [
+        {
+          id: 'r1-safe',
+          name: 'Тихая поставка',
+          desc: 'Проверенный канал и знакомые люди. Семья получает своё без лишнего шума.',
+          gain: 3,
+          cost: 0,
+          risk: 'low',
+          riskLabel: 'Надёжно',
+          riskHint: 'Без сюрпризов'
+        },
+        {
+          id: 'r1-mid',
+          name: 'Ночной рейс',
+          desc: 'Груз идёт через посредников: доход выше, но часть растворится в чужих карманах.',
+          gain: 4,
+          cost: 1,
+          risk: 'mid',
+          riskLabel: 'Средний риск',
+          riskHint: 'Часть дохода уйдёт посредникам'
+        },
+        {
+          id: 'r1-bold',
+          name: 'Афера на набережной',
+          desc: 'Самый жирный куш вечера. Если крысы успеют вмешаться, сделка треснет по швам.',
+          gain: 5,
+          cost: 1,
+          risk: 'high',
+          riskLabel: 'Высокий риск',
+          riskHint: 'При успешной диверсии — ещё −1 влияние'
+        }
+      ],
+      diversions: [
+        {
+          id: 'r1-loud',
+          title: 'Сорвать поставку',
+          desc: 'Крысы перекрывают канал: сделка теряет 2 влияния.',
+          penalty: 2,
+          blockBonus: false,
+          tag: 'Громко'
+        },
+        {
+          id: 'r1-quiet',
+          title: 'Подделать накладные',
+          desc: 'Тихая бухгалтерская шалость: минус 1 влияние, и никто не заметит.',
+          penalty: 1,
+          blockBonus: false,
+          tag: 'Тихо'
+        },
+        {
+          id: 'r1-frame',
+          title: 'Подбросить улику',
+          desc: 'Минус 1 влияние. Если клан верно назовёт крысу в этом раунде, бонус за поимку не начислится.',
+          penalty: 1,
+          blockBonus: true,
+          tag: 'С уликой'
+        }
+      ]
+    },
+    {
+      id: 2,
+      title: 'Ночной аукцион в порту',
+      subtitle: 'Второй район · ставки растут',
+      deals: [
+        {
+          id: 'r2-safe',
+          name: 'Сырой товар',
+          desc: 'Продать всё сразу и без посредников. Скромно, зато деньги на бочку.',
+          gain: 3,
+          cost: 0,
+          risk: 'low',
+          riskLabel: 'Надёжно',
+          riskHint: 'Без сюрпризов'
+        },
+        {
+          id: 'r2-mid',
+          name: 'Серый аукцион',
+          desc: 'Покупатели в масках, ставки шёпотом. Доход выше, но часть уйдёт на «организацию».',
+          gain: 4,
+          cost: 1,
+          risk: 'mid',
+          riskLabel: 'Средний риск',
+          riskHint: 'Часть дохода уйдёт посредникам'
+        },
+        {
+          id: 'r2-bold',
+          name: 'Двойная продажа',
+          desc: 'Один груз — два покупателя. Если крысы успеют вмешаться, начнётся настоящий цирк.',
+          gain: 6,
+          cost: 2,
+          risk: 'high',
+          riskLabel: 'Высокий риск',
+          riskHint: 'При успешной диверсии — ещё −1 влияние'
+        }
+      ],
+      diversions: [
+        {
+          id: 'r2-loud',
+          title: 'Увести груз',
+          desc: 'Крысы уводят часть товара: сделка теряет 2 влияния.',
+          penalty: 2,
+          blockBonus: false,
+          tag: 'Громко'
+        },
+        {
+          id: 'r2-quiet',
+          title: 'Подкупить портового',
+          desc: 'Тихо, без свидетелей: минус 1 влияние.',
+          penalty: 1,
+          blockBonus: false,
+          tag: 'Тихо'
+        },
+        {
+          id: 'r2-frame',
+          title: 'Подменить печать',
+          desc: 'Минус 1 влияние. Если клан верно назовёт крысу в этом раунде, бонус за поимку не начислится.',
+          penalty: 1,
+          blockBonus: true,
+          tag: 'С уликой'
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: 'Раздел власти в ратуше',
+      subtitle: 'Третий район · последняя ставка',
+      deals: [
+        {
+          id: 'r3-safe',
+          name: 'Договор с соседями',
+          desc: 'Мирная бумага с печатями. Все делают вид, что довольны, и расходятся по домам.',
+          gain: 3,
+          cost: 0,
+          risk: 'low',
+          riskLabel: 'Надёжно',
+          riskHint: 'Без сюрпризов'
+        },
+        {
+          id: 'r3-mid',
+          name: 'Ночь длинных подписей',
+          desc: 'Договор подписывают до рассвета. Часть строк исчезнет вместе с приятным бонусом.',
+          gain: 4,
+          cost: 1,
+          risk: 'mid',
+          riskLabel: 'Средний риск',
+          riskHint: 'Часть дохода уйдёт посредникам'
+        },
+        {
+          id: 'r3-bold',
+          name: 'Последняя афера',
+          desc: 'Последний шанс сорвать банк. Если крысы успеют вмешаться, всё рухнет красиво и громко.',
+          gain: 6,
+          cost: 2,
+          risk: 'high',
+          riskLabel: 'Высокий риск',
+          riskHint: 'При успешной диверсии — ещё −1 влияние'
+        }
+      ],
+      diversions: [
+        {
+          id: 'r3-loud',
+          title: 'Ударить по общаку',
+          desc: 'Крысы бьют прямо в кассу: сделка теряет 2 влияния.',
+          penalty: 2,
+          blockBonus: false,
+          tag: 'Громко'
+        },
+        {
+          id: 'r3-quiet',
+          title: 'Сжечь документы',
+          desc: 'Бумаги исчезают до утра: минус 1 влияние.',
+          penalty: 1,
+          blockBonus: false,
+          tag: 'Тихо'
+        },
+        {
+          id: 'r3-frame',
+          title: 'Подменить итоговый протокол',
+          desc: 'Минус 1 влияние. Если клан верно назовёт крысу в этом раунде, бонус за поимку не начислится.',
+          penalty: 1,
+          blockBonus: true,
+          tag: 'С уликой'
+        }
+      ]
+    }
+  ];
+
+  function shuffle(items, rng) {
+    const copy = items.slice();
+    const rand = typeof rng === 'function' ? rng : Math.random;
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rand() * (i + 1));
+      const item = copy[i];
+      copy[i] = copy[j];
+      copy[j] = item;
+    }
+    return copy;
+  }
+
+  function roleById(roleId) {
+    for (let i = 0; i < ROLES.length; i += 1) {
+      if (ROLES[i].id === roleId) return ROLES[i];
+    }
+    return null;
+  }
+
+  function roundById(roundNumber) {
+    const found = ROUNDS.find(function (round) { return round.id === Number(roundNumber); });
+    if (!found) throw new Error('Неизвестный раунд: ' + roundNumber);
+    return found;
+  }
+
+  function dealById(roundNumber, dealId) {
+    const round = roundById(roundNumber);
+    const found = round.deals.find(function (deal) { return deal.id === dealId; });
+    if (!found) throw new Error('Неизвестная сделка: ' + dealId);
+    return found;
+  }
+
+  function diversionById(roundNumber, diversionId) {
+    const round = roundById(roundNumber);
+    const found = round.diversions.find(function (item) { return item.id === diversionId; });
+    if (!found) throw new Error('Неизвестная диверсия: ' + diversionId);
+    return found;
+  }
+
+  function ratCountFor(playerCount) {
+    if (playerCount < 5 || playerCount > 10) {
+      throw new Error('Для игры нужно от 5 до 10 игроков.');
+    }
+    return playerCount <= 7 ? 1 : 2;
+  }
+
+  function freshUsed() {
+    return {
+      dealDouble: false,
+      accuseDouble: false,
+      hideVote: false,
+      revote: false,
+      cancelDiversion: false
+    };
+  }
+
+  function createPlayers(names, rng) {
+    if (!Array.isArray(names)) throw new Error('Список игроков не передан.');
+    const rand = typeof rng === 'function' ? rng : Math.random;
+    const clean = names.map(function (name, index) {
+      const value = String(name == null ? '' : name).trim();
+      return value || ('Игрок ' + (index + 1));
+    });
+    const count = clean.length;
+    const ratCount = ratCountFor(count);
+    const shuffledRoles = shuffle(ROLES, rand);
+    const assignedRoles = [];
+    for (let i = 0; i < count; i += 1) {
+      if (i < shuffledRoles.length) {
+        assignedRoles.push(shuffledRoles[i]);
+      } else {
+        assignedRoles.push(ROLES[Math.floor(rand() * ROLES.length)]);
+      }
+    }
+    const shuffledGoals = shuffle(GOALS, rand);
+    const indices = clean.map(function (_, index) { return index; });
+    const ratIndices = new Set(shuffle(indices, rand).slice(0, ratCount));
+
+    return clean.map(function (name, index) {
+      return {
+        id: 'p' + (index + 1),
+        name: name,
+        roleId: assignedRoles[index].id,
+        side: ratIndices.has(index) ? 'rat' : 'clan',
+        goal: shuffledGoals[index % shuffledGoals.length],
+        used: freshUsed()
+      };
+    });
+  }
+
+  function resetRoundState(state, roundNumber) {
+    state.round = Number(roundNumber);
+    state.dealVoteIndex = 0;
+    state.dealBallots = [];
+    state.dealChoiceId = null;
+    state.dealTally = null;
+    state.diversionId = null;
+    state.diversionCanceled = false;
+    state.roundBlockBonus = false;
+    state.roundDeal = null;
+    state.accuseVoteIndex = 0;
+    state.accuseBallots = [];
+    state.accuseTally = null;
+    state.accuseRevoted = false;
+    state.revoteLocked = false;
+    state.roundRecord = null;
+    state.passOpen = false;
+  }
+
+  function createGameState(names, options) {
+    const rng = options && typeof options.rng === 'function' ? options.rng : Math.random;
+    const players = createPlayers(names, rng);
+    const ratIds = players.filter(function (player) { return player.side === 'rat'; }).map(function (player) { return player.id; });
+    const state = {
+      version: 1,
+      stage: 'intro',
+      players: players,
+      ratCount: ratIds.length,
+      ratIds: ratIds,
+      round: 1,
+      influence: 0,
+      ratSuccess: 0,
+      roundRecords: [],
+      dossierIndex: 0,
+      passOpen: false,
+      dealVoteIndex: 0,
+      dealBallots: [],
+      dealChoiceId: null,
+      dealTally: null,
+      diversionId: null,
+      diversionCanceled: false,
+      roundBlockBonus: false,
+      roundDeal: null,
+      accuseVoteIndex: 0,
+      accuseBallots: [],
+      accuseTally: null,
+      accuseRevoted: false,
+      revoteLocked: false,
+      roundRecord: null,
+      finalVoteIndex: 0,
+      finalBallots: [],
+      finalTally: null,
+      finalRevoted: false,
+      finalResult: null
+    };
+    return state;
+  }
+
+  function hasRole(state, roleId) {
+    return state.players.some(function (player) { return player.roleId === roleId; });
+  }
+
+  function hasUnusedRole(state, roleId) {
+    return state.players.some(function (player) {
+      return player.roleId === roleId && !player.used[roleFlag(roleId)];
+    });
+  }
+
+  function roleFlag(roleId) {
+    switch (roleId) {
+      case 'negotiator': return 'dealDouble';
+      case 'reshala': return 'accuseDouble';
+      case 'shadow': return 'hideVote';
+      case 'judge': return 'revote';
+      case 'executor': return 'cancelDiversion';
+      default: return '';
+    }
+  }
+
+  function markFirstUnused(state, roleId) {
+    const flag = roleFlag(roleId);
+    if (!flag) return false;
+    const player = state.players.find(function (item) {
+      return item.roleId === roleId && !item.used[flag];
+    });
+    if (!player) return false;
+    player.used[flag] = true;
+    return true;
+  }
+
+  function findPlayer(state, playerId) {
+    return state.players.find(function (player) { return player.id === playerId; }) || null;
+  }
+
+  function tallyDeals(ballots, dealIds) {
+    const counts = {};
+    dealIds.forEach(function (id) { counts[id] = 0; });
+    (ballots || []).forEach(function (ballot) {
+      if (Object.prototype.hasOwnProperty.call(counts, ballot.dealId)) {
+        counts[ballot.dealId] += Number(ballot.weight) || 1;
+      }
+    });
+    let max = 0;
+    let choice = null;
+    dealIds.forEach(function (id) {
+      if (counts[id] > max) {
+        max = counts[id];
+        choice = id;
+      }
+    });
+    let leaders = 0;
+    dealIds.forEach(function (id) { if (counts[id] === max && max > 0) leaders += 1; });
+    return {
+      counts: counts,
+      max: max,
+      choice: choice,
+      tied: leaders > 1,
+      leaders: leaders
+    };
+  }
+
+  function tallyVotes(ballots, playerIds) {
+    const counts = {};
+    playerIds.forEach(function (id) { counts[id] = 0; });
+    let countedWeight = 0;
+    let hiddenWeight = 0;
+    (ballots || []).forEach(function (ballot) {
+      const weight = Number(ballot.weight) || 1;
+      if (ballot.hidden) {
+        hiddenWeight += weight;
+        return;
+      }
+      if (Object.prototype.hasOwnProperty.call(counts, ballot.targetId)) {
+        counts[ballot.targetId] += weight;
+        countedWeight += weight;
+      }
+    });
+    let max = 0;
+    playerIds.forEach(function (id) {
+      if (counts[id] > max) max = counts[id];
+    });
+    const leaders = max > 0 ? playerIds.filter(function (id) { return counts[id] === max; }) : [];
+    return {
+      counts: counts,
+      max: max,
+      leaders: leaders,
+      topId: leaders.length === 1 ? leaders[0] : null,
+      tied: leaders.length !== 1,
+      countedWeight: countedWeight,
+      hiddenWeight: hiddenWeight
+    };
+  }
+
+  function evaluateRoundInfluence(deal, diversion, canceled, topSide) {
+    const net = deal.gain - deal.cost;
+    const riskPenalty = (!canceled && deal.risk === 'high') ? 1 : 0;
+    const diversionPenalty = canceled ? 0 : diversion.penalty;
+    const blockedBonus = !canceled && diversion.blockBonus && topSide === 'rat';
+    let accusationDelta = 0;
+    if (topSide === 'rat') accusationDelta = blockedBonus ? 0 : 1;
+    else if (topSide === 'clan') accusationDelta = -1;
+    const totalDelta = net - riskPenalty - diversionPenalty + accusationDelta;
+    return {
+      net: net,
+      riskPenalty: riskPenalty,
+      diversionPenalty: diversionPenalty,
+      blockedBonus: blockedBonus,
+      accusationDelta: accusationDelta,
+      totalDelta: totalDelta,
+      ratSuccessAdded: canceled ? 0 : 1
+    };
+  }
+
+  return {
+    TARGET_INFLUENCE: TARGET_INFLUENCE,
+    ROLES: ROLES,
+    GOALS: GOALS,
+    ROUNDS: ROUNDS,
+    shuffle: shuffle,
+    roleById: roleById,
+    roundById: roundById,
+    dealById: dealById,
+    diversionById: diversionById,
+    ratCountFor: ratCountFor,
+    createPlayers: createPlayers,
+    createGameState: createGameState,
+    resetRoundState: resetRoundState,
+    hasRole: hasRole,
+    hasUnusedRole: hasUnusedRole,
+    roleFlag: roleFlag,
+    markFirstUnused: markFirstUnused,
+    findPlayer: findPlayer,
+    tallyDeals: tallyDeals,
+    tallyVotes: tallyVotes,
+    evaluateRoundInfluence: evaluateRoundInfluence
+  };
+});
+</script>
+  <script>(function () {
+  'use strict';
+
+  var G = window.KochovalyGame;
+  var root = document.getElementById('app');
+  if (!G || !root) return;
+
+  var TARGET = G.TARGET_INFLUENCE;
+  var SAVE_KEY = 'kochovaly_night_v1';
+  var TIMER_LIMITS = { deal_discuss: 180, accuse_discuss: 180, final_intro: 120 };
+  var setup = { names: ['', '', '', '', ''], error: '', savedState: null };
+  var state = null;
+
+  function freshUi() {
+    return {
+      dealChoice: null,
+      dealBoost: false,
+      diversionChoice: null,
+      voteTarget: null,
+      voteBoost: false,
+      hideVote: false,
+      cardinalOpen: false,
+      judgeArmed: false,
+      timerStage: null,
+      timer: null,
+      timerInterval: null,
+      renderedKey: null
+    };
+  }
+
+  var ui = freshUi();
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function plural(n, one, few, many) {
+    var n10 = Math.abs(n) % 10;
+    var n100 = Math.abs(n) % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+    return many;
+  }
+
+  function playerName(id) {
+    var player = state ? G.findPlayer(state, id) : null;
+    return player ? player.name : '—';
+  }
+
+  function namesList(ids) {
+    return (ids || []).map(function (id) { return playerName(id); }).join(', ');
+  }
+
+  function logoSvg(cls) {
+    return '<svg class="' + cls + '" viewBox="0 0 64 64" aria-hidden="true">' +
+      '<path d="M32 3 L57 17.5 V46.5 L32 61 L7 46.5 V17.5 Z" fill="#10151b" stroke="#d2a24a" stroke-width="2"/>' +
+      '<path d="M32 10 L51 21 V43 L32 54 L13 43 V21 Z" fill="none" stroke="#68522e" stroke-width="1"/>' +
+      '<circle cx="32" cy="25" r="5.5" fill="#d2a24a"/>' +
+      '<path d="M28.5 29 L26.5 43 H37.5 L35.5 29 Z" fill="#d2a24a"/>' +
+      '</svg>';
+  }
+
+  function topbar(subtitle, rightHtml) {
+    return '<header class="topbar">' +
+      '<div class="brand">' + logoSvg('brand-mark') +
+      '<div class="brand-text"><div class="brand-title">Кочовалы</div><div class="brand-sub">' + esc(subtitle || 'Ночь передела') + '</div></div></div>' +
+      '<div class="topbar-right">' + (rightHtml || '') + '</div></header>';
+  }
+
+  function shell(subtitle, rightHtml, content, wrapClass) {
+    return '<div class="screen">' + topbar(subtitle, rightHtml) +
+      '<main class="wrap ' + (wrapClass || '') + '">' + content + '</main></div>';
+  }
+
+  function gameChips(extra) {
+    var isFinal = state.stage.indexOf('final') === 0 || state.stage === 'reveal';
+    return '<span class="chip">' + (isFinal ? 'Финал' : 'Раунд ' + state.round + ' из 3') + '</span>' +
+      '<span class="chip brass">Влияние: ' + state.influence + ' / ' + TARGET + '</span>' + (extra || '');
+  }
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      var saved = JSON.parse(raw);
+      if (!saved || saved.version !== 1 || !Array.isArray(saved.players) || saved.players.length < 5 || !saved.stage) return null;
+      return saved;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveState() {
+    try {
+      if (state) localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    } catch (err) { /* localStorage may be unavailable */ }
+  }
+
+  function clearSaved() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (err) { /* ignore */ }
+  }
+
+  function stopTimer() {
+    if (ui.timerInterval) {
+      clearInterval(ui.timerInterval);
+      ui.timerInterval = null;
+    }
+    if (ui.timer) ui.timer.running = false;
+  }
+
+  function fmtTime(seconds) {
+    var safe = Math.max(0, Number(seconds) || 0);
+    var m = Math.floor(safe / 60);
+    var s = safe % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function ensureTimer(stage) {
+    if (ui.timerStage === stage) return;
+    stopTimer();
+    ui.timerStage = stage;
+    var limit = TIMER_LIMITS[stage] || 0;
+    ui.timer = limit ? { left: limit, total: limit, running: false } : null;
+  }
+
+  function timerHtml() {
+    if (!ui.timer) return '';
+    var pct = ui.timer.total ? Math.round((ui.timer.left / ui.timer.total) * 100) : 0;
+    return '<div class="timer-box">' +
+      '<div class="timer-head"><span class="timer-label">Таймер обсуждения</span><span class="timer-value" id="timer-value">' + fmtTime(ui.timer.left) + '</span></div>' +
+      '<div class="timer-bar"><span id="timer-fill" style="width:' + pct + '%"></span></div>' +
+      '<div class="btn-row"><button type="button" class="btn small ghost" id="timer-toggle" data-action="timer-toggle">' + (ui.timer.running ? 'Пауза' : 'Старт') + '</button>' +
+      '<button type="button" class="btn small ghost" data-action="timer-reset">Сброс</button></div></div>';
+  }
+
+  function syncTimerDom() {
+    if (!ui.timer) return;
+    var valueEl = document.getElementById('timer-value');
+    var fillEl = document.getElementById('timer-fill');
+    var toggleEl = document.getElementById('timer-toggle');
+    if (valueEl) valueEl.textContent = fmtTime(ui.timer.left);
+    if (fillEl) fillEl.style.width = (ui.timer.total ? Math.round((ui.timer.left / ui.timer.total) * 100) : 0) + '%';
+    if (toggleEl) toggleEl.textContent = ui.timer.running ? 'Пауза' : (ui.timer.left < ui.timer.total ? 'Продолжить' : 'Старт');
+  }
+
+  function timerTick() {
+    if (!ui.timer || !ui.timer.running) return;
+    ui.timer.left = Math.max(0, ui.timer.left - 1);
+    if (ui.timer.left === 0) stopTimer();
+    syncTimerDom();
+  }
+
+  function startTimer() {
+    if (!ui.timer || ui.timer.running) return;
+    if (ui.timer.left <= 0) ui.timer.left = ui.timer.total;
+    ui.timer.running = true;
+    ui.timerInterval = setInterval(timerTick, 1000);
+    syncTimerDom();
+  }
+
+  function resetTimer() {
+    if (!ui.timer) return;
+    stopTimer();
+    ui.timer.left = ui.timer.total;
+    syncTimerDom();
+  }
+
+  function resetUi() {
+    stopTimer();
+    ui = freshUi();
+  }
+
+  function render() {
+    if (!state) {
+      stopTimer();
+      root.innerHTML = renderSetup();
+      syncTimerDom();
+      return;
+    }
+    ensureTimer(state.stage);
+    var html;
+    switch (state.stage) {
+      case 'intro': html = renderIntro(); break;
+      case 'dossier': html = renderDossier(); break;
+      case 'deal_secret': html = renderDealSecret(); break;
+      case 'deal_discuss': html = renderDealDiscuss(); break;
+      case 'deal_vote': html = renderDealVote(); break;
+      case 'archivist': html = renderArchivist(); break;
+      case 'rat_choose': html = renderRatChoose(); break;
+      case 'executor': html = renderExecutor(); break;
+      case 'deal_result': html = renderDealResult(); break;
+      case 'accuse_discuss': html = renderAccuseDiscuss(); break;
+      case 'accuse_vote': html = renderVote('round'); break;
+      case 'accuse_result': html = renderVoteResult('round'); break;
+      case 'round_summary': html = renderRoundSummary(); break;
+      case 'final_intro': html = renderFinalIntro(); break;
+      case 'final_vote': html = renderVote('final'); break;
+      case 'final_result': html = renderVoteResult('final'); break;
+      case 'reveal': html = renderReveal(); break;
+      default: html = renderSetup();
+    }
+    root.innerHTML = html;
+    var key = state.stage + ':' + state.round + ':' + (state.dossierIndex || 0);
+    if (ui.renderedKey !== key) {
+      ui.renderedKey = key;
+      if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+    }
+    syncTimerDom();
+  }
+
+  function renderSetup() {
+    var n = setup.names.length;
+    var saved = setup.savedState;
+    var savedHtml = '';
+    if (saved) {
+      savedHtml = '<section class="notice saved-banner"><div><b>Найдена незаконченная партия:</b> ' +
+        esc(saved.players.length) + ' ' + plural(saved.players.length, 'игрок', 'игрока', 'игроков') +
+        '. Можно продолжить с того же места.</div><div class="btn-row">' +
+        '<button type="button" class="btn small primary" data-action="resume-game">Продолжить</button>' +
+        '<button type="button" class="btn small ghost" data-action="discard-saved">Начать заново</button></div></section>';
+    }
+    var rows = setup.names.map(function (name, index) {
+      var remove = setup.names.length > 5
+        ? '<button type="button" class="icon-btn" data-action="remove-player" data-index="' + index + '" aria-label="Убрать игрока ' + (index + 1) + '">×</button>'
+        : '';
+      return '<div class="player-row"><span class="player-num">' + (index + 1) + '</span>' +
+        '<label class="sr-only" for="player-name-' + index + '">Имя игрока ' + (index + 1) + '</label>' +
+        '<input id="player-name-' + index + '" class="input" data-name-index="' + index + '" maxlength="24" placeholder="Игрок ' + (index + 1) + '" value="' + esc(name) + '" autocomplete="off">' +
+        remove + '</div>';
+    }).join('');
+
+    var content = '<section class="hero">' + logoSvg('logo-big') +
+      '<div class="eyebrow">Криминальная игра на одном экране</div>' +
+      '<h1>Кочовалы<span>Ночь передела</span></h1>' +
+      '<p class="lead">После исчезновения главы семьи те, кому есть что делить, собираются за одним столом. У каждого своя должность, личная цель и секрет. Но среди своих уже сидят крысы.</p>' +
+      '<div class="hero-badges"><span class="chip">5–10 игроков</span><span class="chip">около 60 минут</span><span class="chip">3 раунда</span><span class="chip brass">12+</span><span class="chip">без выбывания</span></div>' +
+      '</section>' + savedHtml +
+      '<div class="setup-grid">' +
+      '<section class="card brief-card"><div class="eyebrow">Что за игра</div><h2>Один стол. Три сделки. Одна крыса — или две.</h2>' +
+      '<p>Три района города, общий общак и старые договорённости висят на волоске. Семья Кочовалы должна провести три сделки и набрать влияние, а крысы — тихо сорвать передел и остаться в тени.</p>' +
+      '<div class="brief-list">' +
+      '<div class="brief-item"><span class="brief-num">1</span><div><b>Сделки.</b> В каждом раунде семья тайно выбирает один из трёх вариантов — надёжный, средний или рискованный.</div></div>' +
+      '<div class="brief-item"><span class="brief-num">2</span><div><b>Тёмный ход.</b> Крысы тайно выбирают диверсию. У каждого игрока есть должность со способностью, которая может всё перевернуть.</div></div>' +
+      '<div class="brief-item"><span class="brief-num">3</span><div><b>Очная ставка.</b> Семья обсуждает, кто ведёт свою игру, и тайно голосует. Никто не выбывает.</div></div>' +
+      '</div>' +
+      '<p class="small muted">Клан побеждает, если наберёт 8+ влияния и в финальном голосовании назовёт хотя бы одну крысу. Крысы знают друг друга: одна крыса при 5–7 игроках, две — при 8–10.</p>' +
+      '<p class="small muted">Мрачный криминальный нуар без крови и жестоких сцен. Игра идёт на одном экране: устройство передаётся по кругу.</p>' +
+      '</section>' +
+      '<section class="card roster-card"><div class="card-title"><h2>Кто за столом?</h2><span class="chip">' + n + ' из 10</span></div>' +
+      '<p class="muted small">Впишите имена 5–10 игроков. Порядок не важен. Имена нужны только для досье и голосований.</p>' +
+      '<div class="player-list">' + rows + '</div>' +
+      '<button type="button" class="btn ghost block" data-action="add-player" ' + (n >= 10 ? 'disabled' : '') + '>+ Добавить игрока</button>' +
+      (setup.error ? '<div class="error">' + esc(setup.error) + '</div>' : '') +
+      '<div class="divider"></div>' +
+      '<button type="button" class="btn primary block" data-action="start-game">Начать игру</button>' +
+      '<p class="small muted" style="margin-top:12px">На следующем шаге семья увидит легенду и правила, а затем каждый по очереди получит секретное досье.</p>' +
+      '</section></div>';
+    return '<div class="screen">' + topbar('Криминальный нуар', '<span class="chip">5–10 игроков</span><span class="chip">60 минут</span><span class="chip brass">12+</span>') +
+      '<main class="wrap">' + content + '</main></div>';
+  }
+
+  function renderIntro() {
+    var rats = state.ratCount;
+    var ratText = rats === 2 ? 'две крысы' : 'одна крыса';
+    var content = '<section class="phase-head"><div><div class="eyebrow">Дело открыто</div><h1>Ночь передела</h1>' +
+      '<p class="sub">Сначала — короткая легенда и правила. Досье каждый увидит только на своём ходу.</p></div></section>' +
+      '<section class="paper story-card"><div class="stamp brass">СЕКРЕТНО</div><div class="eyebrow">Клан Кочовалы · легенда</div>' +
+      '<p>После исчезновения главы семьи Кочовалы в городе стало тесно. Три района, общий общак и старые договорённости — всё висит на волоске. Сегодня ночью в закрытом клубе «Тихий» собираются свои: родственники, поверенные и люди, которые слишком много знают.</p>' +
+      '<p>Каждый хочет выйти из-за стола с влиянием. Но среди присутствующих есть крысы: они работают на конкурентов и намерены сорвать передел. Никто не выбывает. Три сделки, три тайных хода крыс и одно финальное голосование решат, кому достанется город.</p>' +
+      '</section>' +
+      '<div class="rules-grid">' +
+      '<article class="rule-card"><h3>Три раунда</h3><p>В каждом раунде семья выбирает одну сделку, крысы тайно проводят диверсию, а затем все голосуют против самого подозрительного игрока.</p></article>' +
+      '<article class="rule-card"><h3>Влияние</h3><p>Сделки приносят влияние, но часть дохода может уйти на расходы. Верное обвинение даёт клану +1, ошибочное отнимает −1. Цель клана — 8 влияния и хотя бы одна крыса, названная в финале.</p></article>' +
+      '<article class="rule-card"><h3>Тайные роли</h3><p>У каждого своя должность со способностью и личная цель. Сейчас в игре ' + state.players.length + ' ' + plural(state.players.length, 'игрок', 'игрока', 'игроков') + ' и ' + ratText + ': крысы знают друг друга.</p></article>' +
+      '<article class="rule-card"><h3>Один экран</h3><p>Устройство передаётся по кругу. На экране всегда написано, кому открыть следующий секрет. Не подглядывайте — всё держится на честности семьи.</p></article>' +
+      '</div>' +
+      '<div class="phase-actions"><span class="small muted">Рекомендуемое время: около 60 минут. Таймеры на обсуждениях помогают не засиживаться.</span>' +
+      '<button type="button" class="btn primary" data-action="go-dossier">Раздать досье</button></div>';
+    return shell('Вступление', '<span class="chip">' + state.players.length + ' ' + plural(state.players.length, 'игрок', 'игрока', 'игроков') + '</span><span class="chip rust">' + ratText + '</span>', content, 'medium');
+  }
+
+  function renderDossier() {
+    var index = state.dossierIndex;
+    var player = state.players[index];
+    var total = state.players.length;
+    var right = '<span class="chip">Досье ' + (index + 1) + ' из ' + total + '</span>';
+    if (!state.passOpen) {
+      var cover = '<section class="pass-card card"><div class="eyebrow">Секретный конверт</div><h2>Передайте устройство</h2>' +
+        '<div class="pass-name">' + esc(player.name) + '</div>' +
+        '<p class="muted">Открывать досье можно только тому, чьё имя на экране. Остальные отвернулись и не подглядывают.</p>' +
+        '<button type="button" class="btn primary" data-action="dossier-open">Я ' + esc(player.name) + ' — открыть досье</button>' +
+        '<div class="pass-meta">После просмотра нажми «Скрыть и передать дальше»</div></section>';
+      return shell('Раздача досье', right, cover, 'narrow');
+    }
+
+    var role = G.roleById(player.roleId);
+    var isRat = player.side === 'rat';
+    var partners = isRat
+      ? state.players.filter(function (p) { return p.side === 'rat' && p.id !== player.id; }).map(function (p) { return p.name; })
+      : [];
+    var sideText = isRat
+      ? 'Ты — крыса. Работаешь против клана Кочовалы. Твоя цель — сорвать хотя бы две сделки и не попасться.'
+      : 'Ты — член клана Кочовалы. Проведи семью к 8+ влияния и помоги вычислить крыс.';
+    var partnerHtml = '';
+    if (isRat) {
+      if (partners.length) {
+        partnerHtml = '<div class="dossier-row warn"><div class="label">Твой напарник</div><div class="value"><b>' + partners.map(esc).join(', ') + '</b> — тоже крыса. Вы знаете друг друга, но не выдавайте себя раньше времени.</div></div>';
+      } else {
+        partnerHtml = '<div class="dossier-row warn"><div class="label">Твой напарник</div><div class="value">Ты действуешь в одиночку. В игре только одна крыса — это ты.</div></div>';
+      }
+    }
+    var winText = isRat
+      ? 'Крысы побеждают, если у клана меньше 8 влияния или финальное голосование назовёт своего. Ты можешь путать следы и провоцировать ошибки.'
+      : 'Клан побеждает, если наберёт 8+ влияния и в финальном голосовании назовёт хотя бы одну крысу. Крысы могут путать следы.';
+    var dossier = '<article class="dossier ' + (isRat ? 'rat' : 'clan') + '">' +
+      '<div class="dossier-head"><div><div class="stamp-label">Досье игрока</div><div class="dossier-name">' + esc(player.name) + '</div></div><div class="stamp ' + (isRat ? 'rust' : 'sage') + '">' + (isRat ? 'КРЫСА' : 'КЛАН') + '</div></div>' +
+      '<div class="dossier-body">' +
+      '<div class="dossier-row"><div class="label">Твоя сторона</div><div class="value">' + sideText + '</div></div>' +
+      partnerHtml +
+      '<div class="dossier-row"><div class="label">Должность</div><div class="value"><b>' + esc(role.title) + '.</b> ' + esc(role.tagline) + '</div></div>' +
+      '<div class="dossier-row"><div class="label">Способность</div><div class="value"><b>' + esc(role.abilityName) + '.</b> ' + esc(role.abilityDesc) + '</div></div>' +
+      '<div class="dossier-row"><div class="label">Личная цель</div><div class="value">' + esc(player.goal) + '</div></div>' +
+      '<div class="dossier-row"><div class="label">Как победить</div><div class="value">' + winText + '</div></div>' +
+      '</div></article>' +
+      '<div class="phase-actions"><span class="small muted">Убедись, что никто не смотрит на экран.</span>' +
+      '<button type="button" class="btn primary" data-action="dossier-next">Скрыть и передать дальше</button></div>';
+    return shell('Раздача досье', right, dossier, 'medium');
+  }
+
+  function enterRound(roundNumber) {
+    G.resetRoundState(state, roundNumber);
+    state.stage = G.hasRole(state, 'keeper') ? 'deal_secret' : 'deal_discuss';
+    state.passOpen = false;
+    resetUi();
+    saveState();
+    render();
+  }
+
+  function renderDealSecret() {
+    var round = G.roundById(state.round);
+    var right = gameChips('<span class="chip">Тайная смета</span>');
+    if (!state.passOpen) {
+      var cover = '<section class="pass-card card secret-card"><div class="eyebrow">Раунд ' + state.round + ' · только для Хранителя общака</div>' +
+        '<h2>Все закрывают глаза</h2>' +
+        '<p>Сейчас откроет глаза только <b>Хранитель общака</b>. Остальные не подглядывают.</p>' +
+        '<button type="button" class="btn primary" data-action="keeper-open">Я Хранитель общака — открыть точную смету</button>' +
+        '<div class="pass-meta">Если у тебя нет этой должности, просто передай устройство дальше</div></section>';
+      return shell('Раунд ' + state.round + ' · тайный ход', right, cover, 'narrow');
+    }
+    var rows = round.deals.map(function (deal) {
+      var net = deal.gain - deal.cost;
+      return '<div class="sheet-row"><div><div class="sheet-name">' + esc(deal.name) + '</div>' +
+        '<div class="sheet-sub">Обещано: +' + deal.gain + ' · Риск: ' + esc(deal.riskLabel) + '</div>' +
+        '<div class="sheet-sub">' + esc(deal.riskHint) + '</div></div>' +
+        '<div class="sheet-numbers">Расходы: −' + deal.cost + '<br>Чистая прибыль: <span class="sheet-net' + (net < 3 ? ' low' : '') + '">+' + net + '</span></div></div>';
+    }).join('');
+    var content = '<section class="sheet"><div class="eyebrow">Точная смета · только для Хранителя общака</div>' +
+      '<h2>Чистая прибыль сделок</h2>' +
+      '<p class="muted small">Только ты видишь расходы. Остальные знают лишь обещанный доход и риск. Решай, что сказать семье, а что оставить при себе.</p>' +
+      rows +
+      '<div class="divider"></div>' +
+      '<div class="phase-actions"><span class="small muted">После закрытия начнётся общее обсуждение сделки.</span>' +
+      '<button type="button" class="btn primary" data-action="keeper-close">Запомнил(а) — закрыть</button></div></section>';
+    return shell('Раунд ' + state.round + ' · тайный ход', right, content, 'medium');
+  }
+
+  function dealCardHtml(deal, selectable, selected) {
+    var tag = selectable ? 'button' : 'article';
+    var attrs = selectable
+      ? ' type="button" class="deal-card selectable' + (selected ? ' selected' : '') + '" data-action="deal-select" data-id="' + esc(deal.id) + '"'
+      : ' class="deal-card"';
+    return '<' + tag + attrs + '>' +
+      '<div class="deal-top"><span class="tag risk-' + deal.risk + '">' + esc(deal.riskLabel) + '</span><span class="deal-gain">+' + deal.gain + '<small> обещано</small></span></div>' +
+      '<h3 class="deal-title">' + esc(deal.name) + '</h3>' +
+      '<p class="deal-desc">' + esc(deal.desc) + '</p>' +
+      '<div class="deal-hint">' + esc(deal.riskHint) + '</div></' + tag + '>';
+  }
+
+  function diversionCardHtml(div, selectable, selected) {
+    var tag = selectable ? 'button' : 'article';
+    var attrs = selectable
+      ? ' type="button" class="deal-card selectable' + (selected ? ' selected' : '') + '" data-action="diversion-select" data-id="' + esc(div.id) + '"'
+      : ' class="deal-card"';
+    return '<' + tag + attrs + '>' +
+      '<div class="deal-top"><span class="tag risk-high">' + esc(div.tag) + '</span><span class="deal-gain penalty">−' + div.penalty + '<small> влияние</small></span></div>' +
+      '<h3 class="deal-title">' + esc(div.title) + '</h3>' +
+      '<p class="deal-desc">' + esc(div.desc) + '</p>' +
+      (div.blockBonus ? '<div class="deal-hint">Ложная улика: верное обвинение в этом раунде не принесёт бонус.</div>' : '') +
+      '</' + tag + '>';
+  }
+
+  function renderDealDiscuss() {
+    var round = G.roundById(state.round);
+    var cards = round.deals.map(function (deal) { return dealCardHtml(deal, false, false); }).join('');
+    var content = '<section class="phase-head"><div><div class="eyebrow">Раунд ' + state.round + ' из 3 · сделка</div>' +
+      '<h1>' + esc(round.title) + '</h1><p class="sub">' + esc(round.subtitle) + '</p></div></section>' +
+      '<div class="deal-grid">' + cards + '</div>' +
+      '<div class="card"><p><b>Обсудите варианты вслух.</b> Обещанный доход виден всем, но часть денег может уйти на расходы — точную чистую прибыль знает только Хранитель общака.</p>' +
+      '<p class="muted small">После обсуждения каждый по очереди тайно проголосует за одну сделку. При равенстве голосов побеждает более осторожный вариант.</p>' +
+      '<div class="phase-actions">' + timerHtml() + '<button type="button" class="btn primary" data-action="deal-vote-start">Тайное голосование</button></div></div>';
+    return shell('Раунд ' + state.round + ' · сделка', gameChips(), content);
+  }
+
+  function renderDealVote() {
+    var index = state.dealVoteIndex;
+    var player = state.players[index];
+    var total = state.players.length;
+    var round = G.roundById(state.round);
+    var right = '<span class="chip">Голосование за сделку</span><span class="chip">' + (index + 1) + ' из ' + total + '</span>';
+    if (!state.passOpen) {
+      var cover = '<section class="pass-card card"><div class="eyebrow">Тайное голосование за сделку</div>' +
+        '<h2>Передайте устройство</h2><div class="pass-name">' + esc(player.name) + '</div>' +
+        '<p class="muted">Выбери одну сделку для семьи. Остальные в этот момент не подсказывают и не смотрят на экран.</p>' +
+        '<button type="button" class="btn primary" data-action="deal-vote-open">Я ' + esc(player.name) + ' — выбрать сделку</button>' +
+        '<div class="pass-meta">Голос тайный: итоги покажем после последнего игрока</div></section>';
+      return shell('Раунд ' + state.round + ' · сделка', right, cover, 'narrow');
+    }
+    var canBoost = player.roleId === 'negotiator' && !player.used.dealDouble;
+    var cards = round.deals.map(function (deal) {
+      return dealCardHtml(deal, true, ui.dealChoice === deal.id);
+    }).join('');
+    var boostHtml = canBoost
+      ? '<label class="check-row"><input type="checkbox" id="deal-boost"' + (ui.dealBoost ? ' checked' : '') + '><span><b>Применить «Двойную ставку»</b> — твой голос будет весить 2. Способность сгорит один раз за игру.</span></label>'
+      : '';
+    var content = '<section class="phase-head"><div><div class="eyebrow">Раунд ' + state.round + ' · сделка</div>' +
+      '<h2>Голосует: ' + esc(player.name) + '</h2><p class="sub">Выбери одну сделку. Экран виден только тебе.</p></div></section>' +
+      '<div class="deal-grid">' + cards + '</div>' + boostHtml +
+      '<div class="phase-actions"><span class="small muted">Голос тайный: итоги покажем после последнего игрока.</span>' +
+      '<button type="button" class="btn primary" data-action="deal-confirm" ' + (ui.dealChoice ? '' : 'disabled') + '>Подтвердить голос</button></div>';
+    return shell('Раунд ' + state.round + ' · сделка', right, content, 'medium');
+  }
+
+  function renderArchivist() {
+    var round = G.roundById(state.round);
+    var right = gameChips('<span class="chip">Тайный ход</span>');
+    if (!state.passOpen) {
+      var cover = '<section class="pass-card card"><div class="eyebrow">Тайный ход</div>' +
+        '<h2>Все закрывают глаза</h2>' +
+        '<p>Сейчас откроет глаза только <b>Архивариус</b>. Остальные не подглядывают.</p>' +
+        '<button type="button" class="btn primary" data-action="archivist-open">Я Архивариус — показать варианты</button>' +
+        '<div class="pass-meta">Если у тебя нет этой должности, просто передай устройство дальше</div></section>';
+      return shell('Раунд ' + state.round + ' · тайный ход', right, cover, 'narrow');
+    }
+    var cards = round.diversions.map(function (div) { return diversionCardHtml(div, false, false); }).join('');
+    var content = '<section class="phase-head"><div><div class="eyebrow">Тайный ход · только для Архивариуса</div>' +
+      '<h2>Возможные диверсии раунда</h2><p class="sub">Ты видишь три карты, из которых крысы выберут одну. Не выдавай себя прямо — используй знание в обсуждении.</p></div></section>' +
+      '<div class="deal-grid">' + cards + '</div>' +
+      '<div class="phase-actions"><span class="small muted">Запомни карты. Крысы выберут одну из них.</span>' +
+      '<button type="button" class="btn primary" data-action="archivist-close">Запомнил(а) — закрыть</button></div>';
+    return shell('Раунд ' + state.round + ' · тайный ход', right, content, 'medium');
+  }
+
+  function renderRatChoose() {
+    var round = G.roundById(state.round);
+    var right = gameChips('<span class="chip rust">Тёмный ход</span>');
+    if (!state.passOpen) {
+      var cover = '<section class="pass-card card secret-card"><div class="eyebrow">Тёмный ход</div>' +
+        '<h2>Крысы, откройте глаза</h2>' +
+        '<p>Все остальные закрывают глаза. Крыс в игре: <b>' + state.ratCount + '</b>. Выберите одну диверсию на этот раунд.</p>' +
+        '<button type="button" class="btn rust" data-action="rats-open">Крысы готовы — открыть ход</button>' +
+        '<div class="pass-meta">Если крыс двое, решение принимайте вместе и не подсказывайте остальным</div></section>';
+      return shell('Раунд ' + state.round + ' · тайный ход', right, cover, 'narrow');
+    }
+    var cards = round.diversions.map(function (div) {
+      return diversionCardHtml(div, true, ui.diversionChoice === div.id);
+    }).join('');
+    var content = '<section class="phase-head"><div><div class="eyebrow">Тёмный ход · только для крыс</div>' +
+      '<h2>Выберите диверсию</h2><p class="sub">Семья узнает последствия, но не узнает, кто выбрал карту. Диверсия сработает, если её не отменит Исполнитель.</p></div></section>' +
+      '<div class="deal-grid">' + cards + '</div>' +
+      '<div class="phase-actions"><span class="small muted">Выберите ровно одну карту.</span>' +
+      '<button type="button" class="btn rust" data-action="rats-confirm" ' + (ui.diversionChoice ? '' : 'disabled') + '>Подтвердить диверсию</button></div>';
+    return shell('Раунд ' + state.round + ' · тайный ход', right, content, 'medium');
+  }
+
+  function renderExecutor() {
+    var content = '<section class="pass-card card secret-card"><div class="eyebrow">Только для Исполнителя</div>' +
+      '<h2>Тайный ход</h2>' +
+      '<p>Все закрыли глаза. Если у тебя есть способность <b>«Сорванный ход»</b> и ты ещё не использовал её, сейчас можно отменить диверсию крыс.</p>' +
+      '<p class="muted small">Остальные не видят, кто нажал кнопку. Решение нельзя отменить, способность сгорит.</p>' +
+      '<div class="btn-row"><button type="button" class="btn rust" data-action="executor-cancel">Исполнитель: отменить диверсию</button>' +
+      '<button type="button" class="btn ghost" data-action="executor-skip">Не использовать способность</button></div></section>';
+    return shell('Раунд ' + state.round + ' · тайный ход', gameChips('<span class="chip">Тайный ход</span>'), content, 'narrow');
+  }
+
+  function resolveDiversion() {
+    var round = G.roundById(state.round);
+    var deal = G.dealById(state.round, state.dealChoiceId);
+    var diversion = G.diversionById(state.round, state.diversionId);
+    var canceled = !!state.diversionCanceled;
+    var net = deal.gain - deal.cost;
+    var riskPenalty = (!canceled && deal.risk === 'high') ? 1 : 0;
+    var penalty = canceled ? 0 : diversion.penalty;
+    var baseDelta = net - riskPenalty - penalty;
+    var ratAdd = canceled ? 0 : 1;
+    state.ratSuccess += ratAdd;
+    state.roundBlockBonus = !canceled && diversion.blockBonus;
+    state.roundDeal = {
+      round: state.round,
+      dealId: deal.id,
+      dealName: deal.name,
+      promised: deal.gain,
+      cost: deal.cost,
+      net: net,
+      riskPenalty: riskPenalty,
+      diversionId: diversion.id,
+      diversionName: diversion.title,
+      diversionTag: diversion.tag,
+      canceled: canceled,
+      penalty: penalty,
+      blockBonus: !!state.roundBlockBonus,
+      ratSuccessAdded: ratAdd,
+      dealVotes: state.dealTally ? state.dealTally.counts : {},
+      dealTied: state.dealTally ? state.dealTally.tied : false,
+      baseDelta: baseDelta,
+      influenceBefore: state.influence
+    };
+    state.stage = 'deal_result';
+    state.passOpen = false;
+    resetUi();
+    saveState();
+    render();
+  }
+
+  function renderDealResult() {
+    var record = state.roundDeal;
+    var round = G.roundById(state.round);
+    if (!record) {
+      state.stage = 'deal_discuss';
+      return renderDealDiscuss();
+    }
+    var counts = record.dealVotes || {};
+    var max = 0;
+    round.deals.forEach(function (deal) { if ((counts[deal.id] || 0) > max) max = counts[deal.id] || 0; });
+    var votesHtml = round.deals.map(function (deal) {
+      var count = counts[deal.id] || 0;
+      var pct = max ? Math.round((count / max) * 100) : 0;
+      var leader = deal.id === record.dealId;
+      return '<div class="vote-row' + (leader ? ' leader' : '') + '"><span class="vote-name">' + esc(deal.name) + '</span>' +
+        '<div class="vote-bar"><span class="vote-fill" style="width:' + pct + '%"></span></div><span class="vote-count">' + count + '</span></div>';
+    }).join('');
+    var tieNote = record.dealTied
+      ? '<p class="result-note">Голоса разделились — сработала осторожность: выбрана сделка «' + esc(record.dealName) + '».</p>'
+      : '';
+    var diversionHtml;
+    if (record.canceled) {
+      diversionHtml = '<p><b>Диверсия «' + esc(record.diversionName) + '» сорвана Исполнителем.</b> Штрафа нет, след крыс не засчитан.</p>';
+    } else {
+      diversionHtml = '<p><b>Диверсия «' + esc(record.diversionName) + '».</b> Штраф: −' + record.penalty + ' влияния.</p>' +
+        (record.riskPenalty ? '<p class="small muted">Рискованная сделка треснула: дополнительный штраф −1.</p>' : '') +
+        (record.blockBonus ? '<p class="small muted">Подброшена ложная улика: если семья верно назовёт крысу в этом раунде, бонус за поимку не начислится.</p>' : '');
+    }
+    var content = '<section class="phase-head"><div><div class="eyebrow">Раунд ' + state.round + ' из 3 · итоги сделки</div>' +
+      '<h1>' + esc(record.dealName) + '</h1><p class="sub">Сделка выбрана, диверсия раскрыта. Влияние окончательно подсчитают после очной ставки.</p></div></section>' +
+      '<div class="card result-panel"><div class="vote-list">' + votesHtml + '</div>' + tieNote +
+      '<div class="divider"></div>' +
+      '<p><b>Обещанный доход:</b> +' + record.promised + ' влияния. Точную чистую прибыль знает Хранитель общака — она откроется в финальном разборе.</p>' +
+      diversionHtml +
+      '<p class="result-note">Сейчас семья обсудит, кто мог стоять за диверсией, и проведёт тайное голосование.</p>' +
+      '<div class="phase-actions"><span class="small muted">След крыс: ' + state.ratSuccess + '</span>' +
+      '<button type="button" class="btn primary" data-action="go-accuse">К очной ставке</button></div></div>';
+    return shell('Раунд ' + state.round + ' · сделка', gameChips(), content, 'medium');
+  }
+
+  function renderAccuseDiscuss() {
+    var record = state.roundDeal;
+    var recap = '';
+    if (record) {
+      recap = '<div class="brief-item"><span class="brief-num">i</span><div>Сделка: <b>' + esc(record.dealName) + '</b>. Диверсия: <b>' + esc(record.diversionName) + '</b>' +
+        (record.canceled ? ' — сорвана Исполнителем.' : ' — сработала.') + '</div></div>';
+    }
+    var content = '<section class="phase-head"><div><div class="eyebrow">Раунд ' + state.round + ' из 3 · очная ставка</div>' +
+      '<h1>Кто ведёт свою игру?</h1><p class="sub">Сделка и диверсия позади. Кто-то слишком уверенно продвигал вариант, кто-то знал лишнее или странно шутил. Самое время обсудить.</p></div></section>' +
+      '<div class="card">' +
+      (recap ? '<div class="brief-list">' + recap + '</div>' : '') +
+      '<p><b>Обсудите вслух:</b> кто настаивал на странной сделке? Кто слишком много знал о диверсии? Кто пытается увести подозрение?</p>' +
+      '<p class="muted small">Затем каждый по очереди тайно назовёт одного подозреваемого. Итоги голосования будут видны по именам, но кто из вас крыса — откроется только в финале. Никто не выбывает.</p>' +
+      '<div class="phase-actions">' + timerHtml() + '<button type="button" class="btn primary" data-action="accuse-vote-start">Тайное голосование</button></div></div>';
+    return shell('Раунд ' + state.round + ' · очная ставка', gameChips(), content, 'medium');
+  }
+
+  function voteFields(ctx) {
+    if (ctx === 'final') {
+      return {
+        indexKey: 'finalVoteIndex',
+        ballotsKey: 'finalBallots',
+        tallyKey: 'finalTally',
+        revotedKey: 'finalRevoted',
+        voteStage: 'final_vote',
+        resultStage: 'final_result'
+      };
+    }
+    return {
+      indexKey: 'accuseVoteIndex',
+      ballotsKey: 'accuseBallots',
+      tallyKey: 'accuseTally',
+      revotedKey: 'accuseRevoted',
+      voteStage: 'accuse_vote',
+      resultStage: 'accuse_result'
+    };
+  }
+
+  function renderVote(ctx) {
+    var fields = voteFields(ctx);
+    var index = state[fields.indexKey];
+    var player = state.players[index];
+    var total = state.players.length;
+    var isFinal = ctx === 'final';
+    var right = '<span class="chip">' + (isFinal ? 'Финальное голосование' : 'Очная ставка') + '</span><span class="chip">' + (index + 1) + ' из ' + total + '</span>';
+    if (!state.passOpen) {
+      var cover = '<section class="pass-card card"><div class="eyebrow">' + (isFinal ? 'Финал · тайное голосование' : 'Очная ставка · тайное голосование') + '</div>' +
+        '<h2>Передайте устройство</h2><div class="pass-name">' + esc(player.name) + '</div>' +
+        '<p class="muted">' + (isFinal ? 'Последний выбор семьи. Назови одного подозреваемого — после голосования роли будут раскрыты.' : 'Назови одного подозреваемого. Голос тайный, но итоги по именам увидят все.') + '</p>' +
+        '<button type="button" class="btn primary" data-action="vote-open">Я ' + esc(player.name) + ' — голосовать</button>' +
+        '<div class="pass-meta">Остальные в этот момент не смотрят на экран</div></section>';
+      return shell('Раунд ' + state.round + ' · голосование', right, cover, 'narrow');
+    }
+
+    var candidates = state.players.filter(function (p) { return p.id !== player.id; });
+    var choices = candidates.map(function (p) {
+      return '<button type="button" class="choice-card' + (ui.voteTarget === p.id ? ' selected' : '') + '" data-action="vote-select" data-id="' + esc(p.id) + '">' +
+        '<span>' + esc(p.name) + '</span><span class="choice-mark">' + (ui.voteTarget === p.id ? 'выбран' : '') + '</span></button>';
+    }).join('');
+    var abilities = '';
+    if (player.roleId === 'reshala' && !player.used.accuseDouble) {
+      abilities += '<label class="check-row"><input type="checkbox" id="accuse-boost"' + (ui.voteBoost ? ' checked' : '') + '><span><b>Применить «Двойной голос»</b> — твой голос будет весить 2. Способность сгорит один раз за игру.</span></label>';
+    }
+    if (player.roleId === 'shadow' && !player.used.hideVote) {
+      abilities += '<label class="check-row"><input type="checkbox" id="hide-vote"' + (ui.hideVote ? ' checked' : '') + '><span><b>Применить «Тихий голос»</b> — твой голос не войдёт в подсчёт. Способность сгорит один раз за игру.</span></label>';
+    }
+    var content = '<section class="phase-head"><div><div class="eyebrow">' + (isFinal ? 'Финал' : 'Раунд ' + state.round) + ' · тайное голосование</div>' +
+      '<h2>Голосует: ' + esc(player.name) + '</h2><p class="sub">Выбери одного подозреваемого. Экран виден только тебе.</p></div></section>' +
+      '<div class="vote-grid">' + choices + '</div>' + abilities +
+      '<div class="phase-actions"><span class="small muted">' + (isFinal ? 'После подтверждения голоса откроется правда.' : 'Голосуйте по очереди, не подсказывая.') + '</span>' +
+      '<button type="button" class="btn primary" data-action="vote-confirm" ' + (ui.voteTarget ? '' : 'disabled') + '>Подтвердить голос</button></div>';
+    return shell(isFinal ? 'Финал · голосование' : 'Раунд ' + state.round + ' · голосование', right, content, 'medium');
+  }
+
+  function renderVoteResult(ctx) {
+    var fields = voteFields(ctx);
+    var tally = state[fields.tallyKey];
+    if (!tally) {
+      return shell('Голосование', gameChips(), '<div class="card"><p>Результат голосования ещё не готов.</p></div>', 'narrow');
+    }
+    var isFinal = ctx === 'final';
+    var rows = state.players.map(function (p) {
+      return { id: p.id, name: p.name, count: tally.counts[p.id] || 0 };
+    });
+    rows.sort(function (a, b) { return (b.count - a.count) || a.name.localeCompare(b.name, 'ru'); });
+    var max = rows.reduce(function (m, row) { return Math.max(m, row.count); }, 0);
+    var leaderIds = tally.leaders || [];
+    var rowsHtml = rows.map(function (row) {
+      var pct = max ? Math.round((row.count / max) * 100) : 0;
+      var leader = leaderIds.indexOf(row.id) !== -1;
+      return '<div class="vote-row' + (leader ? ' leader' : '') + '"><span class="vote-name">' + esc(row.name) + '</span>' +
+        '<div class="vote-bar"><span class="vote-fill" style="width:' + pct + '%"></span></div><span class="vote-count">' + row.count + '</span></div>';
+    }).join('');
+    var callout;
+    if (tally.topId) {
+      callout = 'Под наибольшим подозрением: <b>' + esc(playerName(tally.topId)) + '</b> (' + tally.max + ' ' + plural(tally.max, 'голос', 'голоса', 'голосов') + ').';
+    } else if (leaderIds.length > 1) {
+      callout = 'Ничья: <b>' + esc(namesList(leaderIds)) + '</b> — по ' + tally.max + ' ' + plural(tally.max, 'голосу', 'голоса', 'голосов') + '.';
+    } else {
+      callout = 'Ни один голос не учтён.';
+    }
+    var judgeAvailable = !state.revoteLocked && G.hasUnusedRole(state, 'judge');
+    var judgeHtml = '';
+    if (judgeAvailable) {
+      if (!ui.judgeArmed) {
+        judgeHtml = '<div class="judge-box"><p>Судья может один раз за игру потребовать переголосование. Нажимает только сам Судья.</p>' +
+          '<button type="button" class="btn small ghost" data-action="judge-arm">Судья: потребовать переголосование</button></div>';
+      } else {
+        judgeHtml = '<div class="judge-box judge-confirm"><div><p><b>Потребовать переголосование?</b> Прежние голоса сгорят, способность Судьи сгорит.</p></div>' +
+          '<div class="btn-row"><button type="button" class="btn small rust" data-action="judge-confirm">Да, переголосовать</button>' +
+          '<button type="button" class="btn small ghost" data-action="judge-cancel">Отмена</button></div></div>';
+      }
+    }
+    var cardinalButton = G.hasRole(state, 'cardinal')
+      ? '<div class="stage-hint"><button type="button" class="btn small ghost" data-action="cardinal-open">Серый кардинал: секретная справка</button><span class="small muted">Только для Серого кардинала.</span></div>'
+      : '';
+    var content = '<section class="phase-head"><div><div class="eyebrow">' + (isFinal ? 'Финал' : 'Раунд ' + state.round + ' · очная ставка') + '</div>' +
+      '<h1>' + (isFinal ? 'Финальное голосование' : 'Итоги очной ставки') + '</h1>' +
+      '<p class="sub">' + (isFinal ? 'Последний выбор семьи. После подтверждения роли будут раскрыты.' : 'Голоса тайные, но итог по именам виден всем. Кто крыса — узнаем в финале.') + '</p></div></section>' +
+      '<div class="card result-panel"><div class="result-callout">' + callout + '</div>' +
+      '<div class="vote-list">' + rowsHtml + '</div>' +
+      '<p class="result-note">Учтённый вес голосов: ' + tally.countedWeight + '. Голоса, скрытые способностью «Тихий голос», в подсчёт не входят.</p>' +
+      cardinalButton + judgeHtml +
+      '<div class="phase-actions"><span class="small muted">' + (isFinal ? 'После подтверждения роли и тайные цели будут раскрыты.' : 'После подтверждения начнётся следующий раунд или финал.') + '</span>' +
+      '<button type="button" class="btn primary" data-action="vote-accept">' + (isFinal ? 'Открыть правду' : 'Оставить результат') + '</button></div></div>';
+    var overlay = '';
+    if (ui.cardinalOpen && G.hasRole(state, 'cardinal')) {
+      var cardinals = state.players.filter(function (p) { return p.roleId === 'cardinal'; });
+      var lines = cardinals.map(function (p) {
+        var count = tally.counts[p.id] || 0;
+        return '<div class="cardinal-line"><span>' + (cardinals.length > 1 ? esc(p.name) + ' — против вас' : 'Против вас') + '</span><b>' + count + ' ' + plural(count, 'голос', 'голоса', 'голосов') + '</b></div>';
+      }).join('');
+      overlay = '<div class="overlay" role="dialog" aria-modal="true" aria-label="Секретная справка Серого кардинала"><div class="overlay-inner card">' +
+        '<div class="overlay-head"><h2>Секретная справка</h2><button type="button" class="icon-btn" data-action="cardinal-close" aria-label="Закрыть">×</button></div>' +
+        '<p class="muted small">Только для Серого кардинала. Остальные не подглядывают.</p><div class="cardinal-list">' + lines + '</div>' +
+        '<p class="small muted">Это число учтённых голосов против тебя в этом голосовании.</p></div></div>';
+    }
+    return shell(isFinal ? 'Финал' : 'Раунд ' + state.round + ' · голосование', gameChips(), content, 'medium') + overlay;
+  }
+
+  function renderRoundSummary() {
+    var record = state.roundRecord;
+    var round = G.roundById(state.round);
+    if (!record) {
+      return shell('Раунд ' + state.round, gameChips(), '<div class="card"><p>Итоги раунда ещё не готовы.</p></div>', 'medium');
+    }
+    var topText;
+    if (record.accusationTopId) {
+      var topCount = (record.accusationCounts && record.accusationCounts[record.accusationTopId]) || 0;
+      topText = esc(playerName(record.accusationTopId)) + ' (' + topCount + ' ' + plural(topCount, 'голос', 'голоса', 'голосов') + ')';
+    } else if (record.accusationLeaders && record.accusationLeaders.length > 1) {
+      topText = 'ничья: ' + esc(namesList(record.accusationLeaders));
+    } else {
+      topText = 'голоса не отданы';
+    }
+    var diversionText = record.canceled ? 'сорвана Исполнителем' : 'сработала';
+    var nextLabel = state.round < 3 ? 'Дальше: раунд ' + (state.round + 1) : 'К финалу';
+    var content = '<section class="phase-head"><div><div class="eyebrow">Раунд ' + state.round + ' из 3 · завершён</div>' +
+      '<h1>Итоги раунда</h1><p class="sub">' + esc(round.title) + '</p></div></section>' +
+      '<div class="card">' +
+      '<div class="stats-row">' +
+      '<div class="stat"><div class="stat-num">' + state.influence + ' / ' + TARGET + '</div><div class="stat-label">влияние клана</div></div>' +
+      '<div class="stat"><div class="stat-num rust">' + state.ratSuccess + '</div><div class="stat-label">' + plural(state.ratSuccess, 'успешный след', 'успешных следа', 'успешных следов') + ' крыс</div></div>' +
+      '<div class="stat"><div class="stat-num sage">' + topText + '</div><div class="stat-label">под наибольшим подозрением</div></div>' +
+      '</div>' +
+      '<p>Семья выбрала сделку <b>«' + esc(record.dealName) + '»</b>. Диверсия <b>«' + esc(record.diversionName) + '»</b> ' + diversionText + '.</p>' +
+      '<p class="muted small">Точные цифры расходов, обвинений и ролей сойдутся в финальном разборе. Сейчас важно только одно: у кого остались способности и кому семья ещё верит.</p>' +
+      '<div class="phase-actions"><span class="small muted">След крыс: ' + state.ratSuccess + '</span>' +
+      '<button type="button" class="btn primary" data-action="next-round">' + nextLabel + '</button></div></div>';
+    return shell('Раунд ' + state.round + ' · итоги', gameChips(), content, 'medium');
+  }
+
+  function renderFinalIntro() {
+    var content = '<section class="phase-head"><div><div class="eyebrow">Финал</div><h1>Последний расклад</h1>' +
+      '<p class="sub">Три раунда позади. Осталось назвать того, кто играл против семьи.</p></div></section>' +
+      '<div class="card"><div class="stats-row">' +
+      '<div class="stat"><div class="stat-num">' + state.influence + ' / ' + TARGET + '</div><div class="stat-label">влияние клана</div></div>' +
+      '<div class="stat"><div class="stat-num sage">' + TARGET + '+</div><div class="stat-label">нужно клану для победы</div></div>' +
+      '<div class="stat"><div class="stat-num rust">' + state.ratSuccess + '</div><div class="stat-label">' + plural(state.ratSuccess, 'успешный след', 'успешных следа', 'успешных следов') + ' крыс</div></div>' +
+      '</div>' +
+      '<p><b>Условие победы клана:</b> 8+ влияния и хотя бы одна крыса, названная финальным голосованием. Если влияния меньше или голосование укажет на своего — побеждают крысы.</p>' +
+      '<p class="muted small">У кого остались способности на обвинении — их можно применить в этом голосовании. Судья тоже может потребовать переголосование, если ещё не использовал способность.</p>' +
+      '<div class="phase-actions">' + timerHtml() + '<button type="button" class="btn primary" data-action="final-vote-start">Финальное голосование</button></div></div>';
+    return shell('Финал', gameChips(), content, 'medium');
+  }
+
+  function abilityOutcome(player) {
+    switch (player.roleId) {
+      case 'negotiator': return player.used.dealDouble ? 'использована' : 'не использована';
+      case 'reshala': return player.used.accuseDouble ? 'использована' : 'не использована';
+      case 'shadow': return player.used.hideVote ? 'использована' : 'не использована';
+      case 'judge': return player.used.revote ? 'использована' : 'не использована';
+      case 'executor': return player.used.cancelDiversion ? 'использована' : 'не использована';
+      default: return 'работала весь вечер';
+    }
+  }
+
+  function revealCardHtml(player) {
+    var role = G.roleById(player.roleId);
+    var isRat = player.side === 'rat';
+    var partners = isRat
+      ? state.players.filter(function (p) { return p.side === 'rat' && p.id !== player.id; }).map(function (p) { return p.name; })
+      : [];
+    return '<article class="reveal-card ' + (isRat ? 'rat' : 'clan') + '">' +
+      '<div class="reveal-top"><div class="reveal-name">' + esc(player.name) + '</div><span class="stamp ' + (isRat ? 'rust' : 'sage') + '">' + (isRat ? 'КРЫСА' : 'КЛАН') + '</span></div>' +
+      '<div class="reveal-role">' + esc(role.title) + ' · ' + esc(role.tagline) + '</div>' +
+      '<div class="reveal-line"><b>Способность:</b> ' + esc(role.abilityName) + ' — ' + esc(abilityOutcome(player)) + '.</div>' +
+      '<div class="reveal-line"><b>Личная цель:</b> ' + esc(player.goal) + '</div>' +
+      (isRat && partners.length ? '<div class="reveal-line"><b>Напарник:</b> ' + partners.map(esc).join(', ') + '</div>' : '') +
+      '</article>';
+  }
+
+  function roundRecordHtml(record) {
+    var round = G.roundById(record.round);
+    var topLabel = 'никто';
+    var verdict = 'без изменений';
+    if (record.accusationTopId) {
+      var topPlayer = G.findPlayer(state, record.accusationTopId);
+      topLabel = topPlayer ? topPlayer.name : '—';
+      if (topPlayer && topPlayer.side === 'rat') {
+        verdict = record.accusationBlockedCorrect ? 'крыса найдена, но ложная улика отменила бонус' : 'крыса найдена: +1 влияние';
+      } else {
+        verdict = 'ошибка: −1 влияние';
+      }
+    } else if (record.accusationLeaders && record.accusationLeaders.length > 1) {
+      topLabel = 'ничья';
+      verdict = 'без изменений';
+    }
+    return '<div class="round-item"><div class="round-title">Раунд ' + record.round + ' · ' + esc(round.title) + '</div>' +
+      '<p>Сделка: <b>' + esc(record.dealName) + '</b> (обещано +' + record.promised + ', расходы −' + record.cost + ', чистая прибыль +' + record.net + ').' +
+      (record.riskPenalty ? ' Риск сделки: −1.' : '') + '</p>' +
+      '<p>Диверсия: <b>' + esc(record.diversionName) + '</b> — ' + (record.canceled ? 'сорвана Исполнителем' : '−' + record.penalty + ' влияния') + '.</p>' +
+      '<p>Подозреваемый: <b>' + esc(topLabel) + '</b> — ' + esc(verdict) + '.' + (record.revoted ? ' Было переголосование.' : '') + '</p>' +
+      '<p>Влияние: <b>' + record.influenceBeforeRound + ' → ' + record.influenceAfterRound + '</b>.</p></div>';
+  }
+
+  function renderReveal() {
+    var result = state.finalResult;
+    if (!result) {
+      return shell('Развязка', gameChips(), '<div class="card"><p>Итоги финала ещё не готовы.</p></div>', 'medium');
+    }
+    var topPlayer = result.topId ? G.findPlayer(state, result.topId) : null;
+    var reasons = [];
+    if (state.influence >= TARGET) reasons.push('Клан набрал ' + state.influence + ' из ' + TARGET + ' влияния.');
+    else reasons.push('Клану не хватило влияния: ' + state.influence + ' из ' + TARGET + '.');
+    if (result.topId) {
+      reasons.push(result.isRat
+        ? 'Финальное голосование указало на крысу — ' + (topPlayer ? topPlayer.name : '—') + '.'
+        : 'Финальное голосование указало на своего — ' + (topPlayer ? topPlayer.name : '—') + '.');
+    } else if (result.leaders && result.leaders.length > 1) {
+      reasons.push('Финальное голосование закончилось ничьей: ' + namesList(result.leaders) + '.');
+    } else {
+      reasons.push('Финальное голосование не выявило подозреваемого.');
+    }
+    var reason = reasons.join(' ');
+
+    var counts = result.counts || {};
+    var rows = state.players.map(function (p) {
+      return { id: p.id, name: p.name, count: counts[p.id] || 0 };
+    });
+    rows.sort(function (a, b) { return (b.count - a.count) || a.name.localeCompare(b.name, 'ru'); });
+    var max = rows.reduce(function (m, row) { return Math.max(m, row.count); }, 0);
+    var leaderIds = result.leaders || [];
+    var finalVotesHtml = rows.map(function (row) {
+      var pct = max ? Math.round((row.count / max) * 100) : 0;
+      var leader = leaderIds.indexOf(row.id) !== -1;
+      return '<div class="vote-row' + (leader ? ' leader' : '') + '"><span class="vote-name">' + esc(row.name) + '</span>' +
+        '<div class="vote-bar"><span class="vote-fill" style="width:' + pct + '%"></span></div><span class="vote-count">' + row.count + '</span></div>';
+    }).join('');
+
+    var playersHtml = state.players.map(revealCardHtml).join('');
+    var roundsHtml = state.roundRecords.map(roundRecordHtml).join('');
+    var finalTopLine = result.topId
+      ? 'Финальное голосование назвало: <b>' + esc(playerName(result.topId)) + '</b>'
+      : (leaderIds.length > 1 ? 'Ничья: <b>' + esc(namesList(leaderIds)) + '</b>' : 'Никто не получил голосов');
+
+    var content = '<section class="reveal-hero' + (result.clanWins ? '' : ' rat-win') + '">' +
+      '<div class="eyebrow">Правда открыта</div>' +
+      '<h1>' + (result.clanWins ? 'Победа клана' : 'Победа крыс') + '</h1>' +
+      '<p>' + esc(reason) + '</p></section>' +
+      '<div class="stats-row">' +
+      '<div class="stat"><div class="stat-num">' + state.influence + ' / ' + TARGET + '</div><div class="stat-label">итоговое влияние клана</div></div>' +
+      '<div class="stat"><div class="stat-num sage">' + (result.topId ? esc(playerName(result.topId)) : (leaderIds.length > 1 ? 'ничья' : '—')) + '</div><div class="stat-label">финальное голосование</div></div>' +
+      '<div class="stat"><div class="stat-num rust">' + state.ratSuccess + '</div><div class="stat-label">' + plural(state.ratSuccess, 'успешный след', 'успешных следа', 'успешных следов') + ' крыс</div></div>' +
+      '</div>' +
+      '<section class="card"><div class="card-title"><h2>Кто кем был</h2><span class="chip">' + state.players.length + ' ' + plural(state.players.length, 'игрок', 'игрока', 'игроков') + '</span></div>' +
+      '<div class="reveal-grid">' + playersHtml + '</div>' +
+      '<p class="small muted" style="margin-top:14px">Личные цели не влияют на победителя — обсудите за столом, кто успел выполнить свою.</p></section>' +
+      '<section class="card"><div class="card-title"><h2>Финальное голосование</h2></div>' +
+      '<p>' + finalTopLine + '.</p><div class="vote-list">' + finalVotesHtml + '</div></section>' +
+      (roundsHtml ? '<section class="card"><div class="card-title"><h2>Хроника ночи</h2></div><div class="round-list">' + roundsHtml + '</div></section>' : '') +
+      '<div class="phase-actions"><span class="small muted">Роли раскрыты. Награды и разбор — за столом.</span>' +
+      '<button type="button" class="btn primary" data-action="play-again">Сыграть ещё</button></div>';
+    return shell('Развязка', gameChips(), content, 'medium');
+  }
+
+  function startNewGame() {
+    var names = setup.names.map(function (name) { return String(name || '').trim(); });
+    if (names.length < 5 || names.length > 10) {
+      setup.error = 'Для игры нужно от 5 до 10 игроков.';
+      render();
+      return;
+    }
+    if (names.some(function (name) { return !name; })) {
+      setup.error = 'Впишите имя каждого игрока или уберите пустые строки.';
+      render();
+      return;
+    }
+    var seen = {};
+    for (var i = 0; i < names.length; i += 1) {
+      var key = names[i].toLowerCase();
+      if (seen[key]) {
+        setup.error = 'Имена не должны повторяться: «' + names[i] + '».';
+        render();
+        return;
+      }
+      seen[key] = true;
+    }
+    setup.error = '';
+    state = G.createGameState(names);
+    state.stage = 'intro';
+    setup.savedState = null;
+    resetUi();
+    saveState();
+    render();
+  }
+
+  function handleVoteOpen() {
+    if (!state || (state.stage !== 'accuse_vote' && state.stage !== 'final_vote')) return;
+    state.passOpen = true;
+    ui.voteTarget = null;
+    ui.voteBoost = false;
+    ui.hideVote = false;
+    saveState();
+    render();
+  }
+
+  function handleVoteConfirm() {
+    if (!state || (state.stage !== 'accuse_vote' && state.stage !== 'final_vote')) return;
+    if (!ui.voteTarget) return;
+    var ctx = state.stage === 'final_vote' ? 'final' : 'round';
+    var fields = voteFields(ctx);
+    var index = state[fields.indexKey];
+    var player = state.players[index];
+    if (!player) return;
+    var weight = 1;
+    if (player.roleId === 'reshala' && !player.used.accuseDouble && ui.voteBoost) {
+      player.used.accuseDouble = true;
+      weight = 2;
+    }
+    var hidden = false;
+    if (player.roleId === 'shadow' && !player.used.hideVote && ui.hideVote) {
+      player.used.hideVote = true;
+      hidden = true;
+    }
+    state[fields.ballotsKey].push({ voterId: player.id, targetId: ui.voteTarget, weight: weight, hidden: hidden });
+    state[fields.indexKey] = index + 1;
+    state.passOpen = false;
+    resetUi();
+    if (state[fields.indexKey] >= state.players.length) {
+      state[fields.tallyKey] = G.tallyVotes(state[fields.ballotsKey], state.players.map(function (p) { return p.id; }));
+      state.stage = fields.resultStage;
+    }
+    saveState();
+    render();
+  }
+
+  function handleVoteAccept() {
+    if (!state) return;
+    if (state.stage === 'final_result') {
+      var finalTally = state.finalTally;
+      if (!finalTally) return;
+      var finalTop = finalTally.topId ? G.findPlayer(state, finalTally.topId) : null;
+      var isRat = !!(finalTop && finalTop.side === 'rat');
+      state.finalResult = {
+        topId: finalTally.topId,
+        tied: finalTally.tied,
+        leaders: finalTally.leaders,
+        counts: finalTally.counts,
+        max: finalTally.max,
+        isRat: isRat,
+        clanWins: state.influence >= TARGET && isRat,
+        revoted: !!state.finalRevoted,
+        countedWeight: finalTally.countedWeight
+      };
+      state.stage = 'reveal';
+      state.passOpen = false;
+      resetUi();
+      saveState();
+      render();
+      return;
+    }
+
+    if (state.stage !== 'accuse_result') return;
+    var tally = state.accuseTally;
+    var record = state.roundDeal;
+    if (!tally || !record) return;
+    var deal = G.dealById(state.round, record.dealId);
+    var diversion = G.diversionById(state.round, record.diversionId);
+    var topPlayer = tally.topId ? G.findPlayer(state, tally.topId) : null;
+    var topSide = topPlayer ? topPlayer.side : null;
+    var evaluation = G.evaluateRoundInfluence(deal, diversion, record.canceled, topSide);
+    var before = state.influence;
+    var after = Math.max(0, before + evaluation.totalDelta);
+    state.influence = after;
+    var finalRecord = Object.assign({}, record, {
+      accusationCounts: tally.counts,
+      accusationTopId: tally.topId,
+      accusationLeaders: tally.leaders,
+      accusationTied: tally.tied,
+      ruleAccusationDelta: evaluation.accusationDelta,
+      accusationBlockedCorrect: !!(topSide === 'rat' && evaluation.blockedBonus),
+      revoted: !!state.accuseRevoted,
+      influenceBeforeRound: before,
+      influenceAfterRound: after,
+      totalAppliedDelta: after - before,
+      totalRuleDelta: evaluation.totalDelta
+    });
+    state.roundRecords.push(finalRecord);
+    state.roundRecord = finalRecord;
+    state.stage = 'round_summary';
+    state.passOpen = false;
+    resetUi();
+    saveState();
+    render();
+  }
+
+  function handleClick(event) {
+    var target = event.target.closest ? event.target.closest('[data-action]') : null;
+    if (!target || target.disabled) return;
+    var action = target.getAttribute('data-action');
+    var index = Number(target.getAttribute('data-index'));
+
+    if (action === 'timer-toggle') { startTimer(); return; }
+    if (action === 'timer-reset') { resetTimer(); return; }
+
+    if (action === 'add-player') {
+      if (setup.names.length < 10) { setup.names.push(''); render(); }
+      return;
+    }
+    if (action === 'remove-player') {
+      if (setup.names.length > 5 && index >= 0 && index < setup.names.length) {
+        setup.names.splice(index, 1);
+        render();
+      }
+      return;
+    }
+    if (action === 'start-game') { startNewGame(); return; }
+    if (action === 'resume-game') {
+      if (setup.savedState) {
+        state = setup.savedState;
+        setup.savedState = null;
+        resetUi();
+        saveState();
+        render();
+      }
+      return;
+    }
+    if (action === 'discard-saved') {
+      setup.savedState = null;
+      clearSaved();
+      render();
+      return;
+    }
+    if (action === 'play-again') {
+      var keepNames = state.players.map(function (p) { return p.name; });
+      state = null;
+      clearSaved();
+      resetUi();
+      setup.names = keepNames.slice(0, 10);
+      while (setup.names.length < 5) setup.names.push('');
+      setup.error = '';
+      setup.savedState = null;
+      render();
+      return;
+    }
+    if (!state) return;
+
+    if (action === 'go-dossier') {
+      state.stage = 'dossier';
+      state.dossierIndex = 0;
+      state.passOpen = false;
+      resetUi();
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'dossier-open') {
+      state.passOpen = true;
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'dossier-next') {
+      if (state.dossierIndex + 1 < state.players.length) {
+        state.dossierIndex += 1;
+        state.passOpen = false;
+        saveState();
+        render();
+      } else {
+        enterRound(1);
+      }
+      return;
+    }
+    if (action === 'keeper-open') {
+      state.passOpen = true;
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'keeper-close') {
+      state.passOpen = false;
+      state.stage = 'deal_discuss';
+      resetUi();
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'deal-vote-start') {
+      state.stage = 'deal_vote';
+      state.dealVoteIndex = 0;
+      state.dealBallots = [];
+      state.dealTally = null;
+      state.dealChoiceId = null;
+      state.passOpen = false;
+      resetUi();
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'deal-vote-open') {
+      state.passOpen = true;
+      ui.dealChoice = null;
+      ui.dealBoost = false;
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'deal-select') {
+      if (state.stage === 'deal_vote' && state.passOpen) {
+        ui.dealChoice = target.getAttribute('data-id');
+        render();
+      }
+      return;
+    }
+    if (action === 'deal-confirm') {
+      if (state.stage !== 'deal_vote' || !state.passOpen || !ui.dealChoice) return;
+      var dIndex = state.dealVoteIndex;
+      var dPlayer = state.players[dIndex];
+      var dWeight = 1;
+      if (dPlayer.roleId === 'negotiator' && !dPlayer.used.dealDouble && ui.dealBoost) {
+        dPlayer.used.dealDouble = true;
+        dWeight = 2;
+      }
+      state.dealBallots.push({ voterId: dPlayer.id, dealId: ui.dealChoice, weight: dWeight });
+      state.dealVoteIndex = dIndex + 1;
+      state.passOpen = false;
+      resetUi();
+      if (state.dealVoteIndex >= state.players.length) {
+        var dRound = G.roundById(state.round);
+        var tally = G.tallyDeals(state.dealBallots, dRound.deals.map(function (deal) { return deal.id; }));
+        state.dealTally = tally;
+        state.dealChoiceId = tally.choice;
+        state.stage = G.hasRole(state, 'archivist') ? 'archivist' : 'rat_choose';
+      }
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'archivist-open') {
+      state.passOpen = true;
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'archivist-close') {
+      state.passOpen = false;
+      state.stage = 'rat_choose';
+      resetUi();
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'rats-open') {
+      state.passOpen = true;
+      ui.diversionChoice = null;
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'diversion-select') {
+      if (state.stage === 'rat_choose' && state.passOpen) {
+        ui.diversionChoice = target.getAttribute('data-id');
+        render();
+      }
+      return;
+    }
+    if (action === 'rats-confirm') {
+      if (state.stage !== 'rat_choose' || !state.passOpen || !ui.diversionChoice) return;
+      state.diversionId = ui.diversionChoice;
+      state.diversionCanceled = false;
+      state.passOpen = false;
+      if (G.hasUnusedRole(state, 'executor')) {
+        state.stage = 'executor';
+        resetUi();
+        saveState();
+        render();
+      } else {
+        resolveDiversion();
+      }
+      return;
+    }
+    if (action === 'executor-cancel') {
+      if (state.stage !== 'executor') return;
+      if (G.markFirstUnused(state, 'executor')) state.diversionCanceled = true;
+      else state.diversionCanceled = false;
+      resolveDiversion();
+      return;
+    }
+    if (action === 'executor-skip') {
+      if (state.stage !== 'executor') return;
+      state.diversionCanceled = false;
+      resolveDiversion();
+      return;
+    }
+    if (action === 'go-accuse') {
+      if (state.stage !== 'deal_result') return;
+      state.stage = 'accuse_discuss';
+      state.passOpen = false;
+      resetUi();
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'accuse-vote-start') {
+      state.stage = 'accuse_vote';
+      state.accuseVoteIndex = 0;
+      state.accuseBallots = [];
+      state.accuseTally = null;
+      state.accuseRevoted = false;
+      state.revoteLocked = false;
+      state.passOpen = false;
+      resetUi();
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'vote-open') { handleVoteOpen(); return; }
+    if (action === 'vote-select') {
+      if ((state.stage === 'accuse_vote' || state.stage === 'final_vote') && state.passOpen) {
+        ui.voteTarget = target.getAttribute('data-id');
+        render();
+      }
+      return;
+    }
+    if (action === 'vote-confirm') { handleVoteConfirm(); return; }
+    if (action === 'cardinal-open') {
+      if (state.stage === 'accuse_result' || state.stage === 'final_result') {
+        ui.cardinalOpen = true;
+        render();
+      }
+      return;
+    }
+    if (action === 'cardinal-close') {
+      ui.cardinalOpen = false;
+      render();
+      return;
+    }
+    if (action === 'judge-arm') {
+      ui.judgeArmed = true;
+      render();
+      return;
+    }
+    if (action === 'judge-cancel') {
+      ui.judgeArmed = false;
+      render();
+      return;
+    }
+    if (action === 'judge-confirm') {
+      if (state.stage !== 'accuse_result' && state.stage !== 'final_result') return;
+      if (state.revoteLocked) return;
+      var isFinalJudge = state.stage === 'final_result';
+      var jFields = voteFields(isFinalJudge ? 'final' : 'round');
+      if (!G.markFirstUnused(state, 'judge')) return;
+      state.revoteLocked = true;
+      state[jFields.revotedKey] = true;
+      state[jFields.indexKey] = 0;
+      state[jFields.ballotsKey] = [];
+      state[jFields.tallyKey] = null;
+      state.passOpen = false;
+      state.stage = jFields.voteStage;
+      resetUi();
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'vote-accept') { handleVoteAccept(); return; }
+    if (action === 'next-round') {
+      if (state.round < 3) {
+        enterRound(state.round + 1);
+      } else {
+        state.stage = 'final_intro';
+        state.passOpen = false;
+        resetUi();
+        saveState();
+        render();
+      }
+      return;
+    }
+    if (action === 'final-vote-start') {
+      state.stage = 'final_vote';
+      state.finalVoteIndex = 0;
+      state.finalBallots = [];
+      state.finalTally = null;
+      state.finalRevoted = false;
+      state.revoteLocked = false;
+      state.passOpen = false;
+      resetUi();
+      saveState();
+      render();
+      return;
+    }
+  }
+
+  function handleInput(event) {
+    var input = event.target;
+    if (!input || !input.getAttribute) return;
+    var idx = input.getAttribute('data-name-index');
+    if (idx === null) return;
+    setup.names[Number(idx)] = input.value;
+  }
+
+  function handleChange(event) {
+    var target = event.target;
+    if (!target || !target.id) return;
+    if (target.id === 'deal-boost') ui.dealBoost = !!target.checked;
+    if (target.id === 'accuse-boost') ui.voteBoost = !!target.checked;
+    if (target.id === 'hide-vote') ui.hideVote = !!target.checked;
+  }
+
+  root.addEventListener('click', handleClick);
+  root.addEventListener('input', handleInput);
+  root.addEventListener('change', handleChange);
+
+  setup.savedState = loadSaved();
+  render();
+})();
+</script>
+</body>
+</html>
