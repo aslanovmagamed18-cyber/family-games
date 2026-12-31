@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ижевск-1 — семейная кооперативная космическая игра на одном экране: 7 игроков, 6 этапов, около часа. Рейс с космодрома Ижмаш на Пляж-7.">
+  <title>Ижевск-1 — космический рейс на Пляж-7</title>
+  <style>:root {
+  --bg: #071020;
+  --bg-2: #0b1930;
+  --panel: rgba(17, 33, 58, 0.92);
+  --panel-2: #13294a;
+  --panel-3: #1b355e;
+  --cream: #f7ead2;
+  --cream-soft: #e7d5b8;
+  --ink: #0b1628;
+  --text: #f4ebdd;
+  --muted: #aab8cc;
+  --amber: #f4c56a;
+  --amber-soft: #ffe3ac;
+  --coral: #f26b4d;
+  --coral-soft: #ffb19e;
+  --teal: #5fd4c4;
+  --teal-soft: #a8f2e7;
+  --blue: #7aa2ff;
+  --line: rgba(244, 197, 106, 0.25);
+  --line-soft: rgba(255, 255, 255, 0.1);
+  --shadow: 0 24px 70px rgba(2, 8, 22, 0.5);
+  --radius: 20px;
+  --radius-sm: 13px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 700px at 88% -8%, rgba(95, 212, 196, 0.16), transparent 62%),
+    radial-gradient(900px 640px at -6% 18%, rgba(242, 107, 77, 0.15), transparent 58%),
+    radial-gradient(800px 520px at 50% 112%, rgba(122, 162, 255, 0.1), transparent 64%),
+    linear-gradient(180deg, #071020 0%, #0a172d 48%, #0a1b34 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(2px 2px at 8% 14%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 19% 32%, rgba(244, 197, 106, 0.8), transparent),
+    radial-gradient(2px 2px at 27% 9%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 39% 41%, rgba(168, 242, 231, 0.75), transparent),
+    radial-gradient(2px 2px at 51% 17%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 63% 36%, rgba(244, 197, 106, 0.75), transparent),
+    radial-gradient(2px 2px at 74% 10%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 86% 29%, rgba(168, 242, 231, 0.8), transparent),
+    radial-gradient(2px 2px at 94% 58%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 12% 66%, rgba(244, 197, 106, 0.6), transparent),
+    radial-gradient(2px 2px at 33% 76%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 56% 68%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 71% 83%, rgba(244, 197, 106, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 89% 74%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(2px 2px at 22% 92%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 47% 94%, rgba(168, 242, 231, 0.5), transparent);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+body::after {
+  content: "";
+  position: fixed;
+  right: -18vw;
+  bottom: -28vw;
+  width: 58vw;
+  height: 58vw;
+  min-width: 420px;
+  min-height: 420px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 197, 106, 0.12);
+  box-shadow: 0 0 0 60px rgba(95, 212, 196, 0.025), 0 0 0 140px rgba(244, 197, 106, 0.02);
+  pointer-events: none;
+  z-index: 0;
+}
+#app { position: relative; z-index: 1; }
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: var(--amber-soft); }
+
+h1, h2, h3, h4 {
+  font-family: "Bahnschrift", "Arial Narrow", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.45em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); }
+h2 { font-size: clamp(1.4rem, 2.8vw, 2.05rem); }
+h3 { font-size: clamp(1.1rem, 2vw, 1.36rem); }
+h4 { font-size: 1.05rem; }
+p { margin: 0 0 0.85em; }
+p:last-child { margin-bottom: 0; }
+
+[hidden] { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.muted { color: var(--muted); }
+.small { font-size: 0.86rem; line-height: 1.48; }
+.divider { height: 1px; background: var(--line-soft); margin: 18px 0; }
+
+.app-shell { min-height: 100vh; }
+.screen { min-height: 100vh; display: flex; flex-direction: column; }
+.wrap {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 34px) clamp(16px, 4vw, 34px) 64px;
+  flex: 1;
+  min-width: 0;
+}
+.wrap.narrow { width: min(900px, 100%); }
+.wrap.medium { width: min(1060px, 100%); }
+.wrap.wide { width: min(1280px, 100%); }
+
+/* top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding: 10px clamp(14px, 4vw, 34px);
+  background: rgba(5, 13, 27, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand-mark { width: 42px; height: 42px; flex: 0 0 auto; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-title {
+  font-family: "Bahnschrift", "Arial Narrow", "Trebuchet MS", sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-sub { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--line-soft);
+  font-size: 0.79rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+.chip.amber { border-color: rgba(244, 197, 106, 0.45); color: var(--amber-soft); }
+.chip.teal { border-color: rgba(95, 212, 196, 0.55); color: var(--teal-soft); }
+.chip.coral { border-color: rgba(242, 107, 77, 0.55); color: var(--coral-soft); }
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--amber);
+  transition: transform 120ms ease, filter 120ms ease, background 120ms ease, border-color 120ms ease;
+  text-decoration: none;
+  text-align: center;
+}
+.btn:hover { filter: brightness(1.07); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: linear-gradient(135deg, #ffd98a, #f4c56a); color: #1a1205; }
+.btn.teal { background: linear-gradient(135deg, #84eadc, #55c9b9); color: #06201d; }
+.btn.coral { background: linear-gradient(135deg, #ff8b6d, #f0684a); color: #250b05; }
+.btn.ghost { background: rgba(255, 255, 255, 0.045); color: var(--text); border-color: rgba(255, 255, 255, 0.18); }
+.btn.ghost:hover { background: rgba(255, 255, 255, 0.09); }
+.btn.small { min-height: 36px; padding: 6px 12px; font-size: 0.82rem; border-radius: 9px; }
+.btn.block { width: 100%; }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; filter: none; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn:focus-visible, .input:focus-visible, .ability-btn:focus-visible, .ability-btn:focus-visible {
+  outline: 3px solid var(--amber-soft);
+  outline-offset: 2px;
+}
+
+/* cards */
+.card {
+  background: linear-gradient(180deg, rgba(20, 40, 72, 0.94), rgba(12, 27, 50, 0.96));
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2.4vw, 28px);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.card-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.card-title h2, .card-title h3 { margin: 0; }
+.eyebrow {
+  font-family: "Bahnschrift", "Arial Narrow", "Trebuchet MS", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.lead { font-size: clamp(1rem, 1.5vw, 1.15rem); color: #e4e8ef; max-width: 62ch; }
+.lead-small { font-size: 1.02rem; color: #e4e8ef; }
+.rule-line {
+  border-left: 3px solid var(--amber);
+  background: rgba(244, 197, 106, 0.08);
+  border-radius: 0 12px 12px 0;
+  padding: 11px 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 16px 0;
+  color: #f1e5cf;
+}
+.rule-line b { color: var(--amber-soft); }
+.error {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: rgba(242, 107, 77, 0.14);
+  border: 1px solid rgba(242, 107, 77, 0.5);
+  color: #ffc8ba;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.error b { color: #fff0eb; }
+.notice {
+  padding: 13px 16px;
+  border-radius: 14px;
+  margin-top: 18px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  border: 1px solid rgba(244, 197, 106, 0.4);
+  background: rgba(244, 197, 106, 0.09);
+  color: #f4e7cf;
+}
+.notice b { color: var(--amber-soft); }
+
+/* hero setup */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(14px, 3vw, 36px);
+  align-items: center;
+  padding-top: clamp(4px, 1.5vw, 18px);
+}
+.hero-copy { min-width: 0; }
+.hero h1 {
+  font-size: clamp(3rem, 8.2vw, 5.9rem);
+  line-height: 0.93;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 0.32em;
+  color: var(--cream);
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.32);
+}
+.hero h1 span {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.34em;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+}
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.hero-visual { display: flex; justify-content: center; align-items: center; min-width: 0; }
+.hero-art {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.36));
+}
+.saved-banner { margin-top: 4px; }
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 26px;
+}
+.brief-card h2 { margin-bottom: 0.55em; }
+.brief-list { display: flex; flex-direction: column; gap: 13px; margin: 18px 0 4px; }
+.brief-item { display: flex; gap: 12px; align-items: flex-start; }
+.brief-num {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(244, 197, 106, 0.15);
+  border: 1px solid rgba(244, 197, 106, 0.45);
+  color: var(--amber-soft);
+  font-family: "Bahnschrift", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.brief-item b { color: #fff4df; }
+.brief-item div { font-size: 0.92rem; color: #d9e1ec; line-height: 1.48; }
+
+.player-list { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 0; }
+.player-row { display: flex; align-items: center; gap: 9px; }
+.player-num {
+  width: 28px;
+  flex: 0 0 auto;
+  text-align: center;
+  color: var(--amber);
+  font-family: "Bahnschrift", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(4, 12, 26, 0.65);
+  color: var(--cream);
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.input::placeholder { color: #7f91aa; }
+.input:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(244, 197, 106, 0.14); }
+
+/* intro */
+.phase-head { margin-bottom: 18px; max-width: 880px; }
+.phase-head .lead { margin-bottom: 0; }
+.stage-head { max-width: 980px; }
+.stage-sub { color: var(--muted); font-size: 0.95rem; margin-top: 4px; margin-bottom: 0; }
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+.steps-list { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 14px; }
+.steps-list li { display: flex; gap: 12px; align-items: flex-start; }
+.step-mark {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--amber);
+  color: #1a1205;
+  font-weight: 800;
+  font-size: 0.86rem;
+}
+.steps-list b { color: #fff4df; }
+.steps-list div { font-size: 0.92rem; color: #d9e1ec; }
+.intro-route { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.intro-route li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 11px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line-soft); }
+.intro-num {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(95, 212, 196, 0.14);
+  color: var(--teal-soft);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.intro-route b { display: block; font-size: 0.92rem; color: #fff4df; }
+.intro-route small { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.panel-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; }
+
+/* dossier */
+.pass-card, .dossier-card { max-width: 720px; margin: 0 auto; }
+.pass-card { text-align: center; }
+.pass-badge {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #ffe3a8, #f4c56a 55%, #c88d2e);
+  color: #1a1205;
+  font-family: "Bahnschrift", "Arial Narrow", sans-serif;
+  font-size: 1.9rem;
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(244, 197, 106, 0.25);
+}
+.pass-card .eyebrow { margin-bottom: 6px; }
+.pass-name { font-size: clamp(2.1rem, 5vw, 3.2rem); color: var(--amber-soft); margin-bottom: 0.25em; }
+.pass-card .btn { margin-top: 8px; }
+.pass-card .small { margin-top: 14px; }
+.dossier-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.dossier-role { font-size: clamp(2.4rem, 6vw, 3.8rem); color: var(--amber); line-height: 0.98; margin-bottom: 0.1em; text-transform: uppercase; }
+.dossier-player { color: var(--muted); margin-bottom: 0; }
+.dossier-stamp {
+  flex: 0 0 auto;
+  border: 2px solid rgba(242, 107, 77, 0.65);
+  color: var(--coral-soft);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-family: "Bahnschrift", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  transform: rotate(4deg);
+  opacity: 0.9;
+}
+.dossier-tagline { color: var(--teal-soft); font-size: 1.02rem; margin: 12px 0 8px; font-style: italic; }
+.dossier-desc { color: #d9e1ec; font-size: 0.98rem; }
+.dossier-card h3 { margin-top: 20px; margin-bottom: 10px; color: #fff4df; }
+.ability-previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ability-preview {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-soft);
+  border-radius: 13px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.ability-preview p { font-size: 0.86rem; color: #d4deea; margin: 6px 0 0; }
+.ability-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.ability-name { font-weight: 700; color: #fff4df; font-size: 0.94rem; }
+.ability-bonus { color: var(--teal-soft); font-weight: 700; font-size: 0.78rem; white-space: nowrap; }
+.ability-cost { display: block; margin-top: 5px; color: var(--amber-soft); font-size: 0.75rem; }
+.dossier-actions { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin-top: 18px; }
+
+/* route */
+.route-wrap { width: 100%; overflow-x: auto; padding: 2px 0 7px; margin: 12px 0 14px; scrollbar-width: thin; scrollbar-color: rgba(244, 197, 106, 0.35) transparent; }
+.route { display: grid; grid-template-columns: repeat(6, minmax(92px, 1fr)); gap: 7px; min-width: 620px; }
+.route-stop {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.route-dot {
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Bahnschrift", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.07);
+  color: inherit;
+}
+.route-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.route-stop.is-done { border-color: rgba(95, 212, 196, 0.35); color: var(--teal-soft); background: rgba(95, 212, 196, 0.07); }
+.route-stop.is-done .route-dot { background: rgba(95, 212, 196, 0.2); color: var(--teal-soft); }
+.route-stop.is-current { border-color: rgba(244, 197, 106, 0.65); color: var(--amber-soft); background: rgba(244, 197, 106, 0.12); }
+.route-stop.is-current .route-dot { background: var(--amber); color: #1a1205; }
+
+/* dashboard */
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+.meters-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.meter-card {
+  background: rgba(12, 27, 50, 0.84);
+  border: 1px solid var(--line-soft);
+  border-radius: 13px;
+  padding: 10px 12px 11px;
+  min-width: 0;
+}
+.meter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.meter-name { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; font-weight: 600; }
+.meter-value { font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-size: 1.25rem; font-weight: 700; color: #fff4df; white-space: nowrap; }
+.meter-value small { font-size: 0.68rem; color: var(--muted); font-weight: 400; }
+.meter-track { height: 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+.meter-fill { display: block; height: 100%; border-radius: 99px; transition: width 240ms ease; }
+.meter-fill.fuel { background: linear-gradient(90deg, #f4c56a, #ffd98a); }
+.meter-fill.hull { background: linear-gradient(90deg, #f26b4d, #ff9a82); }
+.meter-fill.mood { background: linear-gradient(90deg, #42b9ab, #8de8dc); }
+.dash-side {
+  background: rgba(12, 27, 50, 0.7);
+  border: 1px solid var(--line-soft);
+  border-radius: 13px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+.resources-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.resources-caption { font-size: 0.73rem; color: var(--muted); margin-right: 2px; }
+.resource-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.74rem;
+  color: #dce5ef;
+  white-space: nowrap;
+}
+.resource-pill b { color: var(--amber-soft); font-size: 0.8rem; }
+.cat-line { font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; }
+.cat-line b { color: var(--cream); font-weight: 600; }
+.cat-note { color: #8ca1bc; }
+.cat-note::before { content: "· "; }
+
+/* stage brief */
+.stage-grid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.9fr); gap: 18px; align-items: start; }
+.story-text { font-size: 1.02rem; color: #e6ecf3; line-height: 1.58; }
+.story-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.story-chip {
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--line-soft);
+  color: var(--muted);
+}
+.story-chip b { color: var(--amber-soft); }
+.hint-card h3 { margin-bottom: 0.4em; }
+.hint-card .small { line-height: 1.5; }
+.timer-box {
+  margin-top: 14px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: rgba(4, 12, 26, 0.55);
+  border: 1px dashed rgba(244, 197, 106, 0.35);
+}
+.timer-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.timer-label { font-size: 0.75rem; color: var(--muted); }
+.timer-value { font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--amber-soft); letter-spacing: 0.04em; }
+.timer-bar { height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-bottom: 8px; }
+.timer-bar span { display: block; height: 100%; background: var(--amber); border-radius: 99px; transition: width 1s linear; }
+
+.section-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin: 24px 0 12px; }
+.section-title .eyebrow { margin-bottom: 4px; }
+.section-title h2 { margin: 0; }
+.options-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.option-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(20, 40, 72, 0.94), rgba(12, 27, 50, 0.97));
+  border: 1px solid var(--line-soft);
+  border-top: 3px solid var(--amber);
+  box-shadow: 0 14px 34px rgba(2, 8, 22, 0.28);
+}
+.option-card.kind-safe { border-top-color: var(--teal); }
+.option-card.kind-standard { border-top-color: var(--amber); }
+.option-card.kind-bold { border-top-color: var(--coral); }
+.option-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+.risk-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+}
+.risk-tag.safe { color: var(--teal-soft); border-color: rgba(95, 212, 196, 0.4); background: rgba(95, 212, 196, 0.1); }
+.risk-tag.standard { color: var(--amber-soft); border-color: rgba(244, 197, 106, 0.4); background: rgba(244, 197, 106, 0.1); }
+.risk-tag.bold { color: var(--coral-soft); border-color: rgba(242, 107, 77, 0.45); background: rgba(242, 107, 77, 0.1); }
+.need-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-soft);
+  font-size: 0.77rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.option-title { margin: 0 0 6px; font-size: clamp(1.18rem, 1.8vw, 1.4rem); color: #fff5e2; }
+.option-desc { color: #ccd8e6; font-size: 0.9rem; line-height: 1.5; }
+.option-outcomes { display: flex; flex-direction: column; gap: 7px; margin: 11px 0 15px; }
+.outcome-row { display: flex; align-items: flex-start; gap: 7px; flex-wrap: wrap; }
+.outcome-label { font-size: 0.74rem; color: var(--muted); min-width: 48px; padding-top: 3px; }
+.effect-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.effect-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 7px;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.effect-chip.up { color: #c5f8ef; background: rgba(95, 212, 196, 0.12); border-color: rgba(95, 212, 196, 0.28); }
+.effect-chip.down { color: #ffc3b6; background: rgba(242, 107, 77, 0.12); border-color: rgba(242, 107, 77, 0.3); }
+.effect-chip.neutral { color: var(--muted); background: rgba(255, 255, 255, 0.05); }
+.option-card .btn { margin-top: auto; }
+
+/* stage plan */
+.selected-option { margin-bottom: 16px; }
+.selected-option h2 { margin: 0 0 0.25em; }
+.selected-option .option-outcomes { margin-bottom: 0; }
+.plan-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr); gap: 18px; align-items: start; }
+.check-panel { position: sticky; top: 78px; }
+.check-formula { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 10px 0 12px; flex-wrap: nowrap; }
+.check-formula > div { flex: 1; min-width: 0; text-align: center; border: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.04); border-radius: 11px; padding: 8px 4px; }
+.check-formula span { display: block; font-size: 0.67rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.25; }
+.check-formula b { display: block; font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-size: 1.5rem; color: #fff4df; line-height: 1.1; }
+.check-formula .check-total { border-color: rgba(244, 197, 106, 0.45); background: rgba(244, 197, 106, 0.1); }
+.check-formula .check-total b { color: var(--amber-soft); }
+.math-op { flex: 0 0 auto; color: var(--amber); font-size: 1.1rem; font-weight: 700; }
+.check-target { font-size: 0.86rem; color: var(--muted); margin-bottom: 6px; }
+.check-target b { color: var(--cream); }
+.check-progress { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-bottom: 11px; }
+.check-progress span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #42b9ab, #8de8dc); transition: width 220ms ease; }
+.check-status { padding: 10px 12px; border-radius: 11px; border: 1px solid transparent; margin-bottom: 12px; display: flex; flex-direction: column; gap: 2px; font-size: 0.84rem; line-height: 1.4; }
+.check-status b { font-size: 0.9rem; }
+.check-status.ok { background: rgba(95, 212, 196, 0.11); border-color: rgba(95, 212, 196, 0.4); color: #cdf8f0; }
+.check-status.warn { background: rgba(244, 197, 106, 0.1); border-color: rgba(244, 197, 106, 0.4); color: #ffedc6; }
+.check-list { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 7px; }
+.check-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.82rem; color: var(--muted); }
+.check-list li b { color: #f0e6d5; text-align: right; font-weight: 600; }
+
+.crew-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.crew-head .eyebrow { margin-bottom: 3px; }
+.crew-head h2 { margin: 0; }
+.crew-intro { margin-bottom: 12px; }
+.cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; align-items: start; }
+.role-hand {
+  min-width: 0;
+  background: linear-gradient(180deg, rgba(20, 40, 72, 0.9), rgba(12, 27, 50, 0.94));
+  border: 1px solid var(--line-soft);
+  border-radius: 15px;
+  padding: 12px;
+}
+.role-hand.cat-hand { border-color: rgba(244, 197, 106, 0.32); background: linear-gradient(180deg, rgba(44, 43, 46, 0.65), rgba(15, 27, 48, 0.94)); }
+.role-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 9px; }
+.role-owner { font-size: 0.72rem; color: var(--amber); margin: 0 0 2px; line-height: 1.3; word-break: break-word; }
+.role-head h4 { margin: 0; font-size: 1.05rem; color: #fff4df; }
+.role-count { font-size: 0.67rem; color: var(--muted); text-align: right; white-space: nowrap; padding-top: 2px; }
+.ability-list { display: flex; flex-direction: column; gap: 8px; }
+.ability-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  text-align: left;
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+}
+.ability-btn:hover:not(:disabled) { border-color: rgba(244, 197, 106, 0.45); background: rgba(244, 197, 106, 0.08); }
+.ability-btn:active:not(:disabled) { transform: translateY(1px); }
+.ability-btn .ability-desc { font-size: 0.78rem; color: #c9d5e3; line-height: 1.43; }
+.ability-btn .ability-name { font-size: 0.89rem; }
+.ability-btn .ability-bonus { font-size: 0.72rem; }
+.ability-btn .ability-state {
+  font-size: 0.66rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-top: 2px;
+  font-weight: 700;
+}
+.ability-btn.is-selected { border-color: var(--amber); background: rgba(244, 197, 106, 0.13); box-shadow: 0 0 0 1px rgba(244, 197, 106, 0.2) inset; }
+.ability-btn.is-selected .ability-state { color: var(--amber-soft); }
+.ability-btn.is-used { opacity: 0.55; cursor: not-allowed; }
+.ability-btn.is-used .ability-name { text-decoration: line-through; }
+.ability-btn:disabled:not(.is-used) { opacity: 0.5; cursor: not-allowed; }
+.cat-hint { margin: 9px 0 0; }
+
+/* result */
+.result-card { max-width: 920px; margin: 0 auto; }
+.result-banner { display: flex; align-items: center; gap: 15px; padding: 14px 16px; border-radius: 15px; border: 1px solid transparent; margin-bottom: 16px; }
+.result-banner.success { background: rgba(95, 212, 196, 0.1); border-color: rgba(95, 212, 196, 0.42); }
+.result-banner.fail { background: rgba(242, 107, 77, 0.11); border-color: rgba(242, 107, 77, 0.48); }
+.result-mark {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Bahnschrift", "Arial Narrow", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: var(--teal);
+  color: #05211e;
+}
+.result-banner.fail .result-mark { background: var(--coral); color: #290b05; }
+.result-banner .eyebrow { margin-bottom: 3px; }
+.result-banner h2 { margin: 0 0 3px; }
+.check-line { margin: 0; color: #d3dfeb; font-size: 0.86rem; }
+.result-story { font-size: 1.06rem; line-height: 1.58; color: #f1e8da; margin-top: 4px; }
+.result-burn { margin-top: -4px; }
+.cat-note.big {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(244, 197, 106, 0.1);
+  border: 1px solid rgba(244, 197, 106, 0.4);
+  color: #ffedc6;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.cat-note.big::before { content: none; }
+.result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.delta-card { background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line-soft); border-radius: 13px; padding: 12px 14px; }
+.delta-card h3 { font-size: 0.87rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 9px; font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600; }
+.delta-row { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.84rem; }
+.delta-row:last-child { border-bottom: 0; }
+.delta-label { color: var(--muted); flex: 1; min-width: 0; }
+.delta-values { color: #dfe8f2; white-space: nowrap; }
+.delta-change { min-width: 36px; text-align: right; white-space: nowrap; }
+.delta-change.up { color: var(--teal-soft); }
+.delta-change.down { color: var(--coral-soft); }
+.delta-change.same { color: #8fa3bb; }
+.used-block h3 { font-size: 0.87rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600; }
+.used-cards { display: flex; flex-wrap: wrap; gap: 7px; }
+.used-card { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--line-soft); font-size: 0.8rem; }
+.used-card b { color: #fff4df; }
+.used-card small { color: var(--muted); }
+.result-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 18px; }
+
+/* final */
+.final-head { max-width: 900px; margin-left: auto; margin-right: auto; text-align: center; }
+.final-head .lead { margin-left: auto; margin-right: auto; }
+.final-title { font-size: clamp(2.3rem, 5.8vw, 4rem); color: var(--cream); text-transform: uppercase; letter-spacing: 0.02em; }
+.final-card { max-width: 960px; margin-left: auto; margin-right: auto; border-top: 3px solid var(--amber); }
+.final-card.rank-resort { border-top-color: var(--teal); }
+.final-card.rank-emergency { border-top-color: var(--coral); }
+.final-top { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+.final-top > div:first-child { flex: 1 1 480px; min-width: 0; }
+.final-meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.final-score { flex: 0 0 auto; text-align: center; padding: 10px 18px; border-radius: 15px; border: 1px solid rgba(244, 197, 106, 0.4); background: rgba(244, 197, 106, 0.08); min-width: 140px; }
+.score-label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.final-score b { display: block; font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-size: 2.4rem; line-height: 1.05; color: var(--amber-soft); }
+.score-max { display: block; font-size: 0.75rem; color: var(--muted); }
+.final-resources { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.final-divider { height: 1px; background: var(--line-soft); margin: 18px 0; }
+.awards-head .eyebrow { margin-bottom: 3px; }
+.awards-head h2 { margin-bottom: 12px; }
+.awards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.award-item { display: flex; gap: 11px; align-items: flex-start; padding: 12px; border-radius: 13px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line-soft); }
+.award-index { flex: 0 0 auto; width: 29px; height: 29px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: rgba(244, 197, 106, 0.14); border: 1px solid rgba(244, 197, 106, 0.35); color: var(--amber-soft); font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-weight: 700; font-size: 0.76rem; }
+.award-item h3 { margin: 0 0 4px; font-size: 0.98rem; color: #fff4df; }
+.award-item p { margin: 0; font-size: 0.82rem; color: #cbd7e4; line-height: 1.45; }
+.award-item p b { color: var(--teal-soft); }
+.final-note { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-soft); color: #e4ecf4; font-size: 0.92rem; line-height: 1.5; }
+.final-actions { display: flex; justify-content: center; margin-top: 18px; }
+.final-credit { text-align: center; margin-top: 16px; }
+
+/* responsive */
+@media (max-width: 1020px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr); gap: 10px; }
+  .plan-grid { grid-template-columns: minmax(0, 1fr); }
+  .check-panel { position: static; }
+  .dashboard { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .setup-grid, .intro-grid, .stage-grid { grid-template-columns: minmax(0, 1fr); }
+  .options-grid { grid-template-columns: minmax(0, 1fr); }
+  .option-card { padding: 15px; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-visual { order: 2; margin-top: 4px; }
+  .hero-copy { order: 1; }
+  .hero-art { max-width: 380px; max-height: 250px; }
+  .hero h1 { font-size: clamp(3rem, 13vw, 5rem); }
+  .hero-badges { margin-top: 15px; }
+}
+@media (max-width: 680px) {
+  body { font-size: 15px; }
+  .wrap { padding-left: 14px; padding-right: 14px; padding-bottom: 48px; }
+  .topbar { padding: 9px 12px; gap: 8px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .brand-title { font-size: 0.98rem; }
+  .brand-sub { font-size: 0.68rem; }
+  .topbar-right .chip { font-size: 0.7rem; padding: 5px 8px; }
+  .card { padding: 16px; border-radius: 17px; }
+  .hero-art { max-width: 300px; }
+  .hero h1 { font-size: clamp(2.9rem, 16vw, 4.3rem); }
+  .hero h1 span { font-size: 0.3em; letter-spacing: 0.12em; }
+  .meters-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .meter-card { padding: 8px 8px 9px; border-radius: 11px; }
+  .meter-name { font-size: 0.65rem; letter-spacing: 0.02em; }
+  .meter-value { font-size: 1.05rem; }
+  .meter-value small { font-size: 0.6rem; }
+  .dash-side { padding: 9px 10px; }
+  .resource-pill { font-size: 0.7rem; padding: 3px 6px; }
+  .ability-previews { grid-template-columns: minmax(0, 1fr); }
+  .cards-grid { grid-template-columns: minmax(0, 1fr); }
+  .result-grid { grid-template-columns: minmax(0, 1fr); }
+  .final-meters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .awards-grid { grid-template-columns: minmax(0, 1fr); }
+  .final-top { gap: 12px; }
+  .final-score { width: 100%; display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 8px 12px; }
+  .final-score b { font-size: 1.8rem; }
+  .check-formula { gap: 4px; }
+  .check-formula b { font-size: 1.25rem; }
+  .check-formula span { font-size: 0.61rem; }
+  .math-op { font-size: 0.95rem; }
+  .section-title { margin-top: 20px; }
+  .route { min-width: 600px; }
+  .notice { align-items: flex-start; }
+  .result-banner { align-items: flex-start; padding: 12px; gap: 10px; }
+  .result-mark { width: 39px; height: 39px; font-size: 1.3rem; }
+  .ability-btn { padding: 10px; }
+  .btn { min-height: 48px; }
+  .timer-box .btn { min-height: 36px; }
+}
+@media (max-width: 390px) {
+  .wrap { padding-left: 11px; padding-right: 11px; }
+  .card { padding: 13px; }
+  .brand { gap: 8px; }
+  .topbar-right { gap: 4px; }
+  .chip { font-size: 0.7rem; padding: 4px 8px; }
+  .hero h1 { font-size: 2.8rem; }
+  .meter-name { font-size: 0.6rem; }
+  .check-formula > div { padding: 7px 2px; }
+  .check-formula b { font-size: 1.1rem; }
+  .options-grid { gap: 11px; }
+  .resource-name { max-width: none; }
+  .final-meters .meter-name { font-size: 0.58rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+  <script>(function (root, factory) {
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.IzhevskGame = factory();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var PLAYER_COUNT = 7;
+  var MAX_METER = 10;
+  var BASE_POWER = 5;
+
+  var METER_KEYS = ['fuel', 'hull', 'mood'];
+  var RESOURCE_KEYS = ['parts', 'medkit', 'perepi', 'cookies'];
+
+  var METER_LABELS = {
+    fuel: 'Топливо',
+    hull: 'Прочность',
+    mood: 'Настроение'
+  };
+
+  var RESOURCE_LABELS = {
+    parts: 'Детали',
+    medkit: 'Аптечка',
+    perepi: 'Перепечи',
+    cookies: 'Печенье'
+  };
+
+  var START_METERS = { fuel: 8, hull: 8, mood: 8 };
+  var START_RESOURCES = { parts: 2, medkit: 2, perepi: 2, cookies: 2 };
+
+  var ROLES = [
+    {
+      id: 'captain',
+      title: 'Капитан',
+      tagline: 'Последнее слово в любом шторме',
+      description: 'Ты — капитан «Ижевск-1». Твоё спокойствие и решительность помогают экипажу даже тогда, когда всё идёт не по плану.',
+      cards: [
+        {
+          id: 'cap-order',
+          name: 'Приказ капитана',
+          desc: 'Твёрдое «так надо!» придаёт сил. +2 к проверке.',
+          bonus: 2,
+          cost: {},
+          effect: {}
+        },
+        {
+          id: 'cap-planb',
+          name: 'План Б',
+          desc: 'Капитан уже придумал запасной вариант: +1 к проверке и +1 к прочности корабля.',
+          bonus: 1,
+          cost: {},
+          effect: { meters: { hull: 1 } }
+        }
+      ]
+    },
+    {
+      id: 'navigator',
+      title: 'Штурман',
+      tagline: 'Знает дорогу даже там, где её нет',
+      description: 'Ты — штурман. Прокладываешь курс, ищешь короткие пути и всегда знаешь, где именно находится Пляж-7.',
+      cards: [
+        {
+          id: 'nav-shortcut',
+          name: 'Короткий путь',
+          desc: 'Срезать через пояс астероидов: +3 к проверке, но придётся сжечь 1 топлива.',
+          bonus: 3,
+          cost: { fuel: 1 },
+          effect: {}
+        },
+        {
+          id: 'nav-stars',
+          name: 'Звёздная карта',
+          desc: 'Штурман сверяется со звёздами: +1 к проверке и +1 к топливу.',
+          bonus: 1,
+          cost: {},
+          effect: { meters: { fuel: 1 } }
+        }
+      ]
+    },
+    {
+      id: 'engineer',
+      title: 'Инженер',
+      tagline: 'Скотч, детали и немного чуда',
+      description: 'Ты — инженер. Веришь, что скотч, запасные детали и немного смекалки чинят всё — даже космический корабль.',
+      cards: [
+        {
+          id: 'eng-tape',
+          name: 'Скотч и надежда',
+          desc: 'Проверенный ремонт: +2 к проверке и +1 к прочности.',
+          bonus: 2,
+          cost: {},
+          effect: { meters: { hull: 1 } }
+        },
+        {
+          id: 'eng-overhaul',
+          name: 'Капитальная переборка',
+          desc: 'Разобрать и собрать заново: +1 к проверке и +2 к прочности. Нужна 1 деталь.',
+          bonus: 1,
+          cost: { parts: 1 },
+          effect: { meters: { hull: 2 } }
+        }
+      ]
+    },
+    {
+      id: 'cook',
+      title: 'Кок',
+      tagline: 'Печенье лечит почти всё',
+      description: 'Ты — кок. Отвечаешь за перепечи, чай капитана и настроение экипажа. Даже в открытом космосе у тебя всегда есть что-то тёплое.',
+      cards: [
+        {
+          id: 'cook-perepi',
+          name: 'Фирменные перепечи',
+          desc: 'Тёплые перепечи поднимают дух: +1 к проверке и +2 к настроению. Нужна 1 порция перепечей.',
+          bonus: 1,
+          cost: { perepi: 1 },
+          effect: { meters: { mood: 2 } }
+        },
+        {
+          id: 'cook-tea',
+          name: 'Чай капитана',
+          desc: 'Крепкий чай в термосе: +2 к проверке и +1 к настроению.',
+          bonus: 2,
+          cost: {},
+          effect: { meters: { mood: 1 } }
+        }
+      ]
+    },
+    {
+      id: 'medic',
+      title: 'Медик',
+      tagline: 'Пластырь и доброе слово',
+      description: 'Ты — медик. Пластырь, аптечка и доброе слово — твоё главное оружие. Умеешь поддержать экипаж, когда силы на исходе.',
+      cards: [
+        {
+          id: 'med-bandage',
+          name: 'Пластырь и доброе слово',
+          desc: 'Маленькая медицинская хитрость: +2 к проверке и +1 к настроению.',
+          bonus: 2,
+          cost: {},
+          effect: { meters: { mood: 1 } }
+        },
+        {
+          id: 'med-firstaid',
+          name: 'Аптечка',
+          desc: 'Полноценная помощь: +1 к проверке и +2 к настроению. Нужна 1 аптечка.',
+          bonus: 1,
+          cost: { medkit: 1 },
+          effect: { meters: { mood: 2 } }
+        }
+      ]
+    },
+    {
+      id: 'radio',
+      title: 'Связист',
+      tagline: 'Ловит сигналы и хорошие новости',
+      description: 'Ты — связист. Ловишь сигналы, координаты и иногда чужие сплетни. Твоя рация может соединить с Пляжем-7 даже в самый шумный день.',
+      cards: [
+        {
+          id: 'radio-signal',
+          name: 'Поймать сигнал',
+          desc: 'Связист ловит полезную частоту: +2 к проверке и +1 к топливу.',
+          bonus: 2,
+          cost: {},
+          effect: { meters: { fuel: 1 } }
+        },
+        {
+          id: 'radio-sos',
+          name: 'SOS на Пляж-7',
+          desc: 'Прямая линия с курортом: +3 к проверке.',
+          bonus: 3,
+          cost: {},
+          effect: {}
+        }
+      ]
+    },
+    {
+      id: 'cabin',
+      title: 'Юнга',
+      tagline: 'Идеи, от которых у всех уши вверх',
+      description: 'Ты — юнга. Самый младший в экипаже, но твои идеи часто спасают путешествие. Смело предлагай нестандартные решения!',
+      cards: [
+        {
+          id: 'jun-wit',
+          name: 'Смекалка',
+          desc: 'Юнга придумал, как сделать это проще: +2 к проверке и +1 к настроению.',
+          bonus: 2,
+          cost: {},
+          effect: { meters: { mood: 1 } }
+        },
+        {
+          id: 'jun-crazy',
+          name: 'Нестандартное решение',
+          desc: 'Смелый трюк юнги: +3 к проверке. Перед этим нужно подкрепиться печеньем (1 печенье).',
+          bonus: 3,
+          cost: { cookies: 1 },
+          effect: {}
+        }
+      ]
+    }
+  ];
+
+  var CAT_CARD = {
+    id: 'cat-purr',
+    roleId: 'cat',
+    roleTitle: 'Кот на руках',
+    name: 'Мурчание',
+    desc: 'Кот тихо мурчит и настраивает экипаж на победу: +1 к проверке. Одна попытка за игру.',
+    bonus: 1,
+    cost: {},
+    effect: {}
+  };
+
+  var STAGES = [
+    {
+      id: 1,
+      title: 'Старт с Ижевска',
+      short: 'Старт',
+      subtitle: 'Космодром «Ижмаш» · посадка на борт объявлена',
+      story: 'Чемоданы загружены, кот занял кресло капитана, а в буфете уже пахнет перепечами. До Пляжа-7 — шесть этапов. Сначала нужно оторваться от родной Ижмы так, чтобы ничего не забыть и никого не потерять.',
+      burn: 1,
+      options: [
+        {
+          id: 's1-safe',
+          kind: 'safe',
+          riskLabel: 'Надёжно',
+          title: 'Семейная погрузка',
+          desc: 'Закинуть чемоданы, пересчитать кота и сверить список.',
+          need: 6,
+          success: {
+            text: 'Всё на месте! На дне сумки нашлась забытая пачка печенья, а настроение заметно выросло.',
+            effects: { meters: { mood: 1 }, resources: { cookies: 1 } }
+          },
+          fail: {
+            text: 'Чемодан с громким щелчком открылся прямо на трапе. Часть вещей укатилась под корабль.',
+            effects: { meters: { mood: -1 } }
+          }
+        },
+        {
+          id: 's1-standard',
+          kind: 'standard',
+          riskLabel: 'Смело',
+          title: 'Проверить каждый винт',
+          desc: 'Пройтись по списку и заодно поискать запасную деталь в багажнике.',
+          need: 8,
+          success: {
+            text: 'Каждый винт на месте, а в ящике с инструментами нашлась лишняя деталь. Приятный запас!',
+            effects: { meters: { hull: 1 }, resources: { parts: 1 } }
+          },
+          fail: {
+            text: 'Проверка затянулась, а один винт всё равно остался «примерно закрученным».',
+            effects: { meters: { hull: -1, mood: -1 } }
+          }
+        },
+        {
+          id: 's1-bold',
+          kind: 'bold',
+          riskLabel: 'Рискованно',
+          title: 'Взлёт с ветерком',
+          desc: 'Не проверять, а сразу дать полную тягу: сегодня звёзды на нашей стороне.',
+          need: 10,
+          success: {
+            text: '«Ижевск-1» рванул с места так, что у кота закрутились усы. Экономия времени и море адреналина.',
+            effects: { meters: { fuel: 2, mood: 1 } }
+          },
+          fail: {
+            text: 'Корабль чихнул, кашлянул и клюнул носом. Пришлось срочно глушить двигатели.',
+            effects: { meters: { hull: -2, mood: -1 } }
+          }
+        }
+      ]
+    },
+    {
+      id: 2,
+      title: 'Взлёт над Ижмой',
+      short: 'Взлёт',
+      subtitle: 'Первый разгон · курс на Пляж-7',
+      story: 'Корабль отрывается от земли, но над городом — обычная космическая пробка: баржи с пельменями, грузовики с мебелью и один очень медленный дирижабль. Нужно вырулить на чистую орбиту.',
+      burn: 1,
+      options: [
+        {
+          id: 's2-safe',
+          kind: 'safe',
+          riskLabel: 'Надёжно',
+          title: 'Ползём по расписанию',
+          desc: 'Аккуратно, по полосам, никого не обгоняем.',
+          need: 6,
+          success: {
+            text: 'Мягкий манёвр удался: корабль вышел на орбиту без лишнего шума.',
+            effects: { meters: { hull: 1 } }
+          },
+          fail: {
+            text: 'Из-за медленного дирижабля пришлось резко тормозить — обшивка недовольно скрипнула.',
+            effects: { meters: { hull: -1 } }
+          }
+        },
+        {
+          id: 's2-standard',
+          kind: 'standard',
+          riskLabel: 'Смело',
+          title: 'Форсаж над Ижмой',
+          desc: 'Обойти пробку по широкой дуге и сэкономить топливо.',
+          need: 8,
+          success: {
+            text: 'Штурман нашёл свободную полосу, и корабль вырвался на орбиту.',
+            effects: { meters: { fuel: 1, hull: 1 } }
+          },
+          fail: {
+            text: 'Манёвр получился слишком резким: двигатели перегрелись, а топлива ушло больше.',
+            effects: { meters: { hull: -1, fuel: -1 } }
+          }
+        },
+        {
+          id: 's2-bold',
+          kind: 'bold',
+          riskLabel: 'Рискованно',
+          title: 'Мёртвая петля',
+          desc: 'Показать всем, что «Ижевск-1» ещё может удивить. Главное — не удивить самих себя.',
+          need: 10,
+          success: {
+            text: 'Петля вышла идеальной! Экипаж в восторге, кот сделал вид, что так и планировал.',
+            effects: { meters: { mood: 3, fuel: 1 } }
+          },
+          fail: {
+            text: 'Петля вышла немного в другую сторону. Внутри всё зазвенело, а настроение упало.',
+            effects: { meters: { hull: -2, mood: -2 } }
+          }
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: 'Космическая кухня',
+      short: 'Кухня',
+      subtitle: 'Камбуз · перепечи против пельменей',
+      story: 'На камбузе пахнет так, что даже приборы начинают мечтать о перекусе. Перепечи почти закончились, а пельмени в кастрюле явно что-то замышляют. Кок просит помочь: от ужина зависит настроение всего экипажа.',
+      burn: 1,
+      options: [
+        {
+          id: 's3-safe',
+          kind: 'safe',
+          riskLabel: 'Надёжно',
+          title: 'Дружный ужин',
+          desc: 'Разогреть, что осталось, и разделить поровну.',
+          need: 6,
+          success: {
+            text: 'Тёплый ужин и честная дележка: никто не обижен, все довольны.',
+            effects: { meters: { mood: 2 }, resources: { perepi: 1 } }
+          },
+          fail: {
+            text: 'Ужин получился скромным, а ложек на всех не хватило.',
+            effects: { meters: { mood: -1 } }
+          }
+        },
+        {
+          id: 's3-standard',
+          kind: 'standard',
+          riskLabel: 'Смело',
+          title: 'Кулинарная дуэль',
+          desc: 'Устроить соревнование: перепечи против пельменей.',
+          need: 8,
+          success: {
+            text: 'Судьи в лице кота выбрали обоих! На камбузе нашлись и перепечи, и печенье.',
+            effects: { meters: { mood: 2 }, resources: { perepi: 1, cookies: 1 } }
+          },
+          fail: {
+            text: 'Дуэль закончилась ничьей, а кухня — небольшим беспорядком. Настроение подпорчено.',
+            effects: { meters: { mood: -2 } }
+          }
+        },
+        {
+          id: 's3-bold',
+          kind: 'bold',
+          riskLabel: 'Рискованно',
+          title: 'Пельменный пир на весь мир',
+          desc: 'Приготовить всё сразу, красиво и с фейерверком.',
+          need: 10,
+          success: {
+            text: 'Пир удался на славу! Запасов стало больше, а настроение взлетело до космических высот.',
+            effects: { meters: { mood: 3 }, resources: { perepi: 2, cookies: 2 } }
+          },
+          fail: {
+            text: 'Пельмени разбежались по камбузу, сработала пожарная сигнализация, а обед пришлось спасать.',
+            effects: { meters: { mood: -2, hull: -1 } }
+          }
+        }
+      ]
+    },
+    {
+      id: 4,
+      title: 'Неизвестный сигнал',
+      short: 'Сигнал',
+      subtitle: 'Открытый космос · станция «Перепечи»',
+      story: 'Связист ловит странный сигнал: неизвестная станция предлагает «купить что-нибудь ненужное, но очень полезное». На экране мигает рекламный щит размером с луну. Отвечать или пролететь мимо?',
+      burn: 1,
+      options: [
+        {
+          id: 's4-safe',
+          kind: 'safe',
+          riskLabel: 'Надёжно',
+          title: 'Не отвечаем',
+          desc: 'Не отвлекаться на рекламу и спокойно лететь дальше.',
+          need: 6,
+          success: {
+            text: 'Реклама осталась позади, а топливо не пришлось тратить на лишние манёвры.',
+            effects: { meters: { fuel: 1 } }
+          },
+          fail: {
+            text: 'Экипаж всё-таки засмотрелся на мигающий щит и немного сбился с настроения.',
+            effects: { meters: { mood: -1 } }
+          }
+        },
+        {
+          id: 's4-standard',
+          kind: 'standard',
+          riskLabel: 'Смело',
+          title: 'Аккуратный запрос',
+          desc: 'Запросить только координаты и полезные советы.',
+          need: 8,
+          success: {
+            text: 'Станция прислала карту и подсказала, где раздобыть запасную деталь.',
+            effects: { meters: { fuel: 1 }, resources: { parts: 1 } }
+          },
+          fail: {
+            text: 'В ответ прилетел каталог на тысячу страниц. Пока читали, немного сбились с курса.',
+            effects: { meters: { fuel: -1, mood: -1 } }
+          }
+        },
+        {
+          id: 's4-bold',
+          kind: 'bold',
+          riskLabel: 'Рискованно',
+          title: 'Летим на огонёк',
+          desc: 'Свернуть к станции и посмотреть, чем там торгуют.',
+          need: 10,
+          success: {
+            text: 'На станции удалось выгодно заправиться, найти аптечку и даже деталь. Настоящая космическая удача!',
+            effects: { meters: { fuel: 2, mood: 1 }, resources: { parts: 1, medkit: 1 } }
+          },
+          fail: {
+            text: 'Станция оказалась просто огромной голограммой. Пришлось уходить на форсаже.',
+            effects: { meters: { fuel: -2, hull: -2 } }
+          }
+        }
+      ]
+    },
+    {
+      id: 5,
+      title: 'Ремонт на ходу',
+      short: 'Ремонт',
+      subtitle: 'Метеоритный поток «Пельмень»',
+      story: 'Прямо по курсу — облако космических пельменей. Они мягкие, но летят с приличной скоростью. После первого же столкновения в рубке кто-то из экипажа подозрительно громко мяукнул. Нужно залатать пробоины.',
+      burn: 1,
+      options: [
+        {
+          id: 's5-safe',
+          kind: 'safe',
+          riskLabel: 'Надёжно',
+          title: 'Закрыть ставни',
+          desc: 'Закрыть все ставни и переждать поток.',
+          need: 6,
+          success: {
+            text: 'Ставни выдержали! На обшивке остались только вмятины в форме пельменей.',
+            effects: { meters: { hull: 1 } }
+          },
+          fail: {
+            text: 'Одна ставня заела, и в обшивке появилась новая вмятина.',
+            effects: { meters: { hull: -1 } }
+          }
+        },
+        {
+          id: 's5-standard',
+          kind: 'standard',
+          riskLabel: 'Смело',
+          title: 'Латаем на ходу',
+          desc: 'Инженер вооружается скотчем, остальные поддерживают.',
+          need: 8,
+          success: {
+            text: 'Пробоины залатаны, а в ящике нашлась ещё одна деталь. Корабль снова как новенький!',
+            effects: { meters: { hull: 2 }, resources: { parts: 1 } }
+          },
+          fail: {
+            text: 'Скотч закончился в самый неподходящий момент. Пришлось зажимать пробоину... настроением.',
+            effects: { meters: { hull: -2, mood: -1 } }
+          }
+        },
+        {
+          id: 's5-bold',
+          kind: 'bold',
+          riskLabel: 'Рискованно',
+          title: 'Скотч, кувалда и молитва',
+          desc: 'Ремонт по-богатырски: всё сразу, с запасом и без лишних вопросов.',
+          need: 10,
+          success: {
+            text: 'Такой ремонт не стыдно показать на выставке! Прочность выросла, настроение тоже, а деталей стало больше.',
+            effects: { meters: { hull: 2, mood: 1 }, resources: { parts: 2 } }
+          },
+          fail: {
+            text: 'Кувалда случайно нашла ещё одну трещину. Зато все запомнили этот ремонт надолго.',
+            effects: { meters: { hull: -3, mood: -1 } }
+          }
+        }
+      ]
+    },
+    {
+      id: 6,
+      title: 'Посадка на Пляж-7',
+      short: 'Посадка',
+      subtitle: 'Финишная прямая · мягкая посадка',
+      story: 'Впереди — Пляж-7: бирюзовый океан, шезлонги и, кажется, тот самый запах Hawaii. Осталось посадить «Ижевск-1» так, чтобы не разбудить кота, не разбить перепечи и не испортить финальные кадры.',
+      burn: 1,
+      options: [
+        {
+          id: 's6-safe',
+          kind: 'safe',
+          riskLabel: 'Надёжно',
+          title: 'Посадка по приборам',
+          desc: 'Строго по инструкции, без лишних манёвров.',
+          need: 6,
+          success: {
+            text: 'Мягкая посадка! Корабль коснулся песка, как пушинка, а кот даже не проснулся.',
+            effects: { meters: { hull: 1, mood: 1 } }
+          },
+          fail: {
+            text: 'Приборы показали одно, а корабль решил иначе. Посадка вышла немного жёсткой.',
+            effects: { meters: { hull: -1, mood: -1 } }
+          }
+        },
+        {
+          id: 's6-standard',
+          kind: 'standard',
+          riskLabel: 'Смело',
+          title: 'Красивый заход',
+          desc: 'Сделать плавный круг над океаном и сесть на зависть всем курортам.',
+          need: 8,
+          success: {
+            text: 'Красивый заход удался! На пляже аплодируют, настроение на максимуме, корабль цел.',
+            effects: { meters: { hull: 1, mood: 2 } }
+          },
+          fail: {
+            text: 'Во время захода кто-то слишком громко включил музыку. Посадка получилась громкой и не очень мягкой.',
+            effects: { meters: { hull: -1, mood: -2 } }
+          }
+        },
+        {
+          id: 's6-bold',
+          kind: 'bold',
+          riskLabel: 'Рискованно',
+          title: 'Последний аккорд',
+          desc: 'Заложить вираж, выпустить шасси и сесть так, чтобы запомнили все.',
+          need: 10,
+          success: {
+            text: 'Это было легендарно! «Ижевск-1» сел идеально, экипаж в восторге, кот сделал королевский жест лапой.',
+            effects: { meters: { hull: 2, mood: 3 } }
+          },
+          fail: {
+            text: 'Фигура высшего пилотажа удалась, а посадка — не очень. Зато получилось эффектно!',
+            effects: { meters: { hull: -2, mood: -3 } }
+          }
+        }
+      ]
+    }
+  ];
+
+  function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function clampMeter(value) {
+    return Math.max(0, Math.min(MAX_METER, Number(value) || 0));
+  }
+
+  function getRoleById(roleId) {
+    for (var i = 0; i < ROLES.length; i++) {
+      if (ROLES[i].id === roleId) return ROLES[i];
+    }
+    return null;
+  }
+
+  function getCardById(cardId) {
+    if (cardId === CAT_CARD.id) return CAT_CARD;
+    for (var i = 0; i < ROLES.length; i++) {
+      for (var j = 0; j < ROLES[i].cards.length; j++) {
+        if (ROLES[i].cards[j].id === cardId) {
+          var card = clone(ROLES[i].cards[j]);
+          card.roleId = ROLES[i].id;
+          card.roleTitle = ROLES[i].title;
+          return card;
+        }
+      }
+    }
+    return null;
+  }
+
+  function getAllCards() {
+    var cards = [];
+    ROLES.forEach(function (role) {
+      role.cards.forEach(function (card) {
+        var copy = clone(card);
+        copy.roleId = role.id;
+        copy.roleTitle = role.title;
+        cards.push(copy);
+      });
+    });
+    cards.push(clone(CAT_CARD));
+    return cards;
+  }
+
+  function getRoleOfPlayer(state, playerIndex) {
+    if (!state || !state.players || !state.players[playerIndex]) return null;
+    return getRoleById(state.players[playerIndex].roleId);
+  }
+
+  function getCatHolder(state) {
+    if (!state || !state.players || !state.players.length) return null;
+    return state.players[state.stageIndex % state.players.length];
+  }
+
+  function isCardUsed(state, cardId) {
+    return !!(state && state.usedCards && state.usedCards.indexOf(cardId) !== -1);
+  }
+
+  function createGame(names) {
+    if (!Array.isArray(names) || names.length !== PLAYER_COUNT) {
+      throw new Error('Для игры нужно ровно 7 имён.');
+    }
+    var clean = names.map(function (name) {
+      return String(name == null ? '' : name).trim().slice(0, 24);
+    });
+    var players = clean.map(function (name, index) {
+      return {
+        id: index,
+        name: name || ('Игрок ' + (index + 1)),
+        roleId: ROLES[index].id
+      };
+    });
+    return {
+      version: 1,
+      players: players,
+      phase: 'intro',
+      dossierIndex: 0,
+      stageIndex: 0,
+      step: 'brief',
+      selectedOptionId: null,
+      selectedCards: [],
+      usedCards: [],
+      catSaveUsed: false,
+      emergency: false,
+      meters: clone(START_METERS),
+      resources: clone(START_RESOURCES),
+      lastResult: null,
+      history: []
+    };
+  }
+
+  function getStage(stageIndex) {
+    return STAGES[stageIndex] || null;
+  }
+
+  function getOption(stage, optionId) {
+    if (!stage || !stage.options) return null;
+    for (var i = 0; i < stage.options.length; i++) {
+      if (stage.options[i].id === optionId) return stage.options[i];
+    }
+    return null;
+  }
+
+  function emptyCostBucket() {
+    return { meters: {}, resources: {} };
+  }
+
+  function addCostToBucket(bucket, cost) {
+    if (!cost) return bucket;
+    Object.keys(cost).forEach(function (key) {
+      if (METER_KEYS.indexOf(key) !== -1) {
+        bucket.meters[key] = (bucket.meters[key] || 0) + (Number(cost[key]) || 0);
+      } else if (RESOURCE_KEYS.indexOf(key) !== -1) {
+        bucket.resources[key] = (bucket.resources[key] || 0) + (Number(cost[key]) || 0);
+      }
+    });
+    return bucket;
+  }
+
+  function collectCosts(cards) {
+    var bucket = emptyCostBucket();
+    (cards || []).forEach(function (card) { addCostToBucket(bucket, card.cost); });
+    return bucket;
+  }
+
+  function canPayCost(meters, resources, bucket) {
+    var meterKeys = Object.keys(bucket.meters || {});
+    for (var i = 0; i < meterKeys.length; i++) {
+      var mk = meterKeys[i];
+      if (bucket.meters[mk] > 0 && (meters[mk] || 0) < bucket.meters[mk]) {
+        return { ok: false, reason: 'Не хватает: ' + (METER_LABELS[mk] || mk) + ' (нужно ' + bucket.meters[mk] + ').' };
+      }
+    }
+    var resKeys = Object.keys(bucket.resources || {});
+    for (var j = 0; j < resKeys.length; j++) {
+      var rk = resKeys[j];
+      if (bucket.resources[rk] > 0 && (resources[rk] || 0) < bucket.resources[rk]) {
+        return { ok: false, reason: 'Не хватает: ' + (RESOURCE_LABELS[rk] || rk) + ' (нужно ' + bucket.resources[rk] + ').' };
+      }
+    }
+    return { ok: true, reason: '' };
+  }
+
+  function payCost(state, bucket) {
+    Object.keys(bucket.meters || {}).forEach(function (key) {
+      state.meters[key] = clampMeter((state.meters[key] || 0) - bucket.meters[key]);
+    });
+    Object.keys(bucket.resources || {}).forEach(function (key) {
+      state.resources[key] = Math.max(0, (state.resources[key] || 0) - bucket.resources[key]);
+    });
+  }
+
+  function applyEffectsToState(state, effects) {
+    if (!effects) return;
+    if (effects.meters) {
+      Object.keys(effects.meters).forEach(function (key) {
+        if (METER_KEYS.indexOf(key) !== -1) {
+          state.meters[key] = (Number(state.meters[key]) || 0) + (Number(effects.meters[key]) || 0);
+        }
+      });
+    }
+    if (effects.resources) {
+      Object.keys(effects.resources).forEach(function (key) {
+        if (RESOURCE_KEYS.indexOf(key) !== -1) {
+          state.resources[key] = Math.max(0, (Number(state.resources[key]) || 0) + (Number(effects.resources[key]) || 0));
+        }
+      });
+    }
+  }
+
+  function describeEffects(effects) {
+    var out = [];
+    if (!effects) return out;
+    if (effects.meters) {
+      Object.keys(effects.meters).forEach(function (key) {
+        var value = Number(effects.meters[key]) || 0;
+        if (!value) return;
+        out.push({ kind: 'meter', key: key, label: METER_LABELS[key] || key, value: value });
+      });
+    }
+    if (effects.resources) {
+      Object.keys(effects.resources).forEach(function (key) {
+        var value = Number(effects.resources[key]) || 0;
+        if (!value) return;
+        out.push({ kind: 'resource', key: key, label: RESOURCE_LABELS[key] || key, value: value });
+      });
+    }
+    return out;
+  }
+
+  function previewSelection(state, optionId, cardIds) {
+    var stage = getStage(state.stageIndex);
+    var option = getOption(stage, optionId);
+    if (!stage || !option) {
+      return { ok: false, error: 'Не выбран вариант манёвра.' };
+    }
+    var ids = Array.isArray(cardIds) ? cardIds.slice() : [];
+    var seen = {};
+    var cards = [];
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i];
+      if (seen[id]) {
+        return { ok: false, error: 'Одна и та же карточка выбрана дважды.' };
+      }
+      seen[id] = true;
+      var card = getCardById(id);
+      if (!card) {
+        return { ok: false, error: 'Неизвестная карточка.' };
+      }
+      if (isCardUsed(state, id)) {
+        return { ok: false, error: 'Карточка «' + card.name + '» уже использована.' };
+      }
+      cards.push(card);
+    }
+    var cost = collectCosts(cards);
+    var pay = canPayCost(state.meters, state.resources, cost);
+    var bonus = cards.reduce(function (sum, card) { return sum + (Number(card.bonus) || 0); }, 0);
+    var total = BASE_POWER + bonus;
+    var need = option.need;
+    var success = total >= need;
+    return {
+      ok: true,
+      error: '',
+      stage: stage,
+      option: option,
+      cards: cards,
+      base: BASE_POWER,
+      bonus: bonus,
+      total: total,
+      need: need,
+      success: success,
+      shortage: Math.max(0, need - total),
+      cost: cost,
+      canAfford: pay.ok,
+      costError: pay.reason
+    };
+  }
+
+  function resolveStage(state, optionId, cardIds) {
+    var preview = previewSelection(state, optionId, cardIds);
+    if (!preview.ok) throw new Error(preview.error || 'Нельзя выполнить манёвр.');
+    if (!preview.canAfford) throw new Error(preview.costError || 'Не хватает припасов.');
+
+    var next = clone(state);
+    var stage = getStage(next.stageIndex);
+    var option = getOption(stage, optionId);
+    var cards = preview.cards;
+    var beforeMeters = clone(next.meters);
+    var beforeResources = clone(next.resources);
+
+    payCost(next, preview.cost);
+    cards.forEach(function (card) {
+      if (next.usedCards.indexOf(card.id) === -1) next.usedCards.push(card.id);
+    });
+
+    next.meters.fuel = clampMeter((next.meters.fuel || 0) - (stage.burn || 0));
+
+    var outcome = preview.success ? option.success : option.fail;
+    applyEffectsToState(next, outcome.effects);
+
+    cards.forEach(function (card) {
+      applyEffectsToState(next, card.effect);
+    });
+
+    var catRescued = false;
+    if (!next.catSaveUsed) {
+      var inDanger = METER_KEYS.some(function (key) { return (next.meters[key] || 0) <= 0; });
+      if (inDanger) {
+        catRescued = true;
+        next.catSaveUsed = true;
+        METER_KEYS.forEach(function (key) {
+          if ((next.meters[key] || 0) <= 0) next.meters[key] = 1;
+        });
+      }
+    }
+
+    METER_KEYS.forEach(function (key) {
+      next.meters[key] = clampMeter(next.meters[key]);
+    });
+    RESOURCE_KEYS.forEach(function (key) {
+      next.resources[key] = Math.max(0, Number(next.resources[key]) || 0);
+    });
+
+    var emergency = METER_KEYS.some(function (key) { return next.meters[key] <= 0; });
+    next.emergency = !!next.emergency || emergency;
+
+    var result = {
+      stageIndex: next.stageIndex,
+      stageTitle: stage.title,
+      optionId: option.id,
+      optionTitle: option.title,
+      success: preview.success,
+      powerBase: preview.base,
+      bonus: preview.bonus,
+      total: preview.total,
+      need: preview.need,
+      shortage: preview.shortage,
+      burn: stage.burn || 0,
+      usedCards: cards,
+      outcomeText: outcome.text,
+      beforeMeters: beforeMeters,
+      afterMeters: clone(next.meters),
+      beforeResources: beforeResources,
+      afterResources: clone(next.resources),
+      catHolder: getCatHolder(next) ? getCatHolder(next).name : '—',
+      catRescued: catRescued,
+      emergency: emergency
+    };
+
+    next.lastResult = result;
+    next.history.push({
+      stageIndex: result.stageIndex,
+      stageTitle: result.stageTitle,
+      optionTitle: result.optionTitle,
+      success: result.success,
+      catRescued: result.catRescued,
+      emergency: result.emergency
+    });
+    next.selectedOptionId = null;
+    next.selectedCards = [];
+    next.phase = 'stage';
+    next.step = 'result';
+    return { state: next, result: result };
+  }
+
+  function nextStage(state) {
+    if (!state || state.phase !== 'stage' || state.step !== 'result') return state;
+    var next = clone(state);
+    var isLast = next.stageIndex >= STAGES.length - 1;
+    var mustFinish = !!(next.emergency || (next.lastResult && next.lastResult.emergency));
+    if (isLast || mustFinish) {
+      next.phase = 'final';
+      next.step = 'final';
+      next.selectedOptionId = null;
+      next.selectedCards = [];
+      return next;
+    }
+    next.stageIndex += 1;
+    next.step = 'brief';
+    next.selectedOptionId = null;
+    next.selectedCards = [];
+    next.lastResult = null;
+    next.emergency = false;
+    return next;
+  }
+
+  function getFinalOutcome(state) {
+    var meters = (state && state.meters) || clone(START_METERS);
+    var total = METER_KEYS.reduce(function (sum, key) { return sum + (Number(meters[key]) || 0); }, 0);
+    var emergency = !!(state && state.emergency) || METER_KEYS.some(function (key) { return (Number(meters[key]) || 0) <= 0; });
+    if (emergency) {
+      return {
+        rank: 'emergency',
+        title: 'Незапланированная остановка',
+        kicker: 'Аварийная посадка',
+        description: '«Ижевск-1» совершил вынужденную посадку на неизвестной планете. Зато тут тоже есть пляж — правда, пока из песка и пельменей. Экипаж цел, кот невозмутим, приключение запомнится надолго.',
+        total: total
+      };
+    }
+    var allAtLeastFive = METER_KEYS.every(function (key) { return (Number(meters[key]) || 0) >= 5; });
+    if (allAtLeastFive && total >= 21) {
+      return {
+        rank: 'resort',
+        title: 'Курортный рейс!',
+        kicker: 'Посадка мягкая, отпуск начинается',
+        description: 'Экипаж добрался до Пляж-7 в отличной форме. Корабль цел, настроение на высоте, перепечи доехали. Можно открывать пляжный сезон — и никому не рассказывать, чего это стоило.',
+        total: total
+      };
+    }
+    return {
+      rank: 'almost',
+      title: 'Почти курорт',
+      kicker: 'Прилетели, но с приключениями',
+      description: 'Пляж-7 на месте, шезлонги ждут, но посадка вышла с приключениями. Придётся кое-что подлатать, поделиться печеньем с котом и рассказать всем желающим, как вы летели. Главное — долетели!',
+      total: total
+    };
+  }
+
+  function computeAwards(state) {
+    if (!state || !state.players) return [];
+    var players = state.players;
+    var counts = players.map(function () { return 0; });
+    var used = state.usedCards || [];
+    used.forEach(function (cardId) {
+      for (var p = 0; p < players.length; p++) {
+        var role = getRoleById(players[p].roleId);
+        if (role && role.cards.some(function (card) { return card.id === cardId; })) {
+          counts[p] += 1;
+          break;
+        }
+      }
+    });
+
+    var cook = null;
+    players.forEach(function (player) {
+      if (player.roleId === 'cook') cook = player;
+    });
+
+    var heroIndex = 0;
+    for (var i = 1; i < players.length; i++) {
+      if (counts[i] > counts[heroIndex]) heroIndex = i;
+    }
+
+    var quietIndex = 0;
+    var minUsed = counts[0];
+    for (var q = 1; q < players.length; q++) {
+      if (counts[q] <= minUsed) {
+        minUsed = counts[q];
+        quietIndex = q;
+      }
+    }
+    if (quietIndex === heroIndex && players.length > 1) {
+      quietIndex = (heroIndex + 1) % players.length;
+    }
+
+    var lastCatHolder = players[Math.max(0, Math.min(players.length - 1, state.stageIndex))] || getCatHolder(state) || players[0];
+    var catAwardTitle = state.catSaveUsed ? 'Кот-хранитель' : 'Самый спокойный кот';
+    var catAwardReason = state.catSaveUsed
+      ? 'однажды лёг на пульт и спас экипаж от нуля на шкале'
+      : 'на руках у ' + lastCatHolder.name + ' — и ни разу не запаниковал';
+
+    return [
+      {
+        title: 'Лучший кок',
+        name: cook ? cook.name : players[0].name,
+        reason: 'накормил экипаж и спас настроение'
+      },
+      {
+        title: 'Герой корабля',
+        name: players[heroIndex].name,
+        reason: counts[heroIndex] > 0
+          ? 'использовал(а) больше всех карточек — ' + counts[heroIndex]
+          : 'стойко переносил(а) все приключения'
+      },
+      {
+        title: catAwardTitle,
+        name: lastCatHolder.name,
+        reason: catAwardReason
+      },
+      {
+        title: 'Человек, который всегда знал, что так будет',
+        name: players[quietIndex].name,
+        reason: 'сохранил(а) спокойствие и карточки до лучших времён'
+      }
+    ];
+  }
+
+  return {
+    PLAYER_COUNT: PLAYER_COUNT,
+    MAX_METER: MAX_METER,
+    BASE_POWER: BASE_POWER,
+    METER_KEYS: METER_KEYS,
+    RESOURCE_KEYS: RESOURCE_KEYS,
+    METER_LABELS: METER_LABELS,
+    RESOURCE_LABELS: RESOURCE_LABELS,
+    START_METERS: START_METERS,
+    START_RESOURCES: START_RESOURCES,
+    ROLES: ROLES,
+    STAGES: STAGES,
+    CAT_CARD: CAT_CARD,
+    createGame: createGame,
+    getRoleById: getRoleById,
+    getCardById: getCardById,
+    getAllCards: getAllCards,
+    getRoleOfPlayer: getRoleOfPlayer,
+    getCatHolder: getCatHolder,
+    getStage: getStage,
+    getOption: getOption,
+    isCardUsed: isCardUsed,
+    describeEffects: describeEffects,
+    previewSelection: previewSelection,
+    resolveStage: resolveStage,
+    nextStage: nextStage,
+    getFinalOutcome: getFinalOutcome,
+    computeAwards: computeAwards
+  };
+});
+</script>
+  <script>(function () {
+  'use strict';
+
+  var G = window.IzhevskGame;
+  var root = document.getElementById('app');
+  if (!G || !root) return;
+
+  var SAVE_KEY = 'izhevsk1_save_v1';
+  var TIMER_SECONDS = 120;
+
+  var setup = {
+    names: ['', '', '', '', '', '', ''],
+    error: '',
+    savedState: loadSaved()
+  };
+
+  var state = null;
+  var ui = freshUi();
+
+  function freshUi() {
+    return {
+      dossierOpen: false,
+      timerKey: null,
+      timer: null,
+      timerInterval: null,
+      error: '',
+      renderedKey: null
+    };
+  }
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function plural(n, one, few, many) {
+    var n10 = Math.abs(n) % 10;
+    var n100 = Math.abs(n) % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+    return many;
+  }
+
+  function freshUiState() {
+    ui = freshUi();
+    stopTimer();
+  }
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      var saved = JSON.parse(raw);
+      if (!saved || saved.version !== 1 || !Array.isArray(saved.players) || saved.players.length !== G.PLAYER_COUNT) return null;
+      if (!saved.phase || !saved.meters || !saved.resources) return null;
+      return saved;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveState() {
+    try {
+      if (state) localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    } catch (err) { /* localStorage may be unavailable */ }
+  }
+
+  function clearSaved() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (err) { /* ignore */ }
+  }
+
+  function stopTimer() {
+    if (ui.timerInterval) {
+      clearInterval(ui.timerInterval);
+      ui.timerInterval = null;
+    }
+    if (ui.timer) ui.timer.running = false;
+  }
+
+  function fmtTime(seconds) {
+    var safe = Math.max(0, Number(seconds) || 0);
+    var m = Math.floor(safe / 60);
+    var s = safe % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function ensureTimer(key) {
+    if (ui.timerKey === key) return;
+    stopTimer();
+    ui.timerKey = key;
+    if (key && key !== 'none') {
+      ui.timer = { left: TIMER_SECONDS, total: TIMER_SECONDS, running: false };
+    } else {
+      ui.timer = null;
+    }
+  }
+
+  function syncTimerDom() {
+    if (!ui.timer) return;
+    var valueEl = document.getElementById('timer-value');
+    var fillEl = document.getElementById('timer-fill');
+    var toggleEl = document.getElementById('timer-toggle');
+    if (valueEl) valueEl.textContent = fmtTime(ui.timer.left);
+    if (fillEl) fillEl.style.width = (ui.timer.total ? Math.round((ui.timer.left / ui.timer.total) * 100) : 0) + '%';
+    if (toggleEl) toggleEl.textContent = ui.timer.running ? 'Пауза' : (ui.timer.left < ui.timer.total ? 'Продолжить' : 'Старт');
+  }
+
+  function timerTick() {
+    if (!ui.timer || !ui.timer.running) return;
+    ui.timer.left = Math.max(0, ui.timer.left - 1);
+    if (ui.timer.left === 0) stopTimer();
+    syncTimerDom();
+  }
+
+  function startTimer() {
+    if (!ui.timer || ui.timer.running) return;
+    if (ui.timer.left <= 0) ui.timer.left = ui.timer.total;
+    ui.timer.running = true;
+    ui.timerInterval = setInterval(timerTick, 1000);
+    syncTimerDom();
+  }
+
+  function resetTimer() {
+    if (!ui.timer) return;
+    stopTimer();
+    ui.timer.left = ui.timer.total;
+    syncTimerDom();
+  }
+
+  function timerHtml() {
+    if (!ui.timer) return '';
+    var pct = ui.timer.total ? Math.round((ui.timer.left / ui.timer.total) * 100) : 0;
+    return '<div class="timer-box">' +
+      '<div class="timer-head"><span class="timer-label">Таймер обсуждения</span><span class="timer-value" id="timer-value">' + fmtTime(ui.timer.left) + '</span></div>' +
+      '<div class="timer-bar"><span id="timer-fill" style="width:' + pct + '%"></span></div>' +
+      '<div class="btn-row"><button type="button" class="btn small ghost" id="timer-toggle" data-action="timer-toggle">' + (ui.timer.running ? 'Пауза' : 'Старт') + '</button>' +
+      '<button type="button" class="btn small ghost" data-action="timer-reset">Сброс</button></div></div>';
+  }
+
+  function logoSvg(cls) {
+    return '<svg class="' + cls + '" viewBox="0 0 64 64" aria-hidden="true">' +
+      '<circle cx="32" cy="32" r="29" fill="#0c1729" stroke="#f4c56a" stroke-width="2"/>' +
+      '<path d="M10 37 C22 31 42 31 54 37" fill="none" stroke="#f4c56a" stroke-width="1.5" opacity="0.65"/>' +
+      '<path d="M31 13 C37 18 39 27 38 36 L31 41 L24 36 C23 27 25 18 31 13 Z" fill="#f7ead2"/>' +
+      '<circle cx="31" cy="26" r="4" fill="#0c1729" stroke="#f26b4d" stroke-width="1.5"/>' +
+      '<path d="M24 33 L17 41 L25 39 Z" fill="#f26b4d"/>' +
+      '<path d="M38 33 L45 41 L37 39 Z" fill="#5fd4c4"/>' +
+      '<path d="M29 43 Q31 49 33 43" fill="none" stroke="#f4c56a" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+
+  function heroArt() {
+    return '<svg class="hero-art" viewBox="0 0 460 360" aria-hidden="true">' +
+      '<defs>' +
+      '<radialGradient id="planetGrad" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#8ce8d8"/><stop offset="0.55" stop-color="#2f8c9c"/><stop offset="1" stop-color="#12385b"/></radialGradient>' +
+      '<linearGradient id="rocketGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e8"/><stop offset="1" stop-color="#e5cfa8"/></linearGradient>' +
+      '<linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c56a"/><stop offset="1" stop-color="#f26b4d"/></linearGradient>' +
+      '</defs>' +
+      '<g fill="#f7ead2" opacity="0.85">' +
+      '<circle cx="28" cy="46" r="2"/><circle cx="98" cy="28" r="1.4"/><circle cx="172" cy="62" r="2.4"/><circle cx="234" cy="30" r="1.2"/>' +
+      '<circle cx="400" cy="64" r="2"/><circle cx="430" cy="142" r="1.4"/><circle cx="52" cy="174" r="1.5"/><circle cx="86" cy="286" r="2.2"/>' +
+      '<circle cx="370" cy="320" r="1.6"/><circle cx="322" cy="36" r="1.3"/><circle cx="166" cy="322" r="1.8"/>' +
+      '</g>' +
+      '<path d="M-10 308 C90 228 340 258 470 168" fill="none" stroke="#5fd4c4" stroke-width="1.3" stroke-dasharray="3 9" opacity="0.5"/>' +
+      '<circle cx="354" cy="236" r="86" fill="url(#planetGrad)"/>' +
+      '<path d="M286 204 C320 182 382 180 426 202" fill="none" stroke="#f7ead2" stroke-width="2" opacity="0.28"/>' +
+      '<ellipse cx="354" cy="236" rx="128" ry="24" fill="none" stroke="#f4c56a" stroke-width="2.5" opacity="0.8" transform="rotate(-16 354 236)"/>' +
+      '<g transform="rotate(-24 197 172)">' +
+      '<path d="M196 44 C232 76 248 136 242 198 L197 226 L152 198 C146 136 162 76 196 44 Z" fill="url(#rocketGrad)" stroke="#f7ead2" stroke-width="2"/>' +
+      '<path d="M152 168 L106 226 L160 208 Z" fill="#f26b4d"/>' +
+      '<path d="M242 168 L288 226 L234 208 Z" fill="#5fd4c4"/>' +
+      '<circle cx="197" cy="126" r="24" fill="#0c1729" stroke="#f4c56a" stroke-width="4"/>' +
+      '<circle cx="197" cy="126" r="14" fill="#2f8c9c" opacity="0.85"/>' +
+      '<path d="M188 118 C194 112 204 113 208 120" fill="none" stroke="#f7ead2" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="176" y="190" width="42" height="20" rx="7" fill="#0c1729" stroke="#f4c56a" stroke-width="2"/>' +
+      '<text x="197" y="204" fill="#f7ead2" font-family="Bahnschrift, Arial Narrow, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">ИЖ-1</text>' +
+      '<path d="M176 226 Q184 272 197 300 Q210 272 218 226 Z" fill="url(#flameGrad)" opacity="0.95"/>' +
+      '<path d="M188 228 Q193 258 197 274 Q201 258 206 228 Z" fill="#f4c56a"/>' +
+      '</g>' +
+      '<g transform="rotate(12 95 75)">' +
+      '<rect x="52" y="56" width="88" height="38" rx="6" fill="#f7ead2" opacity="0.93"/>' +
+      '<text x="96" y="80" fill="#0c1729" font-family="Bahnschrift, Arial Narrow, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="2">ПЛЯЖ-7</text>' +
+      '</g>' +
+      '</svg>';
+  }
+
+  function topbar(subtitle, rightHtml) {
+    return '<header class="topbar">' +
+      '<div class="brand">' + logoSvg('brand-mark') +
+      '<div class="brand-text"><div class="brand-title">Ижевск-1</div><div class="brand-sub">' + esc(subtitle || 'Космический рейс') + '</div></div></div>' +
+      '<div class="topbar-right">' + (rightHtml || '') + '</div></header>';
+  }
+
+  function shell(subtitle, rightHtml, content, wrapClass) {
+    return '<div class="screen">' + topbar(subtitle, rightHtml) +
+      '<main class="wrap ' + (wrapClass || '') + '">' + content + '</main></div>';
+  }
+
+  function effectChips(effects) {
+    var list = G.describeEffects(effects);
+    if (!list.length) return '<span class="effect-chip neutral">без изменений</span>';
+    return list.map(function (item) {
+      var cls = item.value > 0 ? 'up' : 'down';
+      var sign = item.value > 0 ? '+' : '−';
+      return '<span class="effect-chip ' + cls + '">' + sign + Math.abs(item.value) + ' ' + esc(item.label) + '</span>';
+    }).join('');
+  }
+
+  function costText(cost) {
+    if (!cost) return '';
+    var parts = [];
+    Object.keys(cost).forEach(function (key) {
+      var label = G.METER_LABELS[key] || G.RESOURCE_LABELS[key] || key;
+      parts.push(label + ' −' + cost[key]);
+    });
+    return parts.join(', ');
+  }
+
+  function cardCostHtml(cost) {
+    var text = costText(cost);
+    return text ? '<span class="ability-cost">Цена: ' + esc(text) + '</span>' : '';
+  }
+
+  function meterCard(key, value) {
+    var label = G.METER_LABELS[key];
+    var safe = Math.max(0, Math.min(G.MAX_METER, Number(value) || 0));
+    return '<div class="meter-card meter-' + key + '" data-meter="' + key + '" aria-label="' + esc(label) + ': ' + safe + ' из ' + G.MAX_METER + '">' +
+      '<div class="meter-head"><span class="meter-name">' + esc(label) + '</span><span class="meter-value">' + safe + '<small> / ' + G.MAX_METER + '</small></span></div>' +
+      '<div class="meter-track" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="' + G.MAX_METER + '" aria-valuenow="' + safe + '">' +
+      '<span class="meter-fill ' + key + '" style="width:' + (safe / G.MAX_METER * 100) + '%"></span></div></div>';
+  }
+
+  function dashboardHtml() {
+    if (!state) return '';
+    var meters = G.METER_KEYS.map(function (key) { return meterCard(key, state.meters[key]); }).join('');
+    var resources = G.RESOURCE_KEYS.map(function (key) {
+      return '<span class="resource-pill" data-resource="' + key + '"><span class="resource-name">' + esc(G.RESOURCE_LABELS[key]) + '</span><b class="resource-value">' + (state.resources[key] || 0) + '</b></span>';
+    }).join('');
+    var holder = G.getCatHolder(state);
+    var catNote = state.catSaveUsed ? 'кот уже спас экипаж' : 'берегите кота';
+    if (G.isCardUsed(state, G.CAT_CARD.id)) catNote += ' · мурчание использовано';
+    return '<section class="dashboard" aria-label="Состояние корабля">' +
+      '<div class="meters-grid">' + meters + '</div>' +
+      '<div class="dash-side">' +
+      '<div class="resources-row"><span class="resources-caption">На борту:</span>' + resources + '</div>' +
+      '<div class="cat-line"><span class="cat-label">Кот на руках:</span> <b>' + esc(holder ? holder.name : '—') + '</b><span class="cat-note">' + esc(catNote) + '</span></div>' +
+      '</div></section>';
+  }
+
+  function routeHtml(activeIndex) {
+    var stops = G.STAGES.map(function (stage, index) {
+      var done = index < activeIndex;
+      var current = index === activeIndex;
+      return '<div class="route-stop' + (done ? ' is-done' : '') + (current ? ' is-current' : '') + '">' +
+        '<span class="route-dot">' + (done ? '✓' : (index + 1)) + '</span>' +
+        '<span class="route-name">' + esc(stage.short) + '</span></div>';
+    }).join('');
+    return '<div class="route-wrap"><div class="route" aria-label="Маршрут рейса">' + stops + '</div></div>';
+  }
+
+  function validateSetup() {
+    var clean = setup.names.map(function (name) { return String(name || '').trim(); });
+    if (clean.some(function (name) { return !name; })) {
+      setup.error = 'Впишите имя каждого из 7 игроков.';
+      return null;
+    }
+    var lower = clean.map(function (name) { return name.toLowerCase(); });
+    var unique = {};
+    for (var i = 0; i < lower.length; i++) {
+      if (unique[lower[i]]) {
+        setup.error = 'Имена должны быть разными — так проще не запутаться.';
+        return null;
+      }
+      unique[lower[i]] = true;
+    }
+    return clean;
+  }
+
+  function renderSetup() {
+    var n = setup.names.length;
+    var saved = setup.savedState;
+    var savedHtml = '';
+    if (saved) {
+      var savedStage = saved.phase === 'final' ? 'финал' : (saved.phase === 'stage' ? 'этап ' + (saved.stageIndex + 1) + ' из ' + G.STAGES.length : 'знакомство с ролями');
+      savedHtml = '<section class="notice saved-banner"><div><b>Найдена незаконченная партия:</b> 7 игроков, ' + esc(savedStage) + '. Можно продолжить с того же места.</div>' +
+        '<div class="btn-row"><button type="button" class="btn small primary" data-action="resume-game">Продолжить</button>' +
+        '<button type="button" class="btn small ghost" data-action="discard-saved">Начать заново</button></div></section>';
+    }
+    var rows = setup.names.map(function (name, index) {
+      return '<div class="player-row"><span class="player-num">' + (index + 1) + '</span>' +
+        '<label class="sr-only" for="player-name-' + index + '">Имя игрока ' + (index + 1) + '</label>' +
+        '<input id="player-name-' + index + '" class="input" data-name-index="' + index + '" maxlength="24" placeholder="Игрок ' + (index + 1) + '" value="' + esc(name) + '" autocomplete="off">' +
+        '</div>';
+    }).join('');
+    var content = '<section class="hero">' +
+      '<div class="hero-copy"><p class="eyebrow">Семейный космический рейс</p>' +
+      '<h1>Ижевск-1<span>рейс на Пляж-7</span></h1>' +
+      '<p class="lead">Семь членов экипажа, один корабль и шесть этапов до курорта. Никаких предателей и сыщиков — только общий курс, смешные поломки, перепечи и кот, который умеет спасать положение.</p>' +
+      '<div class="hero-badges"><span class="chip">7 игроков</span><span class="chip">около 60 минут</span><span class="chip">6 этапов</span><span class="chip teal">кооператив</span><span class="chip coral">7+</span></div></div>' +
+      '<div class="hero-visual">' + heroArt() + '</div></section>' + savedHtml +
+      '<div class="setup-grid">' +
+      '<section class="card brief-card"><div class="eyebrow">Что за игра</div><h2>Один экипаж. Один курс. Одна цель — долететь.</h2>' +
+      '<p>«Ижевск-1» стартует с космодрома «Ижмаш» и летит на курортную планету Пляж-7. Все играют за членов экипажа и побеждают вместе. Если шкалы в порядке — отпуск начинается; если нет — придётся садиться там, где получится.</p>' +
+      '<div class="brief-list">' +
+      '<div class="brief-item"><span class="brief-num">1</span><div><b>Выберите курс.</b> На каждом этапе три варианта: надёжный, смелый и рискованный. У каждого своя сложность и награда.</div></div>' +
+      '<div class="brief-item"><span class="brief-num">2</span><div><b>Поддержите экипаж.</b> У каждого игрока две личные карточки. Они добавляют силы к проверке, а некоторые требуют припасов.</div></div>' +
+      '<div class="brief-item"><span class="brief-num">3</span><div><b>Следите за шкалами.</b> Топливо, прочность и настроение. Если шкала падает до нуля, кот один раз спасает экипаж, а потом придётся садиться аварийно.</div></div>' +
+      '</div>' +
+      '<div class="rule-line"><span>Быстрая проверка:</span> база экипажа <b>5</b> + бонусы карточек. Наберите число из карточки этапа — и манёвр удастся.</div>' +
+      '<p class="small muted">В игре ровно 7 ролей: Капитан, Штурман, Инженер, Кок, Медик, Связист и Юнга. Кот путешествует с экипажем как общий талисман. Всё происходит на одном экране: устройство передаётся по кругу.</p>' +
+      '</section>' +
+      '<section class="card roster-card"><div class="card-title"><h2>Кто на борту?</h2><span class="chip">' + n + ' из 7</span></div>' +
+      '<p class="muted small">Впишите имена семи игроков. После старта каждый по очереди получит свою роль.</p>' +
+      '<div class="player-list">' + rows + '</div>' +
+      (setup.error ? '<div class="error" role="alert">' + esc(setup.error) + '</div>' : '') +
+      '<div class="divider"></div>' +
+      '<button type="button" class="btn primary block" data-action="start-game">Начать полёт</button>' +
+      '<p class="small muted" style="margin-top:12px">Дальше — короткая легенда, знакомство с ролями и первый этап. Прогресс сохраняется в браузере.</p>' +
+      '</section></div>';
+    return shell('Семейный космический рейс', '<span class="chip">7 игроков</span><span class="chip">60 минут</span><span class="chip coral">7+</span>', content);
+  }
+
+  function renderIntro() {
+    var stages = G.STAGES.map(function (stage) {
+      return '<li><span class="intro-num">' + stage.id + '</span><div><b>' + esc(stage.title) + '</b><small>' + esc(stage.subtitle) + '</small></div></li>';
+    }).join('');
+    var content = '<div class="phase-head">' +
+      '<p class="eyebrow">Перед стартом</p>' +
+      '<h1>Рейс «Ижевск-1»</h1>' +
+      '<p class="lead">Экипаж на борту. Сейчас каждый получит свою роль, а затем начнётся путешествие от космодрома «Ижмаш» до Пляжа-7. Ведущий не нужен: экран сам подскажет, что делать.</p>' +
+      '</div>' +
+      '<div class="intro-grid">' +
+      '<section class="card intro-card"><h2>Как играть</h2><ol class="steps-list">' +
+      '<li><span class="step-mark">1</span><div><b>Получите роли.</b> Передайте устройство по кругу. Каждый увидит свою роль и две личные карточки.</div></li>' +
+      '<li><span class="step-mark">2</span><div><b>Выберите курс.</b> Прочитайте событие этапа и обсудите три варианта: надёжный, смелый или рискованный.</div></li>' +
+      '<li><span class="step-mark">3</span><div><b>Добавьте карточки.</b> Каждый игрок может применить свои карточки, чтобы набрать нужное число. Карточки одноразовые.</div></li>' +
+      '<li><span class="step-mark">4</span><div><b>Выполните манёвр.</b> Если сумма не меньше нужной — успех. Если нет — случится смешная неприятность, но игра продолжится.</div></li>' +
+      '</ol></section>' +
+      '<section class="card intro-card"><h2>Маршрут</h2><ul class="intro-route">' + stages + '</ul>' +
+      '<div class="rule-line"><span>Главное правило:</span> каждый этап расходует <b>1 топливо</b>. Если любая шкала упадёт до нуля, кот один раз спасёт экипаж. Второй раз спасать будет некого — придётся на аварийную посадку.</div>' +
+      '<p class="small muted">Цель — прилететь на Пляж-7 с топливом, прочностью и настроением не ниже 5 и суммой шкал от 21. Но даже «Почти курорт» — достойный финал.</p>' +
+      '</section></div>' +
+      '<div class="panel-actions"><button type="button" class="btn primary" data-action="go-dossier">Раздать роли</button></div>';
+    return shell('Перед стартом', '<span class="chip">7 игроков</span><span class="chip">6 этапов</span>', content, 'narrow');
+  }
+
+  function abilityButton(card, stateContext, selected, used) {
+    var selectedClass = selected ? ' is-selected' : '';
+    var usedClass = used ? ' is-used' : '';
+    var disabled = used ? ' disabled' : '';
+    var cost = card.cost && Object.keys(card.cost).length ? costText(card.cost) : '';
+    var costCheck = !used && !selected ? G.previewSelection(stateContext, stateContext.selectedOptionId, stateContext.selectedCards.concat([card.id])) : null;
+    if (costCheck && !costCheck.ok) disabled = ' disabled';
+    if (costCheck && costCheck.ok && !costCheck.canAfford) disabled = ' disabled';
+    var stateLabel = used ? 'Использовано' : (selected ? 'Выбрано' : 'Добавить к проверке');
+    return '<button type="button" class="ability-btn' + selectedClass + usedClass + '" data-action="toggle-card" data-card-id="' + card.id + '"' + disabled + '>' +
+      '<span class="ability-top"><span class="ability-name">' + esc(card.name) + '</span><span class="ability-bonus">+' + card.bonus + ' к проверке</span></span>' +
+      '<span class="ability-desc">' + esc(card.desc) + '</span>' +
+      (cost ? '<span class="ability-cost">Цена: ' + esc(cost) + '</span>' : '') +
+      '<span class="ability-state">' + stateLabel + '</span>' +
+      '</button>';
+  }
+
+  function renderCrewCards() {
+    var hands = state.players.map(function (player, index) {
+      var role = G.getRoleOfPlayer(state, index);
+      if (!role) return '';
+      var buttons = role.cards.map(function (card) {
+        var used = G.isCardUsed(state, card.id);
+        var selected = state.selectedCards.indexOf(card.id) !== -1;
+        return abilityButton(card, state, selected, used);
+      }).join('');
+      var usedCount = role.cards.filter(function (card) { return G.isCardUsed(state, card.id); }).length;
+      return '<section class="role-hand" data-role="' + role.id + '">' +
+        '<div class="role-head"><div><p class="role-owner">' + esc(player.name) + '</p><h4>' + esc(role.title) + '</h4></div>' +
+        '<span class="role-count">' + usedCount + ' / 2 использовано</span></div>' +
+        '<div class="ability-list">' + buttons + '</div></section>';
+    }).join('');
+    var holder = G.getCatHolder(state);
+    var catUsed = G.isCardUsed(state, G.CAT_CARD.id);
+    var catSelected = state.selectedCards.indexOf(G.CAT_CARD.id) !== -1;
+    var catHtml = '<section class="role-hand cat-hand" data-role="cat">' +
+      '<div class="role-head"><div><p class="role-owner">Кот на руках: ' + esc(holder ? holder.name : '—') + '</p><h4>Кот-пассажир</h4></div>' +
+      '<span class="role-count">' + (state.catSaveUsed ? 'спасение использовано' : 'спасение в запасе') + '</span></div>' +
+      '<div class="ability-list">' +
+      abilityButton(G.CAT_CARD, state, catSelected, catUsed) +
+      '</div><p class="small muted cat-hint">Если любая шкала должна упасть до нуля, кот автоматически спасёт экипаж один раз за игру.</p></section>';
+    return hands + catHtml;
+  }
+
+  function renderStageHead(stage) {
+    return '<div class="phase-head stage-head"><p class="eyebrow">Этап ' + (state.stageIndex + 1) + ' из ' + G.STAGES.length + '</p>' +
+      '<h1>' + esc(stage.title) + '</h1><p class="stage-sub">' + esc(stage.subtitle) + '</p></div>';
+  }
+
+  function renderStageBrief() {
+    var stage = G.getStage(state.stageIndex);
+    if (!stage) return renderSetup();
+    var options = stage.options.map(function (option) {
+      var costInfo = '';
+      return '<article class="option-card kind-' + option.kind + '">' +
+        '<div class="option-head"><span class="risk-tag ' + option.kind + '">' + esc(option.riskLabel) + '</span><span class="need-chip">Нужно: ' + option.need + '</span></div>' +
+        '<h3 class="option-title">' + esc(option.title) + '</h3>' +
+        '<p class="option-desc">' + esc(option.desc) + '</p>' +
+        '<div class="option-outcomes">' +
+        '<div class="outcome-row"><span class="outcome-label">Успех:</span><span class="effect-list">' + effectChips(option.success.effects) + '</span></div>' +
+        '<div class="outcome-row"><span class="outcome-label">Провал:</span><span class="effect-list">' + effectChips(option.fail.effects) + '</span></div>' +
+        '</div>' + costInfo +
+        '<button type="button" class="btn ' + (option.kind === 'bold' ? 'coral' : (option.kind === 'standard' ? 'teal' : 'primary')) + ' block" data-action="select-option" data-option-id="' + option.id + '">Выбрать этот курс</button>' +
+        '</article>';
+    }).join('');
+    var content = renderStageHead(stage) + routeHtml(state.stageIndex) + dashboardHtml() +
+      '<div class="stage-grid">' +
+      '<section class="card story-card"><div class="eyebrow">Что происходит</div><p class="story-text">' + esc(stage.story) + '</p>' +
+      '<div class="story-meta"><span class="story-chip">Расход за этап: <b>1 топливо</b></span><span class="story-chip">Кот на руках: <b>' + esc(G.getCatHolder(state).name) + '</b></span></div></section>' +
+      '<section class="card hint-card"><div class="eyebrow">Как выбрать</div><h3>Три курса — три характера</h3>' +
+      '<p class="small">База экипажа — <b>5</b>. Карточки поддержки добавляют к проверке. Сложность указана на каждом варианте: чем выше награда, тем больше карточек понадобится.</p>' +
+      '<p class="small muted">Обсудите вариант вслух. Перед подтверждением вы сможете добавить карточки экипажа и увидеть точный расчёт.</p>' +
+      timerHtml() + '</section></div>' +
+      '<div class="section-title"><div><p class="eyebrow">Выбор курса</p><h2>Куда рулим?</h2></div><span class="chip">База экипажа: ' + G.BASE_POWER + '</span></div>' +
+      '<div class="options-grid">' + options + '</div>';
+    return shell('Этап ' + (state.stageIndex + 1) + ' из ' + G.STAGES.length, '<span class="chip">Этап ' + (state.stageIndex + 1) + '</span><span class="chip amber">Топливо ' + state.meters.fuel + '</span>', content, 'wide');
+  }
+
+  function renderStagePlan() {
+    var stage = G.getStage(state.stageIndex);
+    var option = G.getOption(stage, state.selectedOptionId);
+    if (!option) return renderStageBrief();
+    var preview = G.previewSelection(state, state.selectedOptionId, state.selectedCards);
+    if (!preview.ok) { state.step = 'brief'; state.selectedOptionId = null; state.selectedCards = []; saveState(); return renderStageBrief(); }
+    var statusClass = preview.success ? 'ok' : 'warn';
+    var statusText = preview.success ? 'Хватит! Манёвр пройдёт успешно.' : 'Не хватает ' + preview.shortage + ' ' + plural(preview.shortage, 'балла', 'балла', 'баллов') + '. Можно добавить карточки или рискнуть.';
+    var costSummary = preview.cards.length
+      ? preview.cards.map(function (card) { return esc(card.name) + ' (+' + card.bonus + ')'; }).join(' · ')
+      : 'Пока без карточек';
+    var priceSummary = preview.cards.length ? costText(preview.cost) : '';
+    var content = renderStageHead(stage) + routeHtml(state.stageIndex) + dashboardHtml() +
+      '<div class="plan-top card selected-option">' +
+      '<div class="option-head"><span class="risk-tag ' + option.kind + '">' + esc(option.riskLabel) + '</span><span class="need-chip">Нужно: ' + option.need + '</span></div>' +
+      '<h2>' + esc(option.title) + '</h2><p class="option-desc">' + esc(option.desc) + '</p>' +
+      '<div class="option-outcomes"><div class="outcome-row"><span class="outcome-label">Успех:</span><span class="effect-list">' + effectChips(option.success.effects) + '</span></div>' +
+      '<div class="outcome-row"><span class="outcome-label">Провал:</span><span class="effect-list">' + effectChips(option.fail.effects) + '</span></div></div></div>' +
+      '<div class="plan-grid">' +
+      '<section class="card check-panel"><div class="eyebrow">Проверка</div>' +
+      '<div class="check-formula"><div><span>База экипажа</span><b>' + preview.base + '</b></div><span class="math-op">+</span><div><span>Карточки</span><b>' + preview.bonus + '</b></div><span class="math-op">=</span><div class="check-total"><span>Итого</span><b>' + preview.total + '</b></div></div>' +
+      '<div class="check-target">Нужно набрать: <b>' + preview.need + '</b></div>' +
+      '<div class="check-progress" role="progressbar" aria-label="Сила проверки" aria-valuemin="0" aria-valuemax="' + preview.need + '" aria-valuenow="' + Math.min(preview.total, preview.need) + '"><span style="width:' + Math.min(100, Math.round(preview.total / preview.need * 100)) + '%"></span></div>' +
+      '<div class="check-status ' + statusClass + '"><b>' + (preview.success ? 'Успех гарантирован' : 'Пока не хватает') + '</b><span>' + esc(statusText) + '</span></div>' +
+      '<ul class="check-list"><li><span>Выбранные карточки:</span><b>' + esc(costSummary) + '</b></li>' +
+      '<li><span>Цена карточек:</span><b>' + esc(priceSummary || 'бесплатно') + '</b></li>' +
+      '<li><span>Расход топлива за этап:</span><b>−' + stage.burn + '</b></li>' +
+      '<li><span>Кот на руках:</span><b>' + esc(G.getCatHolder(state).name) + '</b></li></ul>' +
+      (ui.error ? '<div class="error" role="alert">' + esc(ui.error) + '</div>' : '') +
+      '<div class="btn-row"><button type="button" class="btn primary" data-action="commit-stage">Выполнить манёвр</button>' +
+      '<button type="button" class="btn ghost" data-action="back-to-brief">Назад к выбору</button></div>' +
+      '<p class="small muted">После выполнения карточки сгорят, припасы спишутся, а шкалы изменятся.</p></section>' +
+      '<section class="crew-panel"><div class="crew-head"><div><p class="eyebrow">Поддержка экипажа</p><h2>Карточки ролей</h2></div><span class="chip">' + state.selectedCards.length + ' выбрано</span></div>' +
+      '<p class="small muted crew-intro">Нажмите на карточку, чтобы добавить её к проверке. Одна карточка — один раз за всю игру. Можно использовать несколько карточек на одном этапе.</p>' +
+      '<div class="cards-grid">' + renderCrewCards() + '</div></section></div>';
+    return shell('Подготовка к манёвру', '<span class="chip">Этап ' + (state.stageIndex + 1) + ' из ' + G.STAGES.length + '</span><span class="chip amber">Топливо ' + state.meters.fuel + '</span>', content, 'wide');
+  }
+
+  function renderDeltaRow(label, before, after) {
+    var diff = (Number(after) || 0) - (Number(before) || 0);
+    var cls = diff > 0 ? 'up' : (diff < 0 ? 'down' : 'same');
+    var sign = diff > 0 ? '+' : (diff < 0 ? '−' : '±');
+    return '<div class="delta-row"><span class="delta-label">' + esc(label) + '</span><span class="delta-values">' + before + ' → ' + after + '</span><b class="delta-change ' + cls + '">' + sign + Math.abs(diff) + '</b></div>';
+  }
+
+  function renderStageResult() {
+    var result = state.lastResult;
+    var stage = G.getStage(result.stageIndex);
+    if (!result || !stage) return renderStageBrief();
+    var isLast = result.stageIndex >= G.STAGES.length - 1;
+    var nextLabel = result.emergency ? 'К финалу: аварийная посадка' : (isLast ? 'К финалу' : 'Следующий этап');
+    var meterDeltas = G.METER_KEYS.map(function (key) {
+      return renderDeltaRow(G.METER_LABELS[key], result.beforeMeters[key], result.afterMeters[key]);
+    }).join('');
+    var resourceDeltas = G.RESOURCE_KEYS.map(function (key) {
+      return renderDeltaRow(G.RESOURCE_LABELS[key], result.beforeResources[key], result.afterResources[key]);
+    }).join('');
+    var usedCards = result.usedCards.length
+      ? '<div class="used-cards">' + result.usedCards.map(function (card) {
+        var extra = card.effect && Object.keys(card.effect).length ? ' · ' + effectChips(card.effect) : '';
+        return '<span class="used-card"><b>' + esc(card.name) + '</b> <small>' + esc(card.roleTitle || '') + ' · +' + card.bonus + ' к проверке' + '</small>' + extra + '</span>';
+      }).join('') + '</div>'
+      : '<p class="small muted">Карточки на этом этапе не использовались — справились силами экипажа.</p>';
+    var checkLine = result.success
+      ? 'Проверка пройдена: ' + result.powerBase + ' + ' + result.bonus + ' = ' + result.total + ' при нужных ' + result.need + '.'
+      : 'Проверка не пройдена: ' + result.powerBase + ' + ' + result.bonus + ' = ' + result.total + ', не хватило ' + result.shortage + '.';
+    var content = renderStageHead(stage) + routeHtml(result.emergency ? result.stageIndex : state.stageIndex) + dashboardHtml() +
+      '<section class="card result-card">' +
+      '<div class="result-banner ' + (result.success ? 'success' : 'fail') + '"><span class="result-mark">' + (result.success ? '✓' : '×') + '</span><div><p class="eyebrow">' + (result.success ? 'Манёвр удался' : 'Манёвр не удался') + '</p><h2>' + esc(result.optionTitle) + '</h2><p class="check-line">' + esc(checkLine) + '</p></div></div>' +
+      '<p class="result-story">' + esc(result.outcomeText) + '</p>' +
+      (result.burn ? '<p class="small muted result-burn">На этап израсходовано топлива: −' + result.burn + '.</p>' : '') +
+      (result.catRescued ? '<div class="cat-note big"><b>Кот-хранитель в деле!</b> Шкала опустилась до нуля, но кот лёг на пульт и спас экипаж. Эта спасительная попытка была последней.</div>' : '') +
+      (result.emergency ? '<div class="error" role="alert"><b>Аварийная ситуация.</b> Одна из шкал достигла нуля, а спасательная попытка кота уже использована. Придётся совершить вынужденную посадку.</div>' : '') +
+      '<div class="result-grid">' +
+      '<div class="delta-card"><h3>Шкалы корабля</h3>' + meterDeltas + '</div>' +
+      '<div class="delta-card"><h3>Припасы</h3>' + resourceDeltas + '</div>' +
+      '</div>' +
+      '<div class="used-block"><h3>Кто помог</h3>' + usedCards + '</div>' +
+      '<div class="result-actions"><button type="button" class="btn primary" data-action="next-stage">' + esc(nextLabel) + '</button>' +
+      '<span class="small muted">' + (result.emergency ? 'Посадка завершит рейс.' : (isLast ? 'Остался последний шаг — финал.' : 'Следующий этап уже ждёт.')) + '</span></div>' +
+      '</section>';
+    return shell('Итог этапа', '<span class="chip">Этап ' + (result.stageIndex + 1) + ' из ' + G.STAGES.length + '</span><span class="chip ' + (result.success ? 'teal' : 'coral') + '">' + (result.success ? 'Успех' : 'Провал') + '</span>', content, 'medium');
+  }
+
+  function renderFinal() {
+    var outcome = G.getFinalOutcome(state);
+    var awards = G.computeAwards(state);
+    var meters = G.METER_KEYS.map(function (key) { return meterCard(key, state.meters[key]); }).join('');
+    var awardsHtml = awards.map(function (award, index) {
+      var num = index + 1 < 10 ? '0' + (index + 1) : String(index + 1);
+      return '<article class="award-item"><span class="award-index">' + num + '</span><div><h3>' + esc(award.title) + '</h3><p><b>' + esc(award.name) + '</b> — ' + esc(award.reason) + '.</p></div></article>';
+    }).join('');
+    var resources = G.RESOURCE_KEYS.map(function (key) {
+      return '<span class="resource-pill"><span class="resource-name">' + esc(G.RESOURCE_LABELS[key]) + '</span><b class="resource-value">' + state.resources[key] + '</b></span>';
+    }).join('');
+    var content = '<div class="phase-head final-head"><p class="eyebrow">Финал · рейс «Ижевск-1»</p>' +
+      '<h1 class="final-title">' + esc(outcome.title) + '</h1><p class="lead">' + esc(outcome.description) + '</p></div>' +
+      routeHtml(G.STAGES.length) +
+      '<section class="card final-card rank-' + outcome.rank + '">' +
+      '<div class="final-top"><div><p class="eyebrow">' + esc(outcome.kicker) + '</p><div class="final-meters">' + meters + '</div></div>' +
+      '<div class="final-score"><span class="score-label">Сумма шкал</span><b>' + outcome.total + '</b><span class="score-max">из ' + (G.MAX_METER * 3) + '</span></div></div>' +
+      '<div class="final-resources"><span class="resources-caption">Осталось на борту:</span>' + resources + '</div>' +
+      '<div class="final-divider"></div>' +
+      '<div class="awards-head"><p class="eyebrow">Шуточные награды</p><h2>Герои рейса</h2></div>' +
+      '<div class="awards-grid">' + awardsHtml + '</div>' +
+      (outcome.rank === 'resort' ? '<p class="final-note">Пляж-7 встречает экипаж аплодисментами. Шезлонги уже расставлены, кот выбрал лучший.</p>' : '') +
+      (outcome.rank === 'almost' ? '<p class="final-note">На Пляж-7 вы всё-таки попали. Немного ремонта и много историй — отличный отпуск.</p>' : '') +
+      (outcome.rank === 'emergency' ? '<p class="final-note">Пляж-7 подождёт до следующего рейса. Зато есть цель на будущее!</p>' : '') +
+      '<div class="final-actions"><button type="button" class="btn primary" data-action="restart-game">Сыграть ещё раз</button></div>' +
+      '</section>' +
+      '<p class="small muted final-credit">Рейс «Ижевск-1» · шесть этапов, один экипаж и кот, который всегда рядом.</p>';
+    return shell('Финал', '<span class="chip">Финал</span><span class="chip ' + (outcome.rank === 'resort' ? 'teal' : (outcome.rank === 'emergency' ? 'coral' : 'amber')) + '">' + esc(outcome.title) + '</span>', content, 'medium');
+  }
+
+  function renderDossier() {
+    var index = state.dossierIndex;
+    var player = state.players[index];
+    var role = G.getRoleOfPlayer(state, index);
+    if (!player || !role) return renderIntro();
+    var total = state.players.length;
+    var head = '<div class="phase-head stage-head"><p class="eyebrow">Знакомство с экипажем · ' + (index + 1) + ' из ' + total + '</p>' +
+      '<h1>Роли экипажа</h1><p class="stage-sub">Сейчас устройство у игрока: ' + esc(player.name) + '</p></div>' + routeHtml(0);
+    var body;
+    if (!ui.dossierOpen) {
+      body = '<section class="card pass-card"><div class="pass-badge">' + (index + 1) + '</div>' +
+        '<p class="eyebrow">Передайте устройство</p>' +
+        '<h2 class="pass-name">' + esc(player.name) + '</h2>' +
+        '<p class="lead-small">Пусть ' + esc(player.name) + ' возьмёт телефон или планшет в руки. Остальные пока не подглядывают — так интереснее. После знакомства роли будут открытыми: все будут знать, кто есть кто.</p>' +
+        '<button type="button" class="btn primary" data-action="dossier-open">Показать мою роль</button>' +
+        '<p class="small muted">Всего 7 ролей. Не спешите: прочитайте описание и две свои карточки.</p></section>';
+    } else {
+      var cards = role.cards.map(function (card) {
+        return '<article class="ability-preview"><div class="ability-top"><span class="ability-name">' + esc(card.name) + '</span><span class="ability-bonus">+' + card.bonus + ' к проверке</span></div>' +
+          '<p>' + esc(card.desc) + '</p>' + cardCostHtml(card.cost) + '</article>';
+      }).join('');
+      body = '<section class="card dossier-card">' +
+        '<div class="dossier-top"><div><p class="eyebrow">Твоя роль</p><h2 class="dossier-role">' + esc(role.title) + '</h2>' +
+        '<p class="dossier-player">Игрок: ' + esc(player.name) + '</p></div><span class="dossier-stamp">ИЖ-1</span></div>' +
+        '<p class="dossier-tagline">' + esc(role.tagline) + '</p>' +
+        '<p class="dossier-desc">' + esc(role.description) + '</p>' +
+        '<h3>Твои карточки</h3><div class="ability-previews">' + cards + '</div>' +
+        '<div class="rule-line"><span>Как использовать:</span> на этапе выбора курса открой экран подготовки, нажми на карточку в блоке «Поддержка экипажа» и подтверди манёвр. Каждая карточка работает один раз за игру.</div>' +
+        '<div class="dossier-actions"><button type="button" class="btn primary" data-action="dossier-next">' + (index === total - 1 ? 'Начать полёт' : 'Запомнил(а). Передать дальше') + '</button>' +
+        '<span class="small muted">Экран сейчас видит только ' + esc(player.name) + '.</span></div></section>';
+    }
+    return shell('Роли экипажа', '<span class="chip">7 игроков</span><span class="chip">Роль ' + (index + 1) + ' из ' + total + '</span>', head + body, 'narrow');
+  }
+
+  function render() {
+    if (!state) {
+      stopTimer();
+      root.innerHTML = renderSetup();
+      return;
+    }
+    var timerKey = (state.phase === 'stage' && state.step === 'brief') ? ('stage-' + state.stageIndex) : 'none';
+    ensureTimer(timerKey);
+    var html = '';
+    var key = '';
+    if (state.phase === 'intro') {
+      html = renderIntro(); key = 'intro';
+    } else if (state.phase === 'dossier') {
+      html = renderDossier(); key = 'dossier:' + state.dossierIndex + ':' + (ui.dossierOpen ? 'open' : 'closed');
+    } else if (state.phase === 'stage') {
+      if (state.step === 'plan') { html = renderStagePlan(); key = 'stage:' + state.stageIndex + ':plan'; }
+      else if (state.step === 'result') { html = renderStageResult(); key = 'stage:' + state.stageIndex + ':result'; }
+      else { html = renderStageBrief(); key = 'stage:' + state.stageIndex + ':brief'; }
+    } else if (state.phase === 'final') {
+      html = renderFinal(); key = 'final';
+    } else {
+      html = renderSetup(); key = 'setup';
+    }
+    root.innerHTML = html;
+    if (ui.renderedKey !== key) {
+      ui.renderedKey = key;
+      if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+    }
+    syncTimerDom();
+  }
+
+  function toggleCard(cardId) {
+    if (!state || state.phase !== 'stage' || state.step !== 'plan') return;
+    var existing = state.selectedCards.indexOf(cardId);
+    if (existing !== -1) {
+      state.selectedCards.splice(existing, 1);
+      ui.error = '';
+      saveState();
+      render();
+      return;
+    }
+    var card = G.getCardById(cardId);
+    if (!card || G.isCardUsed(state, cardId)) {
+      ui.error = 'Эта карточка уже использована.';
+      render();
+      return;
+    }
+    var candidate = state.selectedCards.concat([cardId]);
+    var preview = G.previewSelection(state, state.selectedOptionId, candidate);
+    if (!preview.ok) {
+      ui.error = preview.error || 'Эту карточку сейчас нельзя использовать.';
+      render();
+      return;
+    }
+    if (!preview.canAfford) {
+      ui.error = preview.costError || 'Не хватает припасов для этой карточки.';
+      render();
+      return;
+    }
+    state.selectedCards = candidate;
+    ui.error = '';
+    saveState();
+    render();
+  }
+
+  function commitStage() {
+    if (!state || state.phase !== 'stage' || state.step !== 'plan') return;
+    var preview = G.previewSelection(state, state.selectedOptionId, state.selectedCards);
+    if (!preview.ok) {
+      ui.error = preview.error || 'Сначала выберите курс.';
+      render();
+      return;
+    }
+    if (!preview.canAfford) {
+      ui.error = preview.costError || 'Не хватает припасов.';
+      render();
+      return;
+    }
+    try {
+      var resolved = G.resolveStage(state, state.selectedOptionId, state.selectedCards);
+      state = resolved.state;
+      ui.error = '';
+      saveState();
+      render();
+    } catch (err) {
+      ui.error = 'Не получилось выполнить манёвр: ' + (err && err.message ? err.message : 'неизвестная ошибка');
+      render();
+    }
+  }
+
+  function handleClick(event) {
+    var target = event.target;
+    if (!target || typeof target.closest !== 'function') return;
+    var button = target.closest('[data-action]');
+    if (!button || button.disabled) return;
+    var action = button.getAttribute('data-action');
+
+    if (action === 'start-game') {
+      var names = validateSetup();
+      if (!names) { render(); return; }
+      state = G.createGame(names);
+      setup.error = '';
+      setup.savedState = null;
+      freshUiState();
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'resume-game') {
+      if (!setup.savedState) return;
+      state = setup.savedState;
+      setup.savedState = null;
+      freshUiState();
+      render();
+      return;
+    }
+    if (action === 'discard-saved') {
+      clearSaved();
+      setup.savedState = null;
+      freshUiState();
+      render();
+      return;
+    }
+    if (action === 'go-dossier') {
+      if (!state) return;
+      state.phase = 'dossier';
+      state.dossierIndex = 0;
+      ui.dossierOpen = false;
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'dossier-open') {
+      ui.dossierOpen = true;
+      render();
+      return;
+    }
+    if (action === 'dossier-next') {
+      if (!state) return;
+      stopTimer();
+      ui.dossierOpen = false;
+      if (state.dossierIndex >= state.players.length - 1) {
+        state.phase = 'stage';
+        state.stageIndex = 0;
+        state.step = 'brief';
+        state.selectedOptionId = null;
+        state.selectedCards = [];
+      } else {
+        state.dossierIndex += 1;
+      }
+      saveState();
+      ui.renderedKey = null;
+      render();
+      return;
+    }
+    if (action === 'select-option') {
+      if (!state || state.phase !== 'stage' || state.step !== 'brief') return;
+      var optionId = button.getAttribute('data-option-id');
+      var stage = G.getStage(state.stageIndex);
+      if (!G.getOption(stage, optionId)) return;
+      state.selectedOptionId = optionId;
+      state.selectedCards = [];
+      state.step = 'plan';
+      ui.error = '';
+      stopTimer();
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'back-to-brief') {
+      if (!state || state.phase !== 'stage' || state.step !== 'plan') return;
+      state.selectedOptionId = null;
+      state.selectedCards = [];
+      state.step = 'brief';
+      ui.error = '';
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'toggle-card') {
+      var cardId = button.getAttribute('data-card-id');
+      toggleCard(cardId);
+      return;
+    }
+    if (action === 'commit-stage') {
+      commitStage();
+      return;
+    }
+    if (action === 'next-stage') {
+      if (!state || state.phase !== 'stage' || state.step !== 'result') return;
+      state = G.nextStage(state);
+      ui.error = '';
+      ui.dossierOpen = false;
+      saveState();
+      render();
+      return;
+    }
+    if (action === 'restart-game') {
+      clearSaved();
+      state = null;
+      setup.savedState = null;
+      setup.error = '';
+      freshUiState();
+      render();
+      return;
+    }
+    if (action === 'timer-toggle') {
+      if (!ui.timer) return;
+      if (ui.timer.running) stopTimer();
+      else startTimer();
+      syncTimerDom();
+      return;
+    }
+    if (action === 'timer-reset') {
+      resetTimer();
+      return;
+    }
+  }
+
+  root.addEventListener('click', handleClick);
+  root.addEventListener('input', function (event) {
+    var target = event.target;
+    if (!target || !target.getAttribute) return;
+    var index = target.getAttribute('data-name-index');
+    if (index === null) return;
+    setup.names[Number(index)] = target.value;
+    if (setup.error) {
+      setup.error = '';
+      var errorEl = root.querySelector('.error');
+      if (errorEl) errorEl.remove();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
